@@ -15,7 +15,7 @@ const site = (name: string, url: string, waitMs = 12000) =>
 					errs.push("console: " + m.text().slice(0, 160));
 			});
 			page.on("response", (r) => {
-				if (r.status() >= 400 && r.url().includes("/~/sj/"))
+				if (r.status() >= 400 && r.url().includes("/~/pl/"))
 					errs.push(
 						"http " +
 							r.status() +

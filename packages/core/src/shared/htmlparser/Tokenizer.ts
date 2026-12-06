@@ -808,8 +808,8 @@ export default class Tokenizer {
             // Remember that we just consumed `?`, so the next `>` closes the PI.
             this.sequenceIndex = 1;
         } else if (c === CharCodes.Gt && this.sequenceIndex === 1) {
-            // the end is exclusive: up to the `>`, so the closing `?` is kept
-            this.cbs.onprocessinginstruction(this.sectionStart, this.index);
+            // The end is exclusive and stops before the closing `?` (index - 1), as upstream does.
+            this.cbs.onprocessinginstruction(this.sectionStart, this.index - 1);
             this.sequenceIndex = 0;
             this.state = State.Text;
             this.sectionStart = this.index + 1;

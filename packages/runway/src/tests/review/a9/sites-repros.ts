@@ -8,7 +8,7 @@ export default [
 	// against the CHILD realm and deletes the child's
 	// Navigator.prototype.serviceWorker; the reused Window keeps that deletion,
 	// so the child's controller inject.js dies on
-	// `navigator.serviceWorker.controller` and `$scramjetController.load` throws.
+	// `navigator.serviceWorker.controller` and `$prismlabController.load` throws.
 	serverTest({
 		name: "rv9-early-contentwindow-child-inject",
 		scramjetOnly: true,
@@ -29,7 +29,7 @@ export default [
 							while (!window.__child && Date.now() - t0 < 8000) await new Promise((r) => setTimeout(r, 50));
 							const msg = window.__child;
 							assert(msg, "child never reported");
-							assertEqual(msg.ctl, "object", "child $scramjetController (controller inject ran)");
+							assertEqual(msg.ctl, "object", "child $prismlabController (controller inject ran)");
 							assertEqual(msg.host, location.host, "child location.host");
 							pass();
 						});
@@ -39,7 +39,7 @@ export default [
 						"Content-Type": "text/html",
 					});
 					res.end(`<!doctype html><body><script>
-						parent.__child = { ctl: typeof $scramjetController, host: location.host };
+						parent.__child = { ctl: typeof $prismlabController, host: location.host };
 					</script></body>`);
 				} else {
 					res.writeHead(404);

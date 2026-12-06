@@ -6,7 +6,7 @@ const mkstyle = `const s=document.createElement('style'); s.textContent='.stx{ba
 const probes: Record<string, string> = {
 	parsed_textContent: `const s=document.getElementById('st1'); return [s.textContent, s.innerHTML, s.outerHTML, s.firstChild.data, s.firstChild.length];`,
 	parsed_serializer: `const s=document.getElementById('st1'); return [new XMLSerializer().serializeToString(s), s.cloneNode(true).textContent, document.importNode(s,true).textContent];`,
-	parsed_head_innerHTML: `return [document.head.innerHTML.includes('/~/sj/'), document.head.innerHTML.match(/\\.st1\\{[^}]*\\}/)[0]];`,
+	parsed_head_innerHTML: `return [document.head.innerHTML.includes('/~/pl/'), document.head.innerHTML.match(/\\.st1\\{[^}]*\\}/)[0]];`,
 	parsed_range: `const s=document.getElementById('st1'); const r=document.createRange(); r.selectNodeContents(s); return [r.toString(), r.cloneContents().textContent];`,
 	built_outerHTML: `${mkstyle} return [s.outerHTML, new XMLSerializer().serializeToString(s)];`,
 	built_parent_innerHTML: `${mkstyle} const h=document.createElement('div'); h.appendChild(s.cloneNode(true)); return [h.innerHTML];`,

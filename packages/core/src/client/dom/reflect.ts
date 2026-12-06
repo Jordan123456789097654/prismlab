@@ -128,7 +128,7 @@ export default function (client: ScramjetClient, self: Self) {
 	 * Anything else on the proxy's origin means a *relative* base href. The
 	 * browser resolved it against the document's real URL, the proxy's, and the
 	 * result may well still start with the prefix - `static/` resolved against
-	 * `/~/sj/<encoded url>` is `/~/sj/static/` - while un-rewriting to nothing
+	 * `/~/pl/<encoded url>` is `/~/pl/static/` - while un-rewriting to nothing
 	 * the site ever had. That is the case resolved by hand, from the base
 	 * element and the site's own URL.
 	 */

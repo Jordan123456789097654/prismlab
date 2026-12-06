@@ -39,7 +39,7 @@ const cls=[]; for(let i=0;i<400;i++) cls.push(g.css({width:'4px', height:'4px', 
 const ms=Math.round(performance.now()-t0);
 const h=mk(); h.className=cls[399]; h.style.cssText='';
 const gs=document.getElementById('_goober');
-return [ms, getComputedStyle(h).marginTop, gs && gs.firstChild && gs.firstChild.data.length, gs && gs.firstChild.data.includes('/~/sj/')];`,
+return [ms, getComputedStyle(h).marginTop, gs && gs.firstChild && gs.firstChild.data.length, gs && gs.firstChild.data.includes('/~/pl/')];`,
 	emotion_css: `const e=${esm("https://cdn.jsdelivr.net/npm/@emotion/css@11.13.5/+esm")};
 const t0=performance.now();
 const cls=[]; for(let i=0;i<400;i++) cls.push(e.css({width:'4px', height:'4px', marginTop: i+'px', backgroundImage: 'url(/img/'+R+'-emotion.png)'}));
@@ -54,7 +54,7 @@ const root=ReactDOM.createRoot(h);
 ReactDOM.flushSync(()=>root.render(React.createElement('div',null, comps.map((C,i)=>React.createElement(C,{key:i})))));
 const ms=Math.round(performance.now()-t0);
 const st=[...document.querySelectorAll('style[data-styled]')];
-return [ms, getComputedStyle(h.firstChild.lastChild).marginTop, st.length, st[0] && st[0].childNodes.length, st[0] && st[0].textContent.includes('/~/sj/')];`,
+return [ms, getComputedStyle(h.firstChild.lastChild).marginTop, st.length, st[0] && st[0].childNodes.length, st[0] && st[0].textContent.includes('/~/pl/')];`,
 	lit_adopted: `const L=${esm("https://cdn.jsdelivr.net/npm/lit@3.2.1/+esm")};
 class XEl extends L.LitElement { static styles = L.css\`:host{display:block;width:4px;height:4px;background-image:url(/img/\${L.unsafeCSS(R)}-lit.png)}\`; render(){ return L.html\`<b>x</b>\`; } }
 customElements.define('x-el-'+R.toLowerCase(), XEl);
@@ -64,7 +64,7 @@ return [el.shadowRoot.adoptedStyleSheets.length, getComputedStyle(el).background
 const {css} = st.createStitches({ media: { bp1: '(min-width: 1px)' } });
 const c=css({ width:'4px', height:'4px', display:'block', '@bp1': { backgroundImage: 'url(/img/'+R+'-stitches.png)' } });
 const h=mk(); h.style.cssText=''; h.className=c();
-return [getComputedStyle(h).backgroundImage.includes('stitches'), getComputedStyle(h).backgroundImage.includes('/~/sj/')];`,
+return [getComputedStyle(h).backgroundImage.includes('stitches'), getComputedStyle(h).backgroundImage.includes('/~/pl/')];`,
 	framer_like_anim: `const d=mk(); d.style.backgroundImage='url(/img/'+R+'-fm.png)'; const t0=performance.now(); for(let i=0;i<600;i++){ d.style.transform='translateX('+i+'px) scale(1.0'+(i%9)+')'; d.style.opacity=String((i%10)/10); d.style.setProperty('--p', String(i)); } return Math.round(performance.now()-t0);`,
 };
 

@@ -1557,7 +1557,7 @@ export default [
 			${PRELUDE}
 			const leaks = [];
 			const check = (label, v) => {
-				if (typeof v === "string" && (v.includes("/~/sj/") || (v.includes("://") && !v.includes(location.host) && /localhost|127\\.0\\.0\\.1/.test(v) && !v.startsWith("blob:")))) {
+				if (typeof v === "string" && (v.includes("/~/pl/") || (v.includes("://") && !v.includes(location.host) && /localhost|127\\.0\\.0\\.1/.test(v) && !v.startsWith("blob:")))) {
 					leaks.push(label + " = " + v);
 				}
 			};

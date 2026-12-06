@@ -3,7 +3,7 @@ import { serverTest } from "../../../testcommon.ts";
 // Attributes the browser fetches from that have no htmlRules entry. For each
 // resource, the test server records whether it was requested, and whether the
 // request came through the proxy (Referer = site) or straight from the page
-// at the proxy origin (Referer carries the proxy's /~/sj/ URL): "missing",
+// at the proxy origin (Referer carries the proxy's /~/pl/ URL): "missing",
 // "ok" or "direct".
 
 const PNG =

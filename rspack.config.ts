@@ -520,7 +520,7 @@ const controllerConfig = createGenericConfig({
 		iife: true,
 		library: {
 			// `self`, not `var`. A top-level `var` creates a NON-CONFIGURABLE
-			// property on the global, so `$scramjetController` could never be
+			// property on the global, so `$prismlabController` could never be
 			// made non-enumerable afterwards and a plain `for (const k in
 			// window)` in the guest handed it straight back -- the one name
 			// that survived every attempt to hide it.
@@ -530,7 +530,7 @@ const controllerConfig = createGenericConfig({
 			// config builds the service worker entry, where `window` does not
 			// exist.
 			type: "self",
-			name: "$scramjetController",
+			name: "$prismlabController",
 		},
 	},
 	target: "web",
@@ -540,7 +540,7 @@ const controllerConfig = createGenericConfig({
 		new ExternalStubPlugin({
 			bundleFilename: "controller.api.js",
 			stubFilename: "controller-external.mjs",
-			globalName: "$scramjetController",
+			globalName: "$prismlabController",
 			outputDir: join(controllerdir, "dist"),
 		}),
 		createTypeChecker(controllerdir),

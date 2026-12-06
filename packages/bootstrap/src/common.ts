@@ -31,15 +31,15 @@ export type BootstrapOptions = {
 	epoxyClientPath: string;
 	libcurlClientPath: string;
 	bareClientPath: string;
-	scramjetControllerApiPath: string;
-	scramjetControllerInjectPath: string;
-	scramjetControllerSwPath: string;
+	controllerApiPath: string;
+	controllerInjectPath: string;
+	controllerSwPath: string;
 
 	bootstrapApiPath: string;
 	bootstrapInitPath: string;
 
 	scramjetVersionPin?: string;
-	scramjetControllerVersionPin?: string;
+	controllerVersionPin?: string;
 	scramjetUtilsVersionPin?: string;
 	epoxyTransportVersionPin?: string;
 	libcurlTransportVersionPin?: string;
@@ -56,9 +56,9 @@ export const defaultConfig: Partial<BootstrapOptions> = {
 	bareClientPath: "/clients/bare-client.js",
 	bootstrapInitPath: "/bootstrap-init.js",
 
-	scramjetControllerApiPath: "/controller/controller.api.js",
-	scramjetControllerInjectPath: "/controller/controller.inject.js",
-	scramjetControllerSwPath: "/controller/controller.sw.js",
+	controllerApiPath: "/controller/controller.api.js",
+	controllerInjectPath: "/controller/controller.inject.js",
+	controllerSwPath: "/controller/controller.sw.js",
 	scramjetBundlePath: "/scram/scramjet.js",
 	scramjetWasmPath: "/scram/scramjet.wasm",
 	scramjetUtilsBundlePath: "/scram/scramjet-utils.js",

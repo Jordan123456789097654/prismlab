@@ -186,7 +186,7 @@ export default [
 		js: `
 			const link = (await fetch("/hdr")).headers.get("link");
 			assert(link !== null, "Link header is exposed");
-			assert(!link.includes("/~/sj/"), "no proxy prefix in Link: " + link);
+			assert(!link.includes("/~/pl/"), "no proxy prefix in Link: " + link);
 			assert(!link.includes("$tf="), "no frame param in Link: " + link);
 			assert(link.includes("/style.css"), "the original target survives: " + link);
 			assert(link.includes("rel=preload"), "the rel survives: " + link);
@@ -204,7 +204,7 @@ export default [
 			const h = (await fetch("/hdr")).headers;
 			const cl = h.get("content-location");
 			assert(cl !== null, "Content-Location is exposed");
-			assert(!cl.includes("/~/sj/"), "no proxy prefix in Content-Location: " + cl);
+			assert(!cl.includes("/~/pl/"), "no proxy prefix in Content-Location: " + cl);
 			assert(cl.endsWith("/canonical"), "the original value survives: " + cl);
 		`,
 		start: async (server) =>

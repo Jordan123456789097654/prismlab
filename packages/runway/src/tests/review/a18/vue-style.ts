@@ -12,7 +12,7 @@ app.mount(h);
 const d=document.getElementById('vf');
 const out=[d.getAttribute('style'), h.innerHTML, getComputedStyle(d).filter];
 f.value='grayscale(1)'; await Vue.nextTick(); out.push(d.getAttribute('style'));
-f.value='url(/img/'+R+'-vuefilter.svg#x)'; await Vue.nextTick(); out.push(d.style.filter, getComputedStyle(d).filter.includes('/~/sj/'));
+f.value='url(/img/'+R+'-vuefilter.svg#x)'; await Vue.nextTick(); out.push(d.style.filter, getComputedStyle(d).filter.includes('/~/pl/'));
 return out;`,
 };
 

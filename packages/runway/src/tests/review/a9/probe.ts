@@ -46,7 +46,7 @@ const exports_default = [
 							sw: typeof (navigator as any).serviceWorker,
 							secure: isSecureContext,
 							origin: self.origin,
-							ctl: typeof (window as any).$scramjetController,
+							ctl: typeof (window as any).$prismlabController,
 							sj: typeof (window as any).$scramjet,
 							feSandbox:
 								fe && fe !== "throws"
@@ -88,7 +88,7 @@ const timing = playwrightTest({
 			if (
 				firstResp < 0 &&
 				r.request().resourceType() === "document" &&
-				r.url().includes("/~/sj/")
+				r.url().includes("/~/pl/")
 			)
 				firstResp = Date.now() - t0;
 		});

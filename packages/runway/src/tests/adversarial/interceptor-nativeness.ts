@@ -328,7 +328,7 @@ export default [
 			h.forEach(() => { if (stack === null) stack = new Error().stack || ""; });
 			assert(stack !== null, "forEach ran the callback");
 			assert(!/scramjet/i.test(stack), "no proxy frames in a forEach callback stack:\\n" + stack);
-			assert(!stack.includes("/~/sj/"), "no proxy URL in the stack:\\n" + stack);
+			assert(!stack.includes("/~/pl/"), "no proxy URL in the stack:\\n" + stack);
 
 			let promiseStack = null;
 			await caches.open("native-stack").then(() => { promiseStack = new Error().stack || ""; });

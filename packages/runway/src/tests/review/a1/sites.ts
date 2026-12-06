@@ -156,7 +156,7 @@ export default [
 				try {
 					const frames = page.frames();
 					const f =
-						frames.find((fr) => fr.url().includes("/~/sj/")) ??
+						frames.find((fr) => fr.url().includes("/~/pl/")) ??
 						frames[frames.length - 1];
 					if (process.env.SITES_EVAL)
 						info = await f.evaluate(
@@ -175,7 +175,7 @@ export default [
 						let v: any;
 						try {
 							v = await fr.evaluate(
-								`[typeof $scramjetController, typeof $scramjet, document.readyState, location.href.slice(0, 200), document.querySelectorAll("script").length]`
+								`[typeof $prismlabController, typeof $scramjet, document.readyState, location.href.slice(0, 200), document.querySelectorAll("script").length]`
 							);
 						} catch (e: any) {
 							v = "ERR " + String(e).slice(0, 100);

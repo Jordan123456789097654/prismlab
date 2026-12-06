@@ -25,7 +25,7 @@ export default [
 			tpl.innerHTML = '<img src="/t.png"><a href="/l">y</a>';
 			const img = tpl.content.querySelector("img");
 			assertEqual(img.getAttribute("src"), "/t.png", "template attribute");
-			assert(!img.src.includes("/~/sj/"), "template img.src must not expose the proxy URL: " + img.src);
+			assert(!img.src.includes("/~/pl/"), "template img.src must not expose the proxy URL: " + img.src);
 			assertEqual(tpl.innerHTML, '<img src="/t.png"><a href="/l">y</a>', "template innerHTML round trip");
 			const clone = document.importNode(tpl.content, true);
 			assertEqual(clone.querySelector("img").getAttribute("src"), "/t.png", "importNode keeps the attribute");
@@ -92,7 +92,7 @@ export default [
 			const a = document.createElement("a");
 			a.href = "/x";
 			const s = new XMLSerializer().serializeToString(a);
-			assert(!s.includes("/~/sj/"), "serializeToString must not expose the proxy URL: " + s);
+			assert(!s.includes("/~/pl/"), "serializeToString must not expose the proxy URL: " + s);
 			assert(!s.includes("scramjet-attr"), "nor the internal attribute: " + s);
 		`,
 	}),
@@ -104,12 +104,12 @@ export default [
 		js: `
 			const doc = new DOMParser().parseFromString('<html><body><a href="/x">y</a></body></html>', "text/html");
 			const s = new XMLSerializer().serializeToString(doc.querySelector("a"));
-			assert(!s.includes("/~/sj/"), "parsed markup: " + s);
+			assert(!s.includes("/~/pl/"), "parsed markup: " + s);
 			assert(!s.includes("scramjet-attr"), "parsed markup internal attribute: " + s);
 			const image = document.createElementNS("http://www.w3.org/2000/svg", "image");
 			image.setAttribute("href", "/s.png");
 			const svg = new XMLSerializer().serializeToString(image);
-			assert(!svg.includes("/~/sj/"), "svg: " + svg);
+			assert(!svg.includes("/~/pl/"), "svg: " + svg);
 			assert(!svg.includes("scramjet-attr"), "svg internal attribute: " + svg);
 		`,
 	}),

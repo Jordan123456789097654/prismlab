@@ -165,7 +165,7 @@ async function ensureFile(
 
 if (isSw) {
 	let config: BootstrapOptions;
-	let scramjetControllerLoaded = false;
+	let controllerLoaded = false;
 
 	// Set up message listener immediately on initial evaluation
 	addEventListener("message", (event) => {
@@ -193,7 +193,7 @@ if (isSw) {
 		event.respondWith(
 			(async () => {
 				// If scramjet controller is loaded, check if it should handle this request
-				if (scramjetControllerLoaded && (self as any)[CONTROLLER_GLOBAL]) {
+				if (controllerLoaded && (self as any)[CONTROLLER_GLOBAL]) {
 					const controller = (self as any)[CONTROLLER_GLOBAL];
 					if (controller.shouldRoute(event)) {
 						return controller.route(event);
@@ -225,7 +225,7 @@ if (isSw) {
 			// Find latest versions
 			const controllerVersion = await findLatestVersion(
 				SCRAMJET_CONTROLLER_PACKAGE_NAME,
-				config.scramjetControllerVersionPin ||
+				config.controllerVersionPin ||
 					SCRAMJET_CONTROLLER_PINNED_MAJOR_VERSION
 			);
 
@@ -263,7 +263,7 @@ if (isSw) {
 				controllerVersion,
 				"/dist/controller.api.js",
 				"application/javascript",
-				config.scramjetControllerApiPath
+				config.controllerApiPath
 			);
 
 			await ensureFile(
@@ -271,7 +271,7 @@ if (isSw) {
 				controllerVersion,
 				"/dist/controller.inject.js",
 				"application/javascript",
-				config.scramjetControllerInjectPath
+				config.controllerInjectPath
 			);
 
 			await ensureFile(
@@ -279,7 +279,7 @@ if (isSw) {
 				controllerVersion,
 				"/dist/controller.sw.js",
 				"application/javascript",
-				config.scramjetControllerSwPath
+				config.controllerSwPath
 			);
 
 			// Download transport files
@@ -318,7 +318,7 @@ if (isSw) {
 			// Import scramjet controller SW script
 			try {
 				// Fetch the controller script from IndexedDB cache
-				const cachedController = await getFile(config.scramjetControllerSwPath);
+				const cachedController = await getFile(config.controllerSwPath);
 				if (cachedController) {
 					// Convert ArrayBuffer to string
 					const decoder = new TextDecoder();
@@ -328,7 +328,7 @@ if (isSw) {
 					// This avoids the issue with adding event listeners after initial evaluation
 					(0, eval)(scriptContent);
 
-					scramjetControllerLoaded = true;
+					controllerLoaded = true;
 					console.log("Scramjet controller loaded");
 				} else {
 					console.error("Scramjet controller not found in cache");

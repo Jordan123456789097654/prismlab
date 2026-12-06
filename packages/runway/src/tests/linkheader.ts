@@ -3,7 +3,7 @@ import { serverTest } from "../testcommon.ts";
 // A request the browser sends straight to the site, bypassing the proxy,
 // carries the proxy page's own URL as its referer.
 const bypassed = (req: { headers: Record<string, any> }) =>
-	String(req.headers.referer ?? "").includes("/~/sj/");
+	String(req.headers.referer ?? "").includes("/~/pl/");
 
 const PNG = Buffer.from(
 	"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",

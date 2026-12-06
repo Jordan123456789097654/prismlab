@@ -205,7 +205,7 @@ export default function (client: ScramjetClient, self: GlobalThis) {
 	// non-enumerable properties too, and walking the global is the first thing
 	// a fingerprinter does. A page reading
 	// `Object.getOwnPropertyNames(window)` got `$scramjet`,
-	// `$scramjetController`, `$scramjet$rewrite` and the rest back by name,
+	// `$prismlabController`, `$scramjet$rewrite` and the rest back by name,
 	// and `Object.prototype` handed over `$scramjet__location` and its
 	// siblings -- none of which exist on any browser.
 	//
@@ -252,7 +252,7 @@ export default function (client: ScramjetClient, self: GlobalThis) {
 		},
 	});
 
-	// the bundles' own globals, `$scramjet` and `$scramjetController`, are
+	// the bundles' own globals, `$scramjet` and `$prismlabController`, are
 	// ordinary assignments, so enumerable: `Object.keys(window)` and for-in
 	// would list them
 	for (const k of drain(Reflect_ownKeys(self))) {

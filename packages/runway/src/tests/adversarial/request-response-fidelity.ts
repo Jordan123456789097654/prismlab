@@ -13,7 +13,7 @@ import { basicTest, serverTest } from "../../testcommon.ts";
 // a URL that must come back as the site's, or an internal slot that must have
 // survived untouched because nothing was reconstructed.
 //
-// The proxy prefix is `/~/sj/`; no assertion below may see it.
+// The proxy prefix is `/~/pl/`; no assertion below may see it.
 
 const differential = (name: string, js: string) =>
 	basicTest({
@@ -45,7 +45,7 @@ export default [
 			assertEqual(new Request("//" + location.host + "/x").url, location.origin + "/x", "scheme-relative");
 			assertEqual(new Request(location.origin + "/x").url, location.origin + "/x", "absolute");
 			for (const u of ["/x", "x", "", location.origin + "/x"]) {
-				assert(!new Request(u).url.includes("/~/sj/"), "no proxy prefix leaked for " + JSON.stringify(u));
+				assert(!new Request(u).url.includes("/~/pl/"), "no proxy prefix leaked for " + JSON.stringify(u));
 				assert(!new Request(u).url.includes("$tf="), "no frame param leaked for " + JSON.stringify(u));
 			}
 		`,
@@ -109,7 +109,7 @@ export default [
 			// a request URL keeps its fragment; only cache matching excludes it
 			assertEqual(new Request("/x#frag").url, location.origin + "/x#frag", "fragment survives");
 			assertEqual(new Request("/x#").url, location.origin + "/x#", "empty fragment survives");
-			assert(!new Request("/x#frag").url.includes("/~/sj/"), "no prefix in a fragmented URL");
+			assert(!new Request("/x#frag").url.includes("/~/pl/"), "no prefix in a fragmented URL");
 		`,
 	}),
 
@@ -146,7 +146,7 @@ export default [
 		js: `
 			const r = await fetch("/script.js");
 			assertEqual(r.url, location.origin + "/script.js", "fetched Response.url is the site's");
-			assert(!r.url.includes("/~/sj/"), "no proxy prefix");
+			assert(!r.url.includes("/~/pl/"), "no proxy prefix");
 			assert(!r.url.includes("$"), "no scramjet query params: " + r.url);
 			assertEqual(r.clone().url, r.url, "clone preserves url");
 		`,
@@ -371,7 +371,7 @@ export default [
 			const r = await fetch("/redir-start");
 			assertEqual(r.redirected, true, "redirected flag set");
 			assertEqual(r.url, location.origin + "/redir-end", "response.url is the FINAL url, unrewritten");
-			assert(!r.url.includes("/~/sj/"), "no prefix in the final url");
+			assert(!r.url.includes("/~/pl/"), "no prefix in the final url");
 			assertEqual(await r.text(), "landed", "followed to the end");
 		`,
 		start: async (server) => {
@@ -405,7 +405,7 @@ export default [
 			// header must be the site's URL and not the proxy's
 			const loc = r.headers.get("location");
 			if (loc !== null) {
-				assert(!loc.includes("/~/sj/"), "Location header is not a proxy URL: " + loc);
+				assert(!loc.includes("/~/pl/"), "Location header is not a proxy URL: " + loc);
 				assert(!loc.includes("$tf="), "no frame param in Location: " + loc);
 			}
 			ok("redirect:manual type=" + r.type + " status=" + r.status + " location=" + loc);

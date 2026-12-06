@@ -13,7 +13,7 @@ export async function init(cfg: BootstrapOptions) {
 
 export async function loadRest(sw: ServiceWorker, cfg: BootstrapOptions) {
 	await loadScript(cfg.scramjetBundlePath);
-	await loadScript(cfg.scramjetControllerApiPath);
+	await loadScript(cfg.controllerApiPath);
 	await loadScript(cfg.scramjetUtilsBundlePath);
 
 	const resolvedWispPath = `${location.protocol === "https:" ? "wss:" : "ws:"}//${location.host}${cfg.wispPath}`;
@@ -35,7 +35,7 @@ export async function loadRest(sw: ServiceWorker, cfg: BootstrapOptions) {
 	}
 	const { Controller, config } = (window as any)
 		[CONTROLLER_GLOBAL] as typeof ControllerApi;
-	config.injectPath = cfg.scramjetControllerInjectPath;
+	config.injectPath = cfg.controllerInjectPath;
 	config.wasmPath = cfg.scramjetWasmPath;
 	config.scramjetPath = cfg.scramjetBundlePath;
 

@@ -28,7 +28,7 @@ export default [
   let pushedUrl = null;
   try { w.history.pushState(null, "", "/rv8p3"); } catch (e) { pushedUrl = /URL '([^']+)'/.exec(e.message)?.[1]; }
   const data = await new Promise(r => { w.addEventListener("message", e => r(e.data)); w.postMessage("hello", "*"); setTimeout(() => r("timeout"), 1000); });
-  const r = { already, seen, pushStateRewritten: !!pushedUrl && pushedUrl.includes("/~/sj/"), messageData: typeof data === "string" ? data : JSON.stringify(data).slice(0, 80) };
+  const r = { already, seen, pushStateRewritten: !!pushedUrl && pushedUrl.includes("/~/pl/"), messageData: typeof data === "string" ? data : JSON.stringify(data).slice(0, 80) };
   assertEqual(r.pushStateRewritten, true, "pushState URL rewritten: " + JSON.stringify(r));
   assertEqual(r.messageData, "hello", "message data: " + JSON.stringify(r));
 `,

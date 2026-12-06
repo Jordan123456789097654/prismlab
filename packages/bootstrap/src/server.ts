@@ -48,7 +48,7 @@ function routeRequest(
 
 	if (req.url === config.swPath) {
 		res.writeHead(200, { "Content-Type": "application/javascript" });
-		res.end(`importScripts("${config.scramjetControllerSwPath}");
+		res.end(`importScripts("${config.controllerSwPath}");
 addEventListener("fetch", (e) => {
 	if (${CONTROLLER_GLOBAL}.shouldRoute(e)) {
 		e.respondWith(${CONTROLLER_GLOBAL}.route(e));
@@ -68,12 +68,12 @@ addEventListener("fetch", (e) => {
 	}
 
 	const pathsToFiles = {
-		[config.scramjetControllerApiPath]:
+		[config.controllerApiPath]:
 			config.downloadedFilesDir + "controller/package/dist/controller.api.js",
-		[config.scramjetControllerInjectPath]:
+		[config.controllerInjectPath]:
 			config.downloadedFilesDir +
 			"controller/package/dist/controller.inject.js",
-		[config.scramjetControllerSwPath]:
+		[config.controllerSwPath]:
 			config.downloadedFilesDir + "controller/package/dist/controller.sw.js",
 		[config.scramjetBundlePath]:
 			config.downloadedFilesDir + "scramjet/package/dist/scramjet.js",

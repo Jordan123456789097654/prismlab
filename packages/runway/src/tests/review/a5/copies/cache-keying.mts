@@ -71,7 +71,7 @@ export default [
 				const el = document.querySelector('script[src]');
 				assert(el, "the harness script tag is present");
 				const fromElement = el.src;
-				assert(!fromElement.includes("/~/sj/"), "the element's src reads back unrewritten: " + fromElement);
+				assert(!fromElement.includes("/~/pl/"), "the element's src reads back unrewritten: " + fromElement);
 
 				await c.put("/script.js", new Response("stored"));
 				const m = await c.match(fromElement);
@@ -96,7 +96,7 @@ export default [
 				for (const k of keys) {
 					assert(k instanceof Request, "keys() yields Requests");
 					assert(k.url.startsWith(location.origin + "/"), "key is a site URL: " + k.url);
-					assert(!k.url.includes("/~/sj/"), "no proxy prefix in a key: " + k.url);
+					assert(!k.url.includes("/~/pl/"), "no proxy prefix in a key: " + k.url);
 					assert(!k.url.includes("$tf="), "no frame param in a key: " + k.url);
 					assertEqual(k.method, "GET", "cache keys are GET");
 				}
@@ -393,12 +393,12 @@ export default [
 				// provenance tag applied at fetch() time cannot ride along - but it
 				// did come off the network and still holds proxy URLs internally
 				assertEqual(m.url, location.origin + "/hdr", "cached Response.url is the site's");
-				assert(!m.url.includes("/~/sj/"), "no prefix in the cached url");
+				assert(!m.url.includes("/~/pl/"), "no prefix in the cached url");
 
 				const names = [...m.headers.keys()];
 				assert(!names.some((n) => n.startsWith("x-scramjet-")), "no carrier headers survive caching: " + names.join(","));
 				const link = m.headers.get("link");
-				assert(link === null || !link.includes("/~/sj/"), "cached Link is unrewritten: " + link);
+				assert(link === null || !link.includes("/~/pl/"), "cached Link is unrewritten: " + link);
 				assertEqual(m.headers.get("content-security-policy"), "default-src 'self'", "cached CSP is restored");
 				assertEqual(await m.text(), "hdrbody", "cached body");
 

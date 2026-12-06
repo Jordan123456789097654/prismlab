@@ -35,7 +35,7 @@ export default [
 			const m = await c.match("/script.js");
 			assert(m, "a fetched response can be cached");
 			assertEqual(m.url, location.origin + "/script.js", "the cached Response.url is the site's");
-			assert(!m.url.includes("/~/sj/"), "no proxy URL in the cached response");
+			assert(!m.url.includes("/~/pl/"), "no proxy URL in the cached response");
 			assert((await m.text()).length > 0, "the cached body is readable");
 			await caches.delete("adversarial-cache2");
 		`,
@@ -64,7 +64,7 @@ export default [
 				location.origin + "/matrix-relative",
 				location.origin + "/matrix-request",
 			].sort(), "all stored Request URLs are site-facing");
-			assert(!urls.some((url) => url.includes(":4500") || url.includes("/~/sj/")), "no stored Request URL leaks the proxy");
+			assert(!urls.some((url) => url.includes(":4500") || url.includes("/~/pl/")), "no stored Request URL leaks the proxy");
 
 			await caches.delete(cacheName);
 		`,
@@ -131,7 +131,7 @@ export default [
 			await c.put("/fetched-response", fetched.clone());
 			const cachedFetched = await c.match("/fetched-response");
 			assertEqual(cachedFetched.url, location.origin + "/script.js", "cached fetched Response retains its source URL");
-			assert(!cachedFetched.url.includes(":4500") && !cachedFetched.url.includes("/~/sj/"), "cached fetched Response does not leak proxy URL");
+			assert(!cachedFetched.url.includes(":4500") && !cachedFetched.url.includes("/~/pl/"), "cached fetched Response does not leak proxy URL");
 			assertEqual(cachedFetched.status, 200, "fetched response status survives cache");
 			assertEqual(cachedFetched.headers.get("content-type"), "application/javascript", "fetched response headers survive cache");
 
@@ -155,7 +155,7 @@ export default [
 
 			const [key] = await c.keys();
 			assertEqual(key.url, location.origin + "/script.js", "Cache.keys Request URL is site-facing");
-			assert(!key.url.includes(":4500") && !key.url.includes("/~/sj/"), "Cache.keys Request hides proxy URL");
+			assert(!key.url.includes(":4500") && !key.url.includes("/~/pl/"), "Cache.keys Request hides proxy URL");
 			assert(await c.match(key), "returned Request key matches its cached entry");
 
 			const response = await fetch(key);
@@ -180,7 +180,7 @@ export default [
 			for (const [label, response] of [["string", fromString], ["URL", fromURL], ["Request", fromRequest]]) {
 				assertEqual(response.status, 200, label + " fetch succeeds");
 				assertEqual(response.url, location.origin + "/script.js", label + " fetch URL is site-facing");
-				assert(!response.url.includes(":4500") && !response.url.includes("/~/sj/"), label + " fetch hides proxy URL");
+				assert(!response.url.includes(":4500") && !response.url.includes("/~/pl/"), label + " fetch hides proxy URL");
 			}
 			assertEqual(requestFromURL.url, location.origin + "/script.js", "Request constructed from URL is site-facing");
 		`,

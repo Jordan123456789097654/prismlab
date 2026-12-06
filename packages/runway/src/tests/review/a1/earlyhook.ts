@@ -5,8 +5,8 @@ import { serverTest } from "../../../testcommon.ts";
 // develop core's chrome.ts now deletes Navigator.prototype.serviceWorker in
 // *that* realm (main deleted it in the bundle's own realm), so when the child
 // document's own controller.inject.js evaluates, its top-level
-// `navigator.serviceWorker.controller` throws, `$scramjetController` is never
-// defined, and the injected `$scramjetController.load(...)` throws too -
+// `navigator.serviceWorker.controller` throws, `$prismlabController` is never
+// defined, and the injected `$prismlabController.load(...)` throws too -
 // two uncaught errors in the child, and `syncDocumentInit` (the child's own
 // cookies / initHeaders / history) never runs.
 const filler = "<p>filler</p>".repeat(20000);

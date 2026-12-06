@@ -27,7 +27,7 @@ export default [
   w.open("about:blank", "_blank");
   w.addEventListener("click", () => {});
   const data = await new Promise(r => { w.addEventListener("message", e => r(e.data)); w.postMessage("hello", "*"); setTimeout(() => r("timeout"), 1000); });
-  const r = { already, seen: seen.join(), pushStateRewritten: !!pushedUrl && pushedUrl.includes("/~/sj/"), messageData: String(data).slice(0, 60) };
+  const r = { already, seen: seen.join(), pushStateRewritten: !!pushedUrl && pushedUrl.includes("/~/pl/"), messageData: String(data).slice(0, 60) };
   assert(!already, "frame was already hooked: " + JSON.stringify(r));
   assertEqual(r.seen.includes("emu-pushState") && r.seen.includes("emu-open") && r.seen.includes("emu-ael"), true, "embedder emulators installed after hook() run: " + JSON.stringify(r));
   assertEqual(r.messageData, "hello", "core message interceptor intact: " + JSON.stringify(r));

@@ -83,7 +83,7 @@ export default [
 				const f =
 					frames.find(
 						(fr) =>
-							fr.url().includes("/~/sj/") ||
+							fr.url().includes("/~/pl/") ||
 							fr.url().includes("localhost%3A" + port)
 					) ?? frames[frames.length - 1];
 				let result: any;

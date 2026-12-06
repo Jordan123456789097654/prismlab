@@ -38,7 +38,7 @@ export default cases.map(([name, url, p1, p2]) =>
 				let reqs: string[] = [];
 				const onReq = (r: any) => {
 					const u = r.url();
-					if (u.includes("/~/sj/") && /\.m?js/.test(decodeURIComponent(u)))
+					if (u.includes("/~/pl/") && /\.m?js/.test(decodeURIComponent(u)))
 						reqs.push(u);
 				};
 				const errs: string[] = [];

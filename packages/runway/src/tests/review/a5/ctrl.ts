@@ -11,7 +11,7 @@ const dbg = (name: string, url: string, probe: string) =>
 			const host = new URL(url).hostname;
 			const out: any[] = [];
 			for (const f of page.frames()) {
-				if (!f.url().includes("/~/sj/")) continue;
+				if (!f.url().includes("/~/pl/")) continue;
 				try {
 					out.push([
 						decodeURIComponent(f.url()).slice(30, 120),

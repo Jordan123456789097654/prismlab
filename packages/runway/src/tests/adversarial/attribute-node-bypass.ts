@@ -55,7 +55,7 @@ export default [
 				// a request scramjet issued carries the *site's* URL as its
 				// Referer; one the browser issued straight from the proxy
 				// document carries the proxy's
-				if (referer.includes("/~/sj/") || referer.includes(":4500")) {
+				if (referer.includes("/~/pl/") || referer.includes(":4500")) {
 					ctx.fail(
 						"the subresource was fetched outside the proxy (Referer=" +
 							referer +
@@ -91,7 +91,7 @@ export default [
 				// a request scramjet issued carries the *site's* URL as its
 				// Referer; one the browser issued straight from the proxy
 				// document carries the proxy's
-				if (referer.includes("/~/sj/") || referer.includes(":4500")) {
+				if (referer.includes("/~/pl/") || referer.includes(":4500")) {
 					ctx.fail(
 						"the subresource was fetched outside the proxy (Referer=" +
 							referer +

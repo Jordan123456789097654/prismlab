@@ -47,7 +47,7 @@ const proxiedFrame = (page: any) =>
 		.frames()
 		.find(
 			(f: any) =>
-				f.parentFrame() === page.mainFrame() && f.url().includes("/~/sj/")
+				f.parentFrame() === page.mainFrame() && f.url().includes("/~/pl/")
 		);
 
 const site = (name: string, url: string, o: SiteOpts = {}) => {

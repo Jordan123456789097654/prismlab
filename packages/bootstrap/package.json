@@ -22,7 +22,8 @@
 	"devDependencies": {
 		"@mercuryworkshop/epoxy-transport": "catalog:",
 		"@mercuryworkshop/libcurl-transport": "catalog:",
-		"@mercuryworkshop/proxy-transports": "catalog:"
+		"@mercuryworkshop/proxy-transports": "catalog:",
+		"vitest": "^4.1.11"
 	},
 	"files": [
 		"dist"

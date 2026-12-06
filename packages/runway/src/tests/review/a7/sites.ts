@@ -40,7 +40,7 @@ export default sites.map(([name, url]) =>
 						} catch {}
 					}
 					const proxied = [...document.querySelectorAll("[style]")].filter(
-						(e) => (e.getAttribute("style") || "").includes("/~/sj/")
+						(e) => (e.getAttribute("style") || "").includes("/~/pl/")
 					).length;
 					return {
 						title: document.title,
