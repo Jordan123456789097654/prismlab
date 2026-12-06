@@ -1,0 +1,4 @@
+# PrismLab blocklist
+# One domain per line. A domain also blocks its subdomains.
+# No http:// and no paths. Lines starting with # are comments.
+# See docs/guides/blocklist.md

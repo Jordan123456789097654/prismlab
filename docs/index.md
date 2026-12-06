@@ -2,7 +2,7 @@
 
 PrismLab is an open source, interception-based web proxy. It loads web content through your own server, sandboxes it in the browser, and lets you extend it with addons, all configured with plain text files.
 
-PrismLab is based on [Scramjet](https://github.com/MercuryWorkshop/scramjet) by Mercury Workshop, licensed under AGPL-3.0. See [Credits](credits.md).
+PrismLab was inspired by [Scramjet](https://github.com/MercuryWorkshop/scramjet) by Mercury Workshop; some components are adapted from it and are being rewritten. See [Credits](credits.md).
 
 !!! note "These docs describe the v1 design"
     Some features described here are part of the first release plan and may not be in the code yet. Each page is updated as the feature ships. If a page and the code disagree, the code is the source of truth. Please open an issue.

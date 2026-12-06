@@ -1,0 +1,41 @@
+# PrismLab configuration
+# One setting per line: key = value. Lines starting with # are comments.
+# Restart the server after changing this file.
+# Full reference: docs/config.md
+
+# Server
+host = 0.0.0.0
+port = 8080
+# public_url = https://prism.example.com
+
+# Limits
+rate_limit_per_minute = 300
+max_connections_per_ip = 20
+max_response_mb = 64
+timeout_seconds = 60
+
+# Blocklist (one domain per line, see blocklist.txt)
+blocklist = blocklist.txt
+
+# Private addresses (localhost, 192.168.x.x, and similar). Off by default, as chosen for v1.
+# Set to yes on any public server; see docs/guides/security.md.
+block_private_addresses = no
+
+# Logging: full (every URL), basic (no URLs), none
+log_level = full
+
+# Demo
+demo_enabled = yes
+demo_default_search = duckduckgo
+demo_theme = dark
+
+# API (open, no keys)
+api_enabled = yes
+
+# Addons
+addons_dir = addons
+# addon_order = security-headers, dark-demo
+
+# Settings for an addon go in its own section, named after the file:
+# [dark-demo]
+# default_theme = dark

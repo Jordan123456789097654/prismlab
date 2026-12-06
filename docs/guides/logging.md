@@ -6,9 +6,11 @@ PrismLab writes log lines to the terminal (and to the platform's log, on Railway
 
 | Level | What is logged |
 | --- | --- |
-| `full` | Every request URL, status code, response size, and error. This is the default. |
-| `basic` | Errors, counts, and startup messages. No URLs. |
-| `none` | Startup messages only. |
+| `full` | Every request URL, status code, response size, debug output, and errors. This is the default. |
+| `basic` | Info, warnings, and errors. No URLs or debug lines. |
+| `none` | Errors only. |
+
+Errors always appear regardless of level.
 
 Set the level in [`prismlab.config.txt`](../config.md):
 
@@ -16,14 +18,26 @@ Set the level in [`prismlab.config.txt`](../config.md):
 log_level = basic
 ```
 
-## What a full log line looks like
+## Log line format
+
+Each line has an ISO-8601 timestamp, a fixed-width level tag, and the message:
 
 ```text
-2026-12-06 15:10:04 GET https://example.com/  200  1.2 KB  143 ms  203.0.113.7
-2026-12-06 15:10:05 GET https://example.com/app.js  200  48 KB  61 ms  203.0.113.7
+2026-12-06T15:10:04.123Z INFO  PrismLab 1.0.0 listening on http://0.0.0.0:8080
+2026-12-06T15:10:04.456Z INFO  [api] 203.0.113.7 GET https://example.com/ 200 1234 B
+2026-12-06T15:10:04.789Z DEBUG [api] proxy round-trip 143 ms
 ```
 
-Each line has the time, method, target URL, status, size, duration, and the client IP.
+When the server is attached to a terminal (TTY), the level tag is printed in color:
+`DEBUG` cyan · `INFO` green · `WARN` yellow · `ERROR` red.
+Colors are suppressed automatically when the output is piped or redirected.
+
+Addon log lines are prefixed with `[addon-id]` so you can filter by addon:
+
+```text
+2026-12-06T15:10:05.012Z INFO  [my-addon] loaded 1.0.0
+2026-12-06T15:10:05.034Z WARN  [my-addon] rate limit almost reached
+```
 
 ## Privacy
 

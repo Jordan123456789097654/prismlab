@@ -15,9 +15,9 @@ This page lists the changes in each release. The newest release is at the top.
 - Railway deployment guide and VPS guide.
 - Documentation site on GitHub Pages.
 
-### Based on Scramjet
+### Scramjet-derived components
 
-PrismLab starts from Scramjet. Changes from Scramjet will be listed here as they are made.
+PrismLab was inspired by Scramjet and some components are adapted from it. Those components are being rewritten; rewrites will be listed here as they land. See [Credits](credits.md) for details.
 
 ## Versioning
 

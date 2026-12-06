@@ -6,7 +6,7 @@ An open source web proxy. It fetches web pages through your server, so the page 
 
 ## Is PrismLab a fork of Scramjet?
 
-Yes. PrismLab is based on Scramjet by Mercury Workshop, under the same AGPL-3.0 license. See [Credits](../credits.md).
+No. PrismLab is not a fork of Scramjet. It was inspired by Scramjet by Mercury Workshop; some components are adapted from it and are being rewritten. Both projects are licensed under AGPL-3.0. See [Credits](../credits.md).
 
 ## Does PrismLab work with every website?
 

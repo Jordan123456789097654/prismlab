@@ -22,16 +22,24 @@ All API errors use one shape, so programs can handle them the same way.
 
 | HTTP status | `code` | Meaning |
 | --- | --- | --- |
-| 400 | `bad_request` | The request is missing something or has a bad value. |
-| 403 | `blocked` | The address is blocked or not allowed. |
+| 400 | `missing_url` | The `url` query parameter was not supplied. |
+| 400 | `invalid_url` | The value of `url` is not a valid web address. |
+| 400 | `unsupported_protocol` | Only `http` and `https` URLs are allowed; a different scheme was given (or found in a redirect). |
+| 403 | `blocked` | The address is on the blocklist, or an addon refused the request. |
+| 403 | `private_address` | The hostname resolves to a private or loopback address and `block_private_addresses` is enabled. |
 | 404 | `not_found` | The path or addon does not exist. |
-| 409 | `conflict` | The change cannot be made right now. |
-| 413 | `too_large` | The response is larger than `max_response_mb`. |
-| 429 | `rate_limited` | Too many requests in one minute. |
-| 500 | `internal_error` | Something went wrong on the server. Check the log. |
-| 502 | `upstream_failed` | The website could not be reached. |
-| 503 | `unavailable` | The server is starting or shutting down. |
-| 504 | `timeout` | The request took longer than `timeout_seconds`. |
+| 404 | `addon_disabled` | The route belongs to an addon that has been disabled. |
+| 405 | `method_not_allowed` | The HTTP method is not accepted for this endpoint. The `Allow` response header lists the accepted method(s). |
+| 409 | `conflict` | The change cannot be made right now (for example, trying to enable an addon that failed to load). |
+| 413 | `payload_too_large` | The upstream response body exceeds `max_response_mb`. |
+| 429 | `too_many_connections` | The IP has too many concurrent open connections (`max_connections_per_ip`). |
+| 429 | `rate_limited` | Too many requests in one minute (`rate_limit_per_minute`). |
+| 500 | `addon_failed` | An addon threw an error while handling the request. Check the server log. |
+| 500 | `config_invalid` | A configuration value is missing or out of range. This is a server-startup or config-reload error. |
+| 500 | `internal_error` | An unexpected error occurred on the server. Check the log. |
+| 502 | `upstream_unreachable` | The target website could not be reached (DNS failure, connection refused, etc.). |
+| 508 | `too_many_redirects` | The site redirected more than 10 times. |
+| 504 | `upstream_timeout` | The request took longer than `timeout_seconds`. |
 
 ## Rate limit headers
 
@@ -43,7 +51,8 @@ Every response includes these headers:
 | `x-ratelimit-remaining` | Requests left in this minute. |
 | `x-ratelimit-reset` | Seconds until the count resets. |
 
-When you get `429`, wait the number of seconds in `Retry-After` before trying again.
+When you get `429 rate_limited`, wait the number of seconds in `Retry-After` before trying again.
+When you get `429 too_many_connections`, the same `Retry-After: 5` applies; try again after a brief pause.
 
 ## Handling errors in code
 
@@ -64,3 +73,4 @@ if (!res.ok) {
 | Connections per IP | 20 | `max_connections_per_ip` |
 | Response size | 64 MB | `max_response_mb` |
 | Request time | 60 s | `timeout_seconds` |
+| Redirect hops | 10 | (fixed) |

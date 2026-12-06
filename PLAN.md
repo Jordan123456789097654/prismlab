@@ -1,6 +1,6 @@
 # PrismLab plan (decisions so far)
 
-Based on Scramjet (AGPL-3.0-only, by Mercury Workshop). PrismLab is AGPL-3.0 too.
+Inspired by Scramjet (AGPL-3.0-only, by Mercury Workshop); some components are adapted from it and are being rewritten. PrismLab is AGPL-3.0-only because adapted code is covered by Scramjet's AGPL-3.0.
 
 ## Decisions
 - npm scope: @prismlab
