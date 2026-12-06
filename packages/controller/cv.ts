@@ -19,16 +19,18 @@ export default definePackage(import.meta.dirname, {
 				"dist/controller-external.mjs",
 				"dist/controller.sw.js",
 				"dist/controller.inject.js",
+				"dist/types/typesEntry.d.ts",
 			],
-			run: (ctx) =>
-				runRspack(
+			run: async (ctx) => {
+				await runRspack(
 					join(ctx.dir, "../../rspack.config.ts"),
 					["scramjet-controller"],
-					{
-						mode: "production",
-						log: ctx.log,
-					}
-				),
+					{ mode: "production", log: ctx.log }
+				);
+				// Declarations for @prismlab/utils and other consumers. noEmitOnError is
+				// off in tsconfig.types.json, so they are written even on type errors.
+				await ctx.sh({ cwd: ctx.dir })`pnpm exec tsc -p tsconfig.types.json`;
+			}
 		},
 	},
 });
