@@ -14,6 +14,9 @@ mod changes;
 mod rewrite;
 mod visitor;
 
+#[cfg(test)]
+mod tests;
+
 use cfg::{Config, Flags, IncumbencyMode, UrlRewriter};
 use changes::JsChanges;
 use visitor::Visitor;

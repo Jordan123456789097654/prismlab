@@ -1,9 +1,10 @@
-import { loadScript, registerSw } from "./clientcommon";
+﻿import { loadScript, registerSw } from "./clientcommon";
 import { BootstrapOptions } from "./common";
 import type { ProxyTransport } from "@mercuryworkshop/proxy-transports";
 import type EpoxyClient from "@mercuryworkshop/epoxy-transport";
 import type LibcurlClient from "@mercuryworkshop/libcurl-transport";
 import * as ControllerApi from "@prismlab/controller";
+import { CONTROLLER_GLOBAL } from "../../controller/src/names";
 
 export async function init(cfg: BootstrapOptions) {
 	const sw = await registerSw(cfg.swPath);
@@ -33,7 +34,7 @@ export async function loadRest(sw: ServiceWorker, cfg: BootstrapOptions) {
 		//...
 	}
 	const { Controller, config } = (window as any)
-		.$scramjetController as typeof ControllerApi;
+		[CONTROLLER_GLOBAL] as typeof ControllerApi;
 	config.injectPath = cfg.scramjetControllerInjectPath;
 	config.wasmPath = cfg.scramjetWasmPath;
 	config.scramjetPath = cfg.scramjetBundlePath;

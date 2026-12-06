@@ -1,6 +1,8 @@
-// this file is both a service worker and client library, to minimize the number of files
+﻿// this file is both a service worker and client library, to minimize the number of files
 
 import { init, loadRest } from "./client";
+import { CONTROLLER_GLOBAL } from "../../controller/src/names";
+import { BOOTSTRAP_DB_NAME } from "./common";
 import { loadScript, registerSw } from "./clientcommon";
 import {
 	BootstrapOptions,
@@ -17,7 +19,7 @@ import {
 const isSw = "ServiceWorkerGlobalScope" in globalThis;
 
 const CDN_URL = "https://cdn.jsdelivr.net/npm/";
-const DB_NAME = "scramjet-bootstrap";
+const DB_NAME = BOOTSTRAP_DB_NAME;
 const DB_VERSION = 1;
 const STORE_NAME = "files";
 
@@ -191,8 +193,8 @@ if (isSw) {
 		event.respondWith(
 			(async () => {
 				// If scramjet controller is loaded, check if it should handle this request
-				if (scramjetControllerLoaded && (self as any).$scramjetController) {
-					const controller = (self as any).$scramjetController;
+				if (scramjetControllerLoaded && (self as any)[CONTROLLER_GLOBAL]) {
+					const controller = (self as any)[CONTROLLER_GLOBAL];
 					if (controller.shouldRoute(event)) {
 						return controller.route(event);
 					}

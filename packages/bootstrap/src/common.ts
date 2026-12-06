@@ -1,4 +1,5 @@
 export const REGISTRY_URL = "https://registry.npmjs.org/";
+export const BOOTSTRAP_DB_NAME = "__prismlab_bootstrap";
 export const SCRAMJET_PACKAGE_NAME = "@prismlab/core";
 
 export const SCRAMJET_CONTROLLER_PACKAGE_NAME =

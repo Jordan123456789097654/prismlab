@@ -236,12 +236,12 @@ importers:
 
   packages/bootstrap:
     dependencies:
-      '@mercuryworkshop/scramjet-controller':
-        specifier: workspace:*
-        version: link:../controller
       '@mercuryworkshop/wisp-js':
         specifier: 'catalog:'
         version: 0.4.1
+      '@prismlab/controller':
+        specifier: workspace:*
+        version: link:../controller
       tar:
         specifier: ^7.5.1
         version: 7.5.1
@@ -268,12 +268,12 @@ importers:
         specifier: ^7.7.3
         version: 7.7.3
     devDependencies:
-      '@mercuryworkshop/rpc':
-        specifier: workspace:*
-        version: link:../rpc
-      '@mercuryworkshop/scramjet':
+      '@prismlab/core':
         specifier: workspace:*
         version: link:../core
+      '@prismlab/rpc':
+        specifier: workspace:*
+        version: link:../rpc
       '@types/semver':
         specifier: ^7.8.0
         version: 7.8.0
@@ -378,13 +378,13 @@ importers:
       '@mercuryworkshop/proxy-transports':
         specifier: 'catalog:'
         version: 1.0.2
-      '@mercuryworkshop/scramjet':
-        specifier: workspace:*
-        version: link:../core
-      '@mercuryworkshop/scramjet-controller':
+      '@prismlab/controller':
         specifier: workspace:*
         version: link:../controller
-      '@mercuryworkshop/scramjet-utils':
+      '@prismlab/core':
+        specifier: workspace:*
+        version: link:../core
+      '@prismlab/utils':
         specifier: workspace:*
         version: link:../utils
       dreamland:
@@ -401,22 +401,26 @@ importers:
         specifier: ^3.1.6
         version: 3.1.6(vite@7.3.1(@types/node@26.0.1)(jiti@2.6.1)(terser@5.44.1)(yaml@2.8.1))
 
-  packages/rpc: {}
+  packages/rpc:
+    devDependencies:
+      vitest:
+        specifier: ^4.1.11
+        version: 4.1.12(@types/node@26.0.1)(vite@7.3.1(@types/node@26.0.1)(jiti@2.6.1)(terser@5.44.1)(yaml@2.8.1))
 
   packages/runway:
     dependencies:
       '@mercuryworkshop/libcurl-transport':
         specifier: 'catalog:'
         version: 2.0.6
-      '@mercuryworkshop/scramjet':
-        specifier: workspace:*
-        version: link:../core
-      '@mercuryworkshop/scramjet-controller':
-        specifier: workspace:*
-        version: link:../controller
       '@mercuryworkshop/wisp-js':
         specifier: 'catalog:'
         version: 0.4.1
+      '@prismlab/controller':
+        specifier: workspace:*
+        version: link:../controller
+      '@prismlab/core':
+        specifier: workspace:*
+        version: link:../core
       express:
         specifier: ^4.18.2
         version: 4.21.2(supports-color@8.1.1)
@@ -455,12 +459,12 @@ importers:
         specifier: ^7.7.3
         version: 7.7.3
     devDependencies:
-      '@mercuryworkshop/scramjet':
-        specifier: workspace:*
-        version: link:../core
-      '@mercuryworkshop/scramjet-controller':
+      '@prismlab/controller':
         specifier: workspace:*
         version: link:../controller
+      '@prismlab/core':
+        specifier: workspace:*
+        version: link:../core
       '@types/semver':
         specifier: ^7.8.0
         version: 7.8.0
@@ -4671,6 +4675,14 @@ snapshots:
     optionalDependencies:
       vite: 7.3.1(@types/node@24.9.0)(jiti@2.6.1)(terser@5.44.1)(yaml@2.8.1)
 
+  '@vitest/mocker@4.1.12(vite@7.3.1(@types/node@26.0.1)(jiti@2.6.1)(terser@5.44.1)(yaml@2.8.1))':
+    dependencies:
+      '@vitest/spy': 4.1.12
+      estree-walker: 3.0.3
+      magic-string: 0.30.21
+    optionalDependencies:
+      vite: 7.3.1(@types/node@26.0.1)(jiti@2.6.1)(terser@5.44.1)(yaml@2.8.1)
+
   '@vitest/pretty-format@4.1.12':
     dependencies:
       tinyrainbow: 3.2.0
@@ -6967,6 +6979,33 @@ snapshots:
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@types/node': 24.9.0
+    transitivePeerDependencies:
+      - msw
+
+  vitest@4.1.12(@types/node@26.0.1)(vite@7.3.1(@types/node@26.0.1)(jiti@2.6.1)(terser@5.44.1)(yaml@2.8.1)):
+    dependencies:
+      '@vitest/expect': 4.1.12
+      '@vitest/mocker': 4.1.12(vite@7.3.1(@types/node@26.0.1)(jiti@2.6.1)(terser@5.44.1)(yaml@2.8.1))
+      '@vitest/pretty-format': 4.1.12
+      '@vitest/runner': 4.1.12
+      '@vitest/snapshot': 4.1.12
+      '@vitest/spy': 4.1.12
+      '@vitest/utils': 4.1.12
+      es-module-lexer: 2.0.0
+      expect-type: 1.4.0
+      magic-string: 0.30.21
+      obug: 2.2.1
+      pathe: 2.0.3
+      picomatch: 4.0.3
+      std-env: 4.3.0
+      tinybench: 2.9.0
+      tinyexec: 1.3.1
+      tinyglobby: 0.2.15
+      tinyrainbow: 3.2.0
+      vite: 7.3.1(@types/node@26.0.1)(jiti@2.6.1)(terser@5.44.1)(yaml@2.8.1)
+      why-is-node-running: 2.3.0
+    optionalDependencies:
+      '@types/node': 26.0.1
     transitivePeerDependencies:
       - msw
 

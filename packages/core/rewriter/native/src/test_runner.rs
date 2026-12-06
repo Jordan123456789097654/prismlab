@@ -105,7 +105,7 @@ function check(val) {
 		let files = fs::read_dir("./tests").unwrap();
 
 		let opts = RewriterOptions {
-			prefix: String::from("/scrammedjet/"),
+			prefix: String::from(js::cfg::PREFIX),
 			wrapfn: String::from("$wrap"),
 			wrappropertybase: String::from("$sj_"),
 			wrappropertyfn: String::from("$prop"),

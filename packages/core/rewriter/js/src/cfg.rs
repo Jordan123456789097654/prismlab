@@ -3,6 +3,11 @@ use std::{error::Error, str::FromStr};
 use oxc::allocator::StringBuilder;
 use thiserror::Error as ThisError;
 
+/// The path prefix every proxied URL lives under. The one place the Rust side names it;
+/// it must equal `PREFIX` in `packages/core/src/shared/url-prefix.ts` (the wasm entry takes
+/// it from the config the TypeScript side passes, so only defaults and tests use this).
+pub const PREFIX: &str = "/~/pl/";
+
 pub trait UrlRewriter {
 	fn rewrite(
 		&self,

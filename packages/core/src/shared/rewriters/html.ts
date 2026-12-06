@@ -465,7 +465,7 @@ export function unrewriteHtml(
 			}
 		}
 
-		if ("children" in node) {
+		if ("children" in node && (node.type !== ElementType.Tag || node.name !== "template")) {
 			for (let index = 0; index < node.children.length; index++) {
 				traverse(node.children[index]);
 			}
@@ -624,7 +624,9 @@ function traverseParsedHtml(
 		}
 	}
 
-	traverseChildren(node, context, meta);
+	if (node.name !== "template") {
+		traverseChildren(node, context, meta);
+	}
 
 	return node;
 }

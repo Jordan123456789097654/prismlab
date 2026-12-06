@@ -15,7 +15,7 @@ mod test_runner;
 
 #[derive(Parser)]
 pub struct RewriterOptions {
-	#[clap(long, default_value = "/scrammedjet/")]
+	#[clap(long, default_value = js::cfg::PREFIX)]
 	prefix: String,
 	#[clap(long, default_value = "$wrap")]
 	wrapfn: String,

@@ -1,9 +1,10 @@
-import { server as wisp } from "@mercuryworkshop/wisp-js/server";
+﻿import { server as wisp } from "@mercuryworkshop/wisp-js/server";
 import http from "http";
 import { extract } from "tar";
 import { Readable } from "stream";
 import fs from "fs/promises";
 import { join } from "node:path";
+import { CONTROLLER_GLOBAL } from "../../controller/src/names";
 import {
 	defaultConfig,
 	EPOXY_TRANSPORT_PACKAGE_NAME,
@@ -49,8 +50,8 @@ function routeRequest(
 		res.writeHead(200, { "Content-Type": "application/javascript" });
 		res.end(`importScripts("${config.scramjetControllerSwPath}");
 addEventListener("fetch", (e) => {
-	if ($scramjetController.shouldRoute(e)) {
-		e.respondWith($scramjetController.route(e));
+	if (${CONTROLLER_GLOBAL}.shouldRoute(e)) {
+		e.respondWith(${CONTROLLER_GLOBAL}.route(e));
 	}
 });
 `);

@@ -34,6 +34,15 @@ import type {
 	FrameErrorHooks,
 } from "./types";
 import { assertRuntimeScramjetVersion } from "./version";
+import { PREFIX } from "../../core/src/shared/url-prefix";
+import {
+	CONTROLLER_CHANNEL_NAME,
+	CONTROLLER_DB_NAME,
+	CONTROLLER_GLOBAL,
+	COOKIE_STATE_KEY,
+	STATE_STORE_NAME,
+} from "./names";
+import { CookieSyncQueue, originOf } from "./cookie-queue";
 
 export { versionInfo } from "./version";
 export type Config = {
@@ -46,7 +55,7 @@ export type Config = {
 };
 
 export const config: Config = {
-	prefix: "/~/sj/",
+	prefix: PREFIX,
 	scramjetPath: "/scramjet/scramjet.js",
 	injectPath: "/controller/controller.inject.js",
 	wasmPath: "/scramjet/scramjet.wasm",
@@ -90,10 +99,9 @@ export class ManagedPlugin extends Plugin {
 	}
 }
 
-const COOKIE_DB_NAME = "__scramjet_controller";
-const COOKIE_STORE_NAME = "state";
-const COOKIE_STATE_KEY = "cookies";
-const BROADCASTCHANNEL_NAME = "__scramjet_controller_channel";
+const COOKIE_DB_NAME = CONTROLLER_DB_NAME;
+const COOKIE_STORE_NAME = STATE_STORE_NAME;
+const BROADCASTCHANNEL_NAME = CONTROLLER_CHANNEL_NAME;
 
 let cookieDbPromise: Promise<IDBDatabase> | null = null;
 
@@ -236,6 +244,7 @@ export class Controller {
 	private cookieUpdatedAt = 0;
 	private cookieSyncPromise: Promise<void> | null = null;
 	private cookieSyncDirty = true;
+	private cookieQueue = new CookieSyncQueue();
 	private cookieSyncChannel = new BroadcastChannel(BROADCASTCHANNEL_NAME);
 
 	private wasmAlreadyFetched = false;
@@ -369,12 +378,27 @@ export class Controller {
 						return [response, [response.body]];
 					},
 					sendSetCookie: async ({ cookies, options }) => {
-						await this.loadSavedCookies(true);
-						if (options?.clear) {
-							this.cookieJar.clear();
+						// one queue per origin: a read-modify-write for an origin
+						// never interleaves with another for the same origin
+						let clearPending = !!options?.clear;
+						await this.cookieQueue.writeEntries(
+							cookies,
+							async (_origin, group) => {
+								await this.loadSavedCookies(true);
+								if (clearPending) {
+									clearPending = false;
+									this.cookieJar.clear();
+								}
+								this.applyCookieSyncEntries(group);
+								await this.persistCookies();
+							}
+						);
+						if (clearPending) {
+							await this.cookieQueue.write(originOf(location.href), async () => {
+								this.cookieJar.clear();
+								await this.persistCookies();
+							});
 						}
-						this.applyCookieSyncEntries(cookies);
-						await this.persistCookies();
 						await this.propagateCookieSync(cookies, options);
 					},
 					connect: async ({ url, protocols, requestHeaders, port }) => {
@@ -693,12 +717,12 @@ function yieldGetInjectScripts(
 				"data:text/javascript;charset=utf-8;base64," +
 					base64Encode(`
 					document.querySelectorAll("script[scramjet-injected]").forEach(script => script.remove());
-					$scramjetController.load({
+					globalThis.__CONTROLLER_GLOBAL__.load({
 						config: ${JSON.stringify(config)},
 						sjconfig: ${JSON.stringify(sjconfig)},
 						prefix: new URL("${prefix.href}"),
 						cookies: ${JSON.stringify(cookieJar.dump())},
-						yieldGetInjectScripts: ${yieldGetInjectScripts.toString()},
+						yieldGetInjectScripts: ${yieldGetInjectScripts.toString().replace("__CONTROLLER_GLOBAL__", CONTROLLER_GLOBAL)},
 						codecEncode: ${codecEncode.toString()},
 						codecDecode: ${codecDecode.toString()},
 						initHeaders: ${JSON.stringify(htmlcontext.headers ?? [])},

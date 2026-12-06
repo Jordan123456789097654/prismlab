@@ -7,6 +7,7 @@ import type {
 import { RpcHelper } from "@prismlab/rpc";
 import type { Config } from ".";
 import { CONTROLLERFRAME } from "./symbols";
+import { installWorkerProxy } from "./worker-url";
 import type {
 	SerializedCookieSyncEntry,
 	ControllerToTransport,
@@ -350,6 +351,16 @@ class ExecutionContextWrapper {
 		if (controllerFrame)
 			Tap.dispatch(controllerFrame.hooks.init.pre, frameInitContext, {});
 		this.client.hook();
+		if (
+			"Worker" in this.global &&
+			typeof (this.global as any).Worker === "function"
+		) {
+			installWorkerProxy(this.global as unknown as { Worker: typeof Worker }, {
+				prefix: this.init.prefix.pathname,
+				encode: this.init.codecEncode,
+				base: this.global.location?.href ?? this.init.prefix.origin + "/",
+			});
+		}
 		if (controllerFrame)
 			Tap.dispatch(controllerFrame.hooks.init.post, frameInitContext, {});
 	}
