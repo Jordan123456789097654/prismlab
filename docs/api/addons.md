@@ -43,6 +43,29 @@ curl http://localhost:8080/api/v1/addons
 | `disabled` | The addon loaded but is turned off. |
 | `failed` | The addon could not load. `error` explains why. |
 
+## Demo UI registry
+
+`GET /api/v1/addons/ui`
+
+Returns the UI components that enabled addons have registered through `prism.demo`.
+
+```bash
+curl http://localhost:8080/api/v1/addons/ui
+```
+
+```json
+{
+  "buttons": [
+    { "addonId": "dark-demo", "id": "toggle-dark", "label": "Dark", "icon": "moon" }
+  ],
+  "panels": [],
+  "shortcuts": [],
+  "settingsSections": []
+}
+```
+
+Only components from currently-enabled addons appear in the response.
+
 ## Enable an addon
 
 `POST /api/v1/addons/:id/enable`

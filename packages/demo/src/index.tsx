@@ -2,9 +2,9 @@ import LoadInterstitial from "./components/LoadInterstitial";
 import App from "./App";
 import LibcurlClient from "@mercuryworkshop/libcurl-transport";
 import EpoxyClient from "@mercuryworkshop/epoxy-transport";
-import { defaultConfigDev } from "@mercuryworkshop/scramjet";
-import { Controller } from "@mercuryworkshop/scramjet-controller";
-import { HttpCachePlugin } from "@mercuryworkshop/scramjet-utils";
+import { defaultConfigDev } from "@prismlab/core";
+import { Controller } from "@prismlab/controller";
+import { HttpCachePlugin } from "@prismlab/utils";
 import { demoSettingsStore } from "./store";
 
 let app = document.getElementById("app")!;

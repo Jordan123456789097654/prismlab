@@ -1,4 +1,4 @@
-import { type MethodsDefinition, RpcHelper } from "@mercuryworkshop/rpc";
+import { type MethodsDefinition, RpcHelper } from "@prismlab/rpc";
 import {
 	BareResponse,
 	type ProxyTransport,
@@ -21,7 +21,7 @@ import {
 	type ScramjetInterface,
 	Plugin,
 	unrewriteUrl,
-} from "@mercuryworkshop/scramjet";
+} from "@prismlab/core";
 import { CONTROLLERFRAME } from "./symbols";
 import type {
 	FrameInitHooks,

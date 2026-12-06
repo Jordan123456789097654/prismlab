@@ -18,12 +18,12 @@ export const WISP_PORT = PORT + 1;
 const distRoot = process.env.RUNWAY_SCRAMJET_ROOT;
 const coreDist = distRoot
 	? path.join(distRoot, "packages/core/dist")
-	: path.join(packageRoot, "node_modules/@mercuryworkshop/scramjet/dist");
+	: path.join(packageRoot, "node_modules/@prismlab/core/dist");
 const controllerDist = distRoot
 	? path.join(distRoot, "packages/controller/dist")
 	: path.join(
 			packageRoot,
-			"node_modules/@mercuryworkshop/scramjet-controller/dist"
+			"node_modules/@prismlab/controller/dist"
 		);
 
 export async function startHarness() {

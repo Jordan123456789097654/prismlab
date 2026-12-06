@@ -1,5 +1,5 @@
-import { versionInfo as scramjetVersionInfo } from "@mercuryworkshop/scramjet";
-import { versionInfo as controllerVersionInfo } from "@mercuryworkshop/scramjet-controller";
+import { versionInfo as scramjetVersionInfo } from "@prismlab/core";
+import { versionInfo as controllerVersionInfo } from "@prismlab/controller";
 import parse from "semver/functions/parse";
 
 declare const SCRAMJET_EXPECTED_VERSION: string;
@@ -54,24 +54,24 @@ function assertVersionCompatible(
 export function assertDependencyVersions() {
 	if (typeof scramjetVersionInfo === "undefined") {
 		console.error(
-			"@mercuryworkshop/scramjet is not loaded. Load scramjet before scramjet-utils."
+			"@prismlab/core is not loaded. Load scramjet before scramjet-utils."
 		);
 	}
 
 	assertVersionCompatible(
-		"@mercuryworkshop/scramjet",
+		"@prismlab/core",
 		SCRAMJET_EXPECTED_VERSION,
 		scramjetVersionInfo.version
 	);
 
 	if (typeof controllerVersionInfo === "undefined") {
 		console.error(
-			"@mercuryworkshop/scramjet-controller is not loaded. Load the controller before scramjet-utils."
+			"@prismlab/controller is not loaded. Load the controller before scramjet-utils."
 		);
 	}
 
 	assertVersionCompatible(
-		"@mercuryworkshop/scramjet-controller",
+		"@prismlab/controller",
 		CONTROLLER_EXPECTED_VERSION,
 		controllerVersionInfo.version
 	);

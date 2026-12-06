@@ -61,19 +61,7 @@ Set `host = 127.0.0.1` in the config so PrismLab listens only on the local machi
 
 ## Docker
 
-A sample `Dockerfile` for a production image:
-
-```dockerfile
-FROM node:22-bookworm-slim
-RUN apt-get update && apt-get install -y curl build-essential && rm -rf /var/lib/apt/lists/*
-RUN curl https://sh.rustup.rs -sSf | sh -s -- -y
-ENV PATH="/root/.cargo/bin:${PATH}"
-WORKDIR /app
-COPY . .
-RUN ./cv build
-EXPOSE 8080
-CMD ["node", "server.js"]
-```
+The repository includes a multi-stage `Dockerfile`. The build stage installs Node 22, Rust, and pnpm, then runs `./cv build` to compile the Rust rewriter to WASM and bundle all packages. The runtime stage copies only the files the server needs into a clean Node 22 image.
 
 Build and run:
 
@@ -81,6 +69,17 @@ Build and run:
 docker build -t prismlab .
 docker run -p 8080:8080 -v $(pwd)/prismlab.config.txt:/app/prismlab.config.txt prismlab
 ```
+
+Override settings at runtime with `PRISM_` environment variables:
+
+```bash
+docker run -p 8080:8080 \
+  -e PRISM_LOG_LEVEL=basic \
+  -e PRISM_PUBLIC_URL=https://prism.example.com \
+  prismlab
+```
+
+`PORT` is read by `server/config.js`. Pass it if you want the server to listen on a different port inside the container.
 
 ## Updating
 

@@ -1,5 +1,5 @@
-import { ManagedPlugin } from "@mercuryworkshop/scramjet-controller";
-import type { Frame } from "@mercuryworkshop/scramjet-controller";
+import { ManagedPlugin } from "@prismlab/controller";
+import type { Frame } from "@prismlab/controller";
 import {
 	setupAlwaysLastBubble,
 	type AddAlwaysLastEventListener,

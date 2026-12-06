@@ -2,7 +2,7 @@ import {
 	rewriteCss,
 	rewriteUrl,
 	unrewriteCss,
-} from "@mercuryworkshop/scramjet/bundled";
+} from "@prismlab/core/bundled";
 import { directTest, type Test } from "../testcommon.ts";
 
 function createRewriteContext() {

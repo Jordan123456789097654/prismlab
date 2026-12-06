@@ -45,11 +45,12 @@ default_theme = dark
 | `max_response_mb` | number | `64` | Largest response, in megabytes, the proxy passes through. |
 | `timeout_seconds` | number | `60` | How long one request may take before it is stopped. |
 
-### Blocklist
+### Blocklist and private addresses
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
 | `blocklist` | text | `blocklist.txt` | Path to the blocklist file. Set to `none` to turn the blocklist off. See [Blocklist](guides/blocklist.md). |
+| `block_private_addresses` | yes/no | `no` | Refuse proxy requests whose hostname resolves to a private or loopback address (such as `localhost`, `10.x.x.x`, `192.168.x.x`, or cloud metadata addresses). Enable this before exposing PrismLab on the internet. See [Security](guides/security.md). |
 
 ### Logging
 
@@ -96,15 +97,11 @@ The addon reads these values through `prism.settings`. See [Addon settings](addo
 
 ## Environment variables
 
-Values in the config file can be overridden by environment variables. The name is the key in upper case with a `PRISM_` prefix.
+Values in the config file can be overridden by environment variables. The name is the key in upper case with a `PRISM_` prefix. For example, `PRISM_PORT`, `PRISM_RATE_LIMIT_PER_MINUTE`, `PRISM_LOG_LEVEL`, `PRISM_BLOCK_PRIVATE_ADDRESSES`. Every key in the table above has a matching `PRISM_` variable.
 
-| Config key | Environment variable |
-| --- | --- |
-| `port` | `PRISM_PORT` |
-| `rate_limit_per_minute` | `PRISM_RATE_LIMIT_PER_MINUTE` |
-| `log_level` | `PRISM_LOG_LEVEL` |
+**Priority order** (highest wins): `PRISM_<KEY>` environment variable → `PORT` environment variable (port only) → config file → built-in default.
 
-Railway uses environment variables for its `PORT` setting, so PrismLab reads that too. See [Railway](deploy/railway.md).
+The bare `PORT` environment variable (without the `PRISM_` prefix) sets the port number. Railway and similar platforms set it automatically. It wins over the config file, but `PRISM_PORT` wins over `PORT`. See [Railway](deploy/railway.md).
 
 ## Validation
 

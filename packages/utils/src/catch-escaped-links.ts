@@ -1,6 +1,6 @@
-import { ScramjetHeaders } from "@mercuryworkshop/scramjet";
-import { ManagedPlugin } from "@mercuryworkshop/scramjet-controller";
-import type { Frame } from "@mercuryworkshop/scramjet-controller";
+import { ScramjetHeaders } from "@prismlab/core";
+import { ManagedPlugin } from "@prismlab/controller";
+import type { Frame } from "@prismlab/controller";
 
 /**
  * Intercepts top-level navigation requests (triggered by clicking "open in new tab" on a link, or window.open)

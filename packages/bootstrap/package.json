@@ -1,5 +1,5 @@
 {
-	"name": "@mercuryworkshop/proxy-bootstrap",
+	"name": "@prismlab/bootstrap",
 	"version": "0.0.5",
 	"type": "module",
 	"packageManager": "pnpm@10.12.1",
@@ -8,12 +8,12 @@
 	"license": "AGPL-3.0-only",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/MercuryWorkshop/scramjet.git",
+		"url": "https://github.com/Jordan123456789097654/prismlab.git",
 		"directory": "packages/bootstrap"
 	},
 	"dependencies": {
 		"@mercuryworkshop/wisp-js": "catalog:",
-		"@mercuryworkshop/scramjet-controller": "workspace:*",
+		"@prismlab/controller": "workspace:*",
 		"tar": "^7.5.1"
 	},
 	"devDependencies": {

@@ -4,7 +4,7 @@ import type {
 	TransferrableResponse,
 } from "@mercuryworkshop/proxy-transports";
 
-import { RpcHelper } from "@mercuryworkshop/rpc";
+import { RpcHelper } from "@prismlab/rpc";
 import type { Config } from ".";
 import { CONTROLLERFRAME } from "./symbols";
 import type {
@@ -22,7 +22,7 @@ import {
 	type CookieSyncOptions,
 	type ScramjetConfig,
 	type ScramjetContext,
-} from "@mercuryworkshop/scramjet";
+} from "@prismlab/core";
 
 const MessagePort_postMessage = MessagePort.prototype.postMessage;
 const postMessage = (

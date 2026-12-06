@@ -7,7 +7,7 @@ import {
 	splitFragment,
 	unrewriteCss,
 	unrewriteUrl,
-} from "@mercuryworkshop/scramjet/bundled";
+} from "@prismlab/core/bundled";
 import { directTest, type Test } from "../testcommon.ts";
 
 /**

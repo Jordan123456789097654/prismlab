@@ -1,4 +1,4 @@
-import { versionInfo as scramjetVersionInfo } from "@mercuryworkshop/scramjet";
+import { versionInfo as scramjetVersionInfo } from "@prismlab/core";
 import parse from "semver/functions/parse";
 
 declare const SCRAMJET_EXPECTED_VERSION: string;
@@ -52,12 +52,12 @@ function assertVersionCompatible(
 export function assertRuntimeScramjetVersion() {
 	if (typeof scramjetVersionInfo === "undefined") {
 		throw new Error(
-			"@mercuryworkshop/scramjet is not loaded. Load scramjet before the controller."
+			"@prismlab/core is not loaded. Load scramjet before the controller."
 		);
 	}
 
 	assertVersionCompatible(
-		"@mercuryworkshop/scramjet",
+		"@prismlab/core",
 		SCRAMJET_EXPECTED_VERSION,
 		scramjetVersionInfo.version
 	);

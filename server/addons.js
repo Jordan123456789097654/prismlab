@@ -30,7 +30,8 @@ export class AddonHost {
 		this.settings = settings; // addon id -> settings object from the config
 		this.log = log;
 		this.addons = new Map(); // id -> { id, name, description, version, status, enabled, error, hooks }
-		this.hooks = { start: [], stop: [], request: [], response: [] };
+		this.hooks = { start: [], stop: [], request: [], response: [], rewriteUrl: [], rewriteHtml: [], signIn: [], signOut: [], visit: [] };
+		this.demoUi = { buttons: [], panels: [], shortcuts: [], settingsSections: [] };
 		this.routes = []; // { method, path, handler, addon }
 	}
 
@@ -110,10 +111,42 @@ export class AddonHost {
 				},
 			},
 			request: {
-				// Called with the outgoing request headers object. Change it in place.
-				onRequest: (fn) => wrap(self.hooks.request, (ctx) => fn(ctx.headers, ctx)),
+				// Called with the full request context { url, method, headers, clientIp }. Change headers in place.
+				onRequest: (fn) => wrap(self.hooks.request, fn),
 				// Called with { status, headers, body } from the site. Change headers in place.
 				onResponse: (fn) => wrap(self.hooks.response, fn),
+			},
+			rewrite: {
+				// onUrl: hook receives a URL object; mutate it or return a new URL string.
+				onUrl: (fn) => wrap(self.hooks.rewriteUrl, fn),
+				// onHtml: hook receives HTML string; return new HTML string.
+				onHtml: (fn) => wrap(self.hooks.rewriteHtml, fn),
+			},
+			// Demo UI registration. Handlers (onClick, render) are browser-side and not stored.
+			// Declarative metadata is exposed through GET /api/v1/addons/ui.
+			demo: {
+				addButton: ({ onClick, ...meta } = {}) => {
+					self.demoUi.buttons.push({ addonId: entry.id, ...meta });
+				},
+				addPanel: ({ render, ...meta } = {}) => {
+					self.demoUi.panels.push({ addonId: entry.id, ...meta });
+				},
+				addShortcut: (keys, _handler) => {
+					if (typeof keys === "string") self.demoUi.shortcuts.push({ addonId: entry.id, keys });
+				},
+				addSettingsSection: (options = {}) => {
+					self.demoUi.settingsSections.push({ addonId: entry.id, ...options });
+				},
+			},
+			// Accounts: register listeners for sign-in/out events emitted by an accounts addon.
+			accounts: {
+				onSignIn: (fn) => wrap(self.hooks.signIn, fn),
+				onSignOut: (fn) => wrap(self.hooks.signOut, fn),
+			},
+			// History: register a visitor listener. list() returns [] — storage is not in core.
+			history: {
+				onVisit: (fn) => wrap(self.hooks.visit, fn),
+				list: async (_options) => [],
 			},
 		};
 	}
@@ -166,6 +199,82 @@ export class AddonHost {
 				this.log.error(`[${h.addon}] onStop error: ${err && err.message ? err.message : err}`);
 			}
 		}
+	}
+
+	// Passes url (a URL object) through every registered onUrl hook.
+	// Hooks may mutate url in place or return a new URL string.
+	// Never throws: errors are logged and the hook is skipped.
+	async applyRewriteUrl(url) {
+		for (const h of this.hooks.rewriteUrl) {
+			try {
+				const result = await h.fn(url);
+				if (typeof result === "string") {
+					url.href = new URL(result).href;
+				}
+			} catch (err) {
+				this.log.error(`[${h.addon}] rewriteUrl error: ${err && err.message ? err.message : err}`);
+			}
+		}
+		return url;
+	}
+
+	// Passes html through every registered onHtml hook.
+	// Each hook receives the current HTML string and may return a new string.
+	// Never throws: errors are logged and the hook is skipped.
+	async applyRewriteHtml(html) {
+		for (const h of this.hooks.rewriteHtml) {
+			try {
+				const result = await h.fn(html);
+				if (typeof result === "string") html = result;
+			} catch (err) {
+				this.log.error(`[${h.addon}] rewriteHtml error: ${err && err.message ? err.message : err}`);
+			}
+		}
+		return html;
+	}
+
+	// Fires all onSignIn callbacks. Called by an addon that provides accounts.
+	async emitSignIn(user) {
+		for (const h of this.hooks.signIn) {
+			try {
+				await h.fn({ user });
+			} catch (err) {
+				this.log.error(`[${h.addon}] onSignIn error: ${err && err.message ? err.message : err}`);
+			}
+		}
+	}
+
+	// Fires all onSignOut callbacks.
+	async emitSignOut(user) {
+		for (const h of this.hooks.signOut) {
+			try {
+				await h.fn({ user });
+			} catch (err) {
+				this.log.error(`[${h.addon}] onSignOut error: ${err && err.message ? err.message : err}`);
+			}
+		}
+	}
+
+	// Fires all onVisit callbacks. Called by an addon that tracks history.
+	async emitVisit(visit) {
+		for (const h of this.hooks.visit) {
+			try {
+				await h.fn(visit);
+			} catch (err) {
+				this.log.error(`[${h.addon}] onVisit error: ${err && err.message ? err.message : err}`);
+			}
+		}
+	}
+
+	// Returns the demo UI registry filtered to currently-enabled addons.
+	getDemoUi() {
+		const enabled = (addonId) => this.isEnabled(addonId);
+		return {
+			buttons: this.demoUi.buttons.filter((b) => enabled(b.addonId)),
+			panels: this.demoUi.panels.filter((p) => enabled(p.addonId)),
+			shortcuts: this.demoUi.shortcuts.filter((s) => enabled(s.addonId)),
+			settingsSections: this.demoUi.settingsSections.filter((s) => enabled(s.addonId)),
+		};
 	}
 }
 

@@ -1,5 +1,5 @@
 {
-	"name": "@mercuryworkshop/scramjet",
+	"name": "@prismlab/core",
 	"version": "3.0.0-alpha.1",
 	"license": "AGPL-3.0-only",
 	"description": "An experimental web proxy that aims to be the successor to Ultraviolet",
@@ -9,7 +9,7 @@
 	"types": "./dist/types/typesEntry.d.ts",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/MercuryWorkshop/scramjet"
+		"url": "https://github.com/Jordan123456789097654/prismlab"
 	},
 	"exports": {
 		".": {

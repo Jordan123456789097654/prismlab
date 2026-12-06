@@ -84,6 +84,12 @@ export function createApi({ settings, addons, blocklist, log, limiter, startedAt
 			return send(res, 200, { addons: addons.list() }, res.extraHeaders);
 		}
 
+		// ── GET /addons/ui ────────────────────────────────────────────────────────
+		if (path === "/addons/ui") {
+			if (method !== "GET") return fail(res, 405, "method_not_allowed", "Use GET for this endpoint.", { ...res.extraHeaders, allow: "GET" });
+			return send(res, 200, addons.getDemoUi(), res.extraHeaders);
+		}
+
 		// ── POST /addons/:id/enable|disable ───────────────────────────────────────
 		const toggle = path.match(/^\/addons\/([a-zA-Z0-9._-]+)\/(enable|disable)$/);
 		if (toggle) {

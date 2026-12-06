@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  node-tests:
+    name: Node tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run server tests
+        run: |
+          if [ -d tests/server ]; then
+            node --test tests/server/*.test.js
+          else
+            echo "tests/server/ not found, skipping"
+          fi
+
+  syntax-check:
+    name: Syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check server.js and server/ syntax
+        run: |
+          node --check server.js
+          find server/ -name '*.js' -exec node --check {} \;
+
+  docs:
+    name: Docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+      - name: Install mkdocs-material
+        run: pip install mkdocs-material
+      - name: Build docs
+        run: mkdocs build --strict

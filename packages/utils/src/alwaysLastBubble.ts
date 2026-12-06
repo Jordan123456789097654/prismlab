@@ -2,7 +2,7 @@ import {
 	readAddEventListenerOptions,
 	readEventListenerOptions,
 	type ScramjetClient,
-} from "@mercuryworkshop/scramjet";
+} from "@prismlab/core";
 
 export function setupAlwaysLastBubble(
 	client: ScramjetClient,

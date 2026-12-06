@@ -1,6 +1,6 @@
 import { createStore, css, type Component } from "dreamland/core";
-import type { IncumbencyMode, ScramjetFlags } from "@mercuryworkshop/scramjet";
-import { defaultConfigDev } from "@mercuryworkshop/scramjet";
+import type { IncumbencyMode, ScramjetFlags } from "@prismlab/core";
+import { defaultConfigDev } from "@prismlab/core";
 import { cachePlugin, controller } from "..";
 
 const flagStore = createStore<ScramjetFlags>(
@@ -30,7 +30,7 @@ if (!Object.hasOwn(incumbencyModes, flagStore.incumbency as string)) {
 const flagDescriptions: Record<keyof ScramjetFlags, string> = {
 	syncxhr: "Enable synchronous XMLHttpRequest support",
 	disableComputedWrap: "Skip deep js interception for better runtime speed",
-	cleanErrors: "prevent sites from noticing scramjet stack frames",
+	cleanErrors: "prevent sites from noticing prismlab stack frames",
 	sourcemaps:
 		"prevent sites from noticing javascript transformations (at a performance cost)",
 	destructureRewrites:
@@ -111,7 +111,7 @@ const FlagEditor: Component<
 			{use(this.isOpen).andThen(
 				<div class="editor-panel">
 					<div class="header">
-						<h3>Scramjet Feature Flags</h3>
+						<h3>PrismLab Feature Flags</h3>
 						<div class="header-actions">
 							<button class="cache-bust-button" on:click={bustCache}>
 								Bust Cache

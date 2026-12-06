@@ -49,9 +49,9 @@ import {
 import {
 	type ScramjetFetchRequest,
 	type ScramjetHeaders,
-} from "@mercuryworkshop/scramjet";
-import { ManagedPlugin } from "@mercuryworkshop/scramjet-controller";
-import type { Frame } from "@mercuryworkshop/scramjet-controller";
+} from "@prismlab/core";
+import { ManagedPlugin } from "@prismlab/controller";
+import type { Frame } from "@prismlab/controller";
 
 export const CACHE_NAME = "scramjet-http-cache-v2";
 

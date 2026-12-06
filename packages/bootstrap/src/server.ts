@@ -162,7 +162,7 @@ async function getDownloadedPackageVersion(
 
 async function updateScramjet(controllerMeta: any) {
 	const scramjetVersion =
-		controllerMeta.devDependencies["@mercuryworkshop/scramjet"];
+		controllerMeta.devDependencies["@prismlab/core"];
 
 	console.log(`Fetching scramjet version: ${scramjetVersion}`);
 	const scramjetRes = await fetch(

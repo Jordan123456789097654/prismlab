@@ -236,6 +236,16 @@ export async function fetchThroughProxy({ rawUrl, settings, blocklist, addons, c
 		const resCtx = { status: response.status, headers, body, url: url.href };
 		await addons.runHooks("response", resCtx);
 
+		// Apply HTML rewrite hooks only when at least one is registered.
+		if (addons.hooks.rewriteHtml.length > 0) {
+			const ct = (resCtx.headers["content-type"] || "").toLowerCase();
+			if (ct.includes("text/html")) {
+				const htmlStr = resCtx.body.toString("utf8");
+				const rewritten = await addons.applyRewriteHtml(htmlStr);
+				resCtx.body = Buffer.from(rewritten, "utf8");
+			}
+		}
+
 		const changed = [...new Set(addons.hooks.response.map((h) => h.addon))].join(",");
 		return {
 			status: resCtx.status,

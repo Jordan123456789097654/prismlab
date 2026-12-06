@@ -62,7 +62,7 @@ Runs when the server is shutting down. Use it to close files or timers.
 
 ### onRequest(callback)
 
-Runs for every incoming request to the server, before PrismLab handles it. Return `{ block: true, status: 403, message }` to refuse it.
+Runs before each proxied request (made through `/api/v1/proxy`) is sent to the site. It does not run for API calls, the demo, or addon routes. Return `{ block: true, status: 403, message }` to refuse the request.
 
 ```js
 prism.server.onRequest((req) => {

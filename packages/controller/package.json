@@ -1,5 +1,5 @@
 {
-	"name": "@mercuryworkshop/scramjet-controller",
+	"name": "@prismlab/controller",
 	"version": "0.2.0-alpha.1",
 	"type": "module",
 	"packageManager": "pnpm@10.12.1",
@@ -9,7 +9,7 @@
 	"types": "./dist/types/typesEntry.d.ts",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/MercuryWorkshop/scramjet.git",
+		"url": "https://github.com/Jordan123456789097654/prismlab.git",
 		"directory": "packages/controller"
 	},
 	"exports": {
@@ -23,7 +23,7 @@
 		}
 	},
 	"peerDependencies": {
-		"@mercuryworkshop/scramjet": "*"
+		"@prismlab/core": "*"
 	},
 	"dependencies": {
 		"@fastify/deepmerge": "^3.2.1",
@@ -31,8 +31,8 @@
 		"semver": "^7.7.3"
 	},
 	"devDependencies": {
-		"@mercuryworkshop/rpc": "workspace:*",
-		"@mercuryworkshop/scramjet": "workspace:*",
+		"@prismlab/rpc": "workspace:*",
+		"@prismlab/core": "workspace:*",
 		"@types/semver": "^7.8.0",
 		"@types/serviceworker": "^0.0.197"
 	}

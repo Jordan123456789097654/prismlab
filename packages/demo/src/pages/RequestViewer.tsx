@@ -11,8 +11,8 @@ import {
 	isXmlMimeType,
 	parseMimeType,
 	Plugin as ScramjetPlugin,
-} from "@mercuryworkshop/scramjet";
-import type { Frame } from "@mercuryworkshop/scramjet-controller";
+} from "@prismlab/core";
+import type { Frame } from "@prismlab/controller";
 import { demoSettingsStore } from "../store";
 import Monaco from "../components/Monaco";
 import { browserState } from "./BrowserView";

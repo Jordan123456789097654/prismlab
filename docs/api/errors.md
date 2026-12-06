@@ -35,7 +35,6 @@ All API errors use one shape, so programs can handle them the same way.
 | 429 | `too_many_connections` | The IP has too many concurrent open connections (`max_connections_per_ip`). |
 | 429 | `rate_limited` | Too many requests in one minute (`rate_limit_per_minute`). |
 | 500 | `addon_failed` | An addon threw an error while handling the request. Check the server log. |
-| 500 | `config_invalid` | A configuration value is missing or out of range. This is a server-startup or config-reload error. |
 | 500 | `internal_error` | An unexpected error occurred on the server. Check the log. |
 | 502 | `upstream_unreachable` | The target website could not be reached (DNS failure, connection refused, etc.). |
 | 508 | `too_many_redirects` | The site redirected more than 10 times. |

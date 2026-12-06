@@ -7,12 +7,12 @@ import {
 import {
 	CatchEscapedLinksPlugin,
 	UrlWatcherPlugin,
-} from "@mercuryworkshop/scramjet-utils";
-import { versionInfo } from "@mercuryworkshop/scramjet";
+} from "@prismlab/utils";
+import { versionInfo } from "@prismlab/core";
 import { cachePlugin, controller } from "..";
 import { demoSettingsStore, normalizeHomeUrl } from "../store";
 import homepage from "./homepage.html?raw";
-import type { Frame } from "@mercuryworkshop/scramjet-controller";
+import type { Frame } from "@prismlab/controller";
 
 export const browserState = createState({
 	url: demoSettingsStore.homeUrl,
@@ -170,15 +170,15 @@ const BrowserView: Component<
 		});
 		let realHomepage = homepage;
 		realHomepage = realHomepage.replaceAll(
-			"{{SCRAMJET_VERSION}}",
+			"{{PRISMLAB_VERSION}}",
 			String(versionInfo.version)
 		);
 		realHomepage = realHomepage.replaceAll(
-			"{{SCRAMJET_BUILD}}",
+			"{{PRISMLAB_BUILD}}",
 			String(versionInfo.build)
 		);
 		realHomepage = realHomepage.replaceAll(
-			"{{SCRAMJET_DATE_PRETTY}}",
+			"{{PRISMLAB_DATE_PRETTY}}",
 			new Date(versionInfo.date).toLocaleString(undefined, {
 				dateStyle: "short",
 				timeStyle: "short",

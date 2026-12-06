@@ -1197,8 +1197,8 @@ async function main() {
 				__dirname,
 				"..",
 				"node_modules",
-				"@mercuryworkshop",
-				"scramjet",
+				"@prismlab",
+				"core",
 				"dist",
 				"scramjet.js"
 			);
