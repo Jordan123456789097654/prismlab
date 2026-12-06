@@ -23,6 +23,10 @@ COPY . .
 # Install Node dependencies
 RUN pnpm install --frozen-lockfile
 
+# The rewriter builds the standard library from source (-Z build-std), which
+# needs the rust-src component on nightly. Install it explicitly.
+RUN rustup toolchain install nightly --profile minimal -c rust-src -t wasm32-unknown-unknown
+
 # Build all packages.
 # CV_YES=1 allows cv to install missing cargo tools without prompting
 # (wasm-bindgen-cli 0.2.105, wasm-opt, wasm-snip); they are fetched once
