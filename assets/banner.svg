@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="PrismLab banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#1b1140"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8ab4f8"/>
+      <stop offset="0.5" stop-color="#c58af9"/>
+      <stop offset="1" stop-color="#f28b82"/>
+    </linearGradient>
+    <linearGradient id="prism" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c58af9" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#8ab4f8" stop-opacity="0.6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <!-- light beam entering the prism -->
+  <line x1="60" y1="150" x2="430" y2="150" stroke="#e8eaed" stroke-width="4" stroke-opacity="0.85"/>
+  <polygon points="430,70 560,230 300,230" fill="url(#prism)" stroke="#e8eaed" stroke-width="3" stroke-opacity="0.8"/>
+  <!-- split rays -->
+  <line x1="520" y1="180" x2="1100" y2="90" stroke="#8ab4f8" stroke-width="5" stroke-opacity="0.9"/>
+  <line x1="530" y1="195" x2="1100" y2="150" stroke="#c58af9" stroke-width="5" stroke-opacity="0.9"/>
+  <line x1="540" y1="210" x2="1100" y2="210" stroke="#f28b82" stroke-width="5" stroke-opacity="0.9"/>
+  <!-- wordmark -->
+  <text x="700" y="150" font-family="Segoe UI, system-ui, sans-serif" font-size="96" font-weight="700" letter-spacing="-2" fill="#e8eaed">Prism<tspan fill="#8ab4f8">Lab</tspan></text>
+  <text x="702" y="200" font-family="Segoe UI, system-ui, sans-serif" font-size="26" fill="#9aa0a6">Open source web proxy, addons, and API</text>
+  <rect x="0" y="292" width="1200" height="8" fill="url(#beam)"/>
+</svg>
