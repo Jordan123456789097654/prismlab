@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="PrismLab: open source web proxy, addons, and API" width="100%" />
+<img src="logo.svg" alt="PrismLab" height="90" />
 
 <br />
 
