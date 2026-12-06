@@ -9,10 +9,11 @@ export type ProxyFrame = { go(url: string): void; reload(): void };
 let controller: any = null;
 let starting: Promise<void> | null = null;
 
+// Every proxied request goes through this hosted Wisp server (Railway).
+const WISP_URL = "wss://prxy.onboardops.org/wisp/";
+
 function wispUrl(): string {
-	const fromEnv = (import.meta as any).env?.VITE_WISP_URL as string | undefined;
-	if (fromEnv) return fromEnv;
-	return `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/wisp/`;
+	return WISP_URL;
 }
 
 export function startProxy(): Promise<void> {
