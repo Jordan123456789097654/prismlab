@@ -1,0 +1,85 @@
+site_name: PrismLab Docs
+site_description: Documentation for PrismLab, an open source web proxy with addons and an API.
+site_url: https://Jordan123456789097654.github.io/prismlab/
+repo_url: https://github.com/Jordan123456789097654/prismlab
+repo_name: Jordan123456789097654/prismlab
+edit_uri: edit/main/docs/
+docs_dir: docs
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - content.code.copy
+    - content.action.edit
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+plugins:
+  - search
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation: getting-started.md
+      - Your first run: guides/first-run.md
+      - Project layout: guides/project-layout.md
+  - Configuration:
+      - Config file reference: config.md
+      - Limits and safety: guides/limits.md
+      - Blocklist: guides/blocklist.md
+      - Logging: guides/logging.md
+  - Addons:
+      - Overview: addons.md
+      - Writing an addon: addons/writing.md
+      - Addon hooks: addons/hooks.md
+      - Demo UI: addons/demo-ui.md
+      - Accounts and history: addons/accounts-history.md
+      - Settings: addons/settings.md
+      - Examples: addons/examples.md
+      - Troubleshooting addons: addons/troubleshooting.md
+  - API:
+      - Overview: api.md
+      - Status: api/status.md
+      - Config: api/config.md
+      - Addons: api/addons.md
+      - Proxy: api/proxy.md
+      - Errors and limits: api/errors.md
+      - Examples: api/examples.md
+  - Deployment:
+      - Railway: deploy/railway.md
+      - Docker and VPS: deploy/vps.md
+      - Publishing these docs: deploy/github-pages.md
+  - Guides:
+      - Architecture: guides/architecture.md
+      - How rewriting works: guides/rewriting.md
+      - Security: guides/security.md
+      - Troubleshooting: guides/troubleshooting.md
+      - FAQ: guides/faq.md
+  - Contributing:
+      - How to contribute: contributing.md
+      - Building from source: guides/building.md
+      - Changelog: changelog.md
+  - Credits and license: credits.md
