@@ -10,8 +10,7 @@
 		"noEmit": false,
 		"strict": false,
 		"noUnusedLocals": false,
-		"noUnusedParameters": false,
-		"rootDir": "./src"
+		"noUnusedParameters": false
 	},
 	"include": [
 		"src"

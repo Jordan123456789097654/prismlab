@@ -1,3 +1,10 @@
+---
+template: home.html
+hide:
+  - navigation
+  - toc
+---
+
 # PrismLab
 
 PrismLab is an open source, interception-based web proxy that loads web content through your own server, sandboxes it in the browser, and lets you extend it with addons — all configured with a single plain-text file.

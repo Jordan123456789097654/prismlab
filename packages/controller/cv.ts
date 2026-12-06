@@ -19,7 +19,7 @@ export default definePackage(import.meta.dirname, {
 				"dist/controller-external.mjs",
 				"dist/controller.sw.js",
 				"dist/controller.inject.js",
-				"dist/types/typesEntry.d.ts",
+				"dist/types/controller/src/typesEntry.d.ts",
 			],
 			run: async (ctx) => {
 				await runRspack(

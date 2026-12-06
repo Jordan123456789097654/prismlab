@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <script>
+    // Force dark (slate) scheme before first paint
+    (function () {
+      var key = '__md_color_scheme';
+      try { if (!localStorage.getItem(key)) { localStorage.setItem(key, 'slate'); } } catch (e) {}
+      var el = document.body || document.documentElement;
+      if (el) { el.setAttribute('data-md-color-scheme', 'slate'); }
+    })();
+  </script>
+{% endblock %}
+
+{% block content %}
+<div class="pl-home">
+
+  <!-- Hero -->
+  <section class="pl-hero">
+    <div class="pl-container">
+      <div class="pl-hero__logo">
+        <img src="{{ 'assets/logo.svg' | url }}" alt="PrismLab" width="220" height="50">
+      </div>
+      <p class="pl-hero__tagline">An open source web proxy with addons and a JSON API.</p>
+      <div class="pl-hero__actions">
+        <a href="{{ 'getting-started/' | url }}" class="pl-btn pl-btn--primary">Read the docs</a>
+        <a href="https://github.com/Jordan123456789097654/prismlab" class="pl-btn pl-btn--secondary" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- What it does -->
+  <section class="pl-section pl-section--features">
+    <div class="pl-container">
+      <h2 class="pl-section__heading">What it does</h2>
+      <p class="pl-section__lead">PrismLab loads web content through your server, sandboxes it in the browser, and lets you extend it without touching the core.</p>
+      <div class="pl-cards">
+
+        <div class="pl-card">
+          <div class="pl-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <h3 class="pl-card__title">Config file</h3>
+          <p class="pl-card__body"><code>prismlab.config.txt</code> uses plain <code>key = value</code> lines. Every setting has a default. The file is read once at startup — no environment variable sprawl.</p>
+        </div>
+
+        <div class="pl-card">
+          <div class="pl-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" xmlns="http://www.w3.org/2000/svg"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m8 17 4 4 4-4"/></svg>
+          </div>
+          <h3 class="pl-card__title">Addons</h3>
+          <p class="pl-card__body">Drop a <code>.js</code> file into the <code>addons/</code> folder and it loads on start. No rebuild. Addons hook into requests, responses, and can register their own API routes.</p>
+        </div>
+
+        <div class="pl-card">
+          <div class="pl-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" xmlns="http://www.w3.org/2000/svg"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+          </div>
+          <h3 class="pl-card__title">JSON API</h3>
+          <p class="pl-card__body">The <code>/api/v1</code> API lets you proxy URLs, manage addons, and check server status from any HTTP client. Full endpoint reference in the docs.</p>
+        </div>
+
+        <div class="pl-card">
+          <div class="pl-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3 class="pl-card__title">Limits and blocklist</h3>
+          <p class="pl-card__body">Rate limits, connection caps, response size limits, timeouts, and a plain-text blocklist file are built in and configurable without addons.</p>
+        </div>
+
+        <div class="pl-card">
+          <div class="pl-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3 class="pl-card__title">Railway and Docker</h3>
+          <p class="pl-card__body">Ship to Railway with one click or build a Docker image for any VPS. Configuration stays in one file — reproducible and easy to audit.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="pl-section pl-section--steps pl-section--alt">
+    <div class="pl-container">
+      <h2 class="pl-section__heading">How it works</h2>
+      <ol class="pl-steps">
+        <li class="pl-step">
+          <span class="pl-step__num">1</span>
+          <div class="pl-step__body">
+            <strong>Write a config file.</strong> Copy <code>prismlab.config.txt</code>, set the port and any limits you need, and leave everything else at the defaults. The config reference lists every key.
+          </div>
+        </li>
+        <li class="pl-step">
+          <span class="pl-step__num">2</span>
+          <div class="pl-step__body">
+            <strong>Add addons (optional).</strong> Drop plain <code>.js</code> files into <code>addons/</code>. Each file receives a <code>prism</code> object with hooks for requests, responses, and API routes.
+          </div>
+        </li>
+        <li class="pl-step">
+          <span class="pl-step__num">3</span>
+          <div class="pl-step__body">
+            <strong>Start the server.</strong> Run <code>node server.js</code>. PrismLab reads the config, loads every addon in the folder, and begins listening.
+          </div>
+        </li>
+        <li class="pl-step">
+          <span class="pl-step__num">4</span>
+          <div class="pl-step__body">
+            <strong>Use the proxy or API.</strong> Send requests to <code>/api/v1</code> from any HTTP client, or point your client at the proxy endpoint. Rate limits and blocklist rules apply automatically.
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Status -->
+  <section class="pl-section pl-section--status">
+    <div class="pl-container">
+      <h2 class="pl-section__heading">Current status</h2>
+      <p class="pl-section__lead">PrismLab is in active early development. The core server and API are working. The browser-side components are being rewritten.</p>
+      <div class="pl-status-grid">
+        <div class="pl-status-group pl-status-group--working">
+          <h3 class="pl-status-group__title">Working</h3>
+          <ul class="pl-status-list">
+            <li>Config file parsing and validation</li>
+            <li>JSON API (<code>/api/v1</code>)</li>
+            <li>Addon loader</li>
+            <li>Blocklist</li>
+            <li>Rate limiting and connection limits</li>
+            <li>Railway and Docker deployment</li>
+          </ul>
+        </div>
+        <div class="pl-status-group pl-status-group--progress">
+          <h3 class="pl-status-group__title">In progress</h3>
+          <ul class="pl-status-list">
+            <li>Browser demo (being rewritten)</li>
+            <li>JavaScript rewriter (being rewritten)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Get started -->
+  <section class="pl-section pl-section--quickstart pl-section--alt">
+    <div class="pl-container">
+      <h2 class="pl-section__heading">Get started</h2>
+      <p class="pl-section__lead">Clone the repo, install the dependencies, and start the server.</p>
+      <div class="pl-code-block">
+        <pre><code>git clone https://github.com/Jordan123456789097654/prismlab
+pnpm install
+node server.js</code></pre>
+      </div>
+      <p class="pl-quickstart__after">
+        Read the <a href="{{ 'getting-started/' | url }}" class="pl-link">full installation guide</a> for requirements, first-run steps, and configuration.
+      </p>
+    </div>
+  </section>
+
+</div>
+<script>
+// Set dark scheme on first paint for home page
+(function () {
+  document.body.setAttribute('data-md-color-scheme', 'slate');
+  document.documentElement.setAttribute('data-pl-home', '');
+})();
+</script>
+{% endblock %}

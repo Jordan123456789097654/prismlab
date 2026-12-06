@@ -9,7 +9,7 @@
 	},
 	"main": "./dist/controller-external.mjs",
 	"module": "./dist/controller-external.mjs",
-	"types": "./dist/types/typesEntry.d.ts",
+	"types": "./dist/types/controller/src/typesEntry.d.ts",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/Jordan123456789097654/prismlab.git",
@@ -17,7 +17,7 @@
 	},
 	"exports": {
 		".": {
-			"types": "./dist/types/typesEntry.d.ts",
+			"types": "./dist/types/controller/src/typesEntry.d.ts",
 			"default": "./dist/controller-external.mjs"
 		},
 		"./path": {
