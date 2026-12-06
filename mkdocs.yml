@@ -7,6 +7,8 @@ edit_uri: edit/main/docs/
 docs_dir: docs
 theme:
   name: material
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
   palette:
     - scheme: slate
       primary: indigo
@@ -21,23 +23,35 @@ theme:
         icon: material/brightness-7
         name: Switch to dark mode
   features:
+    - navigation.tabs
     - navigation.sections
+    - navigation.expand
+    - navigation.path
+    - navigation.prune
     - navigation.top
     - navigation.indexes
+    - toc.follow
     - search.suggest
+    - search.highlight
     - content.code.copy
+    - content.code.annotate
     - content.action.edit
+    - content.tabs.link
+extra_css:
+  - assets/extra.css
 markdown_extensions:
   - admonition
   - attr_list
   - tables
   - toc:
       permalink: true
-  - pymdownx.highlight
+  - pymdownx.highlight:
+      anchor_linenums: true
   - pymdownx.superfences
   - pymdownx.tabbed:
       alternate_style: true
   - pymdownx.details
+  - pymdownx.inlinehilite
 plugins:
   - search
 nav:
@@ -77,9 +91,12 @@ nav:
       - How rewriting works: guides/rewriting.md
       - Security: guides/security.md
       - Troubleshooting: guides/troubleshooting.md
-      - FAQ: guides/faq.md
-  - Contributing:
-      - How to contribute: contributing.md
       - Building from source: guides/building.md
-      - Changelog: changelog.md
-  - Credits and license: credits.md
+      - FAQ: guides/faq.md
+  - Reference:
+      - Config quick reference: reference/config.md
+      - API quick reference: reference/api.md
+      - Glossary: reference/glossary.md
+  - Contributing: contributing.md
+  - Changelog: changelog.md
+  - Credits: credits.md

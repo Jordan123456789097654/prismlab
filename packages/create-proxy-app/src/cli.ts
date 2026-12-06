@@ -179,7 +179,7 @@ async function project() {
 					"commit",
 					"-m",
 					"Initial Commit from Create Proxy App",
-					'--author="create-proxy-app[bot] <cpa@mercurywork.shop>"',
+					'--author="create-proxy-app[bot] <create-proxy-app[bot]@users.noreply.github.com>"',
 				],
 				{ cwd: initial.path }
 			);

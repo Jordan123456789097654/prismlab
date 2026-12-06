@@ -24,9 +24,9 @@ async function init() {
 	});
 }
 
-function showErrorScreen(error, details) {
+function showErrorScreen(message, details) {
 	frameWrapper.style.display = "none";
-	error.textContent = error;
+	error.textContent = message;
 	errorCode.textContent = details;
 }
 

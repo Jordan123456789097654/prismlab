@@ -1,5 +1,7 @@
 # Credits and license
 
+Acknowledgements for projects PrismLab builds on and the license it is published under.
+
 ## Scramjet
 
 PrismLab was inspired by **Scramjet**, an experimental interception-based web proxy by [Mercury Workshop](https://github.com/MercuryWorkshop). Scramjet is the work of many contributors. Some components of PrismLab are adapted from Scramjet and are being rewritten.

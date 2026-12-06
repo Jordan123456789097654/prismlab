@@ -1,36 +1,54 @@
 # PrismLab
 
-PrismLab is an open source, interception-based web proxy. It loads web content through your own server, sandboxes it in the browser, and lets you extend it with addons, all configured with plain text files.
+PrismLab is an open source, interception-based web proxy that loads web content through your own server, sandboxes it in the browser, and lets you extend it with addons — all configured with a single plain-text file.
 
-PrismLab was inspired by [Scramjet](https://github.com/MercuryWorkshop/scramjet) by Mercury Workshop; some components are adapted from it and are being rewritten. See [Credits](credits.md).
+!!! note "Early development"
+    PrismLab is in active early development. Each page is updated as a feature ships. If a page and the code disagree, the code is the source of truth. The browser demo and the rewriter are still being rewritten.
 
-!!! note "These docs describe the v1 design"
-    Some features described here are part of the first release plan and may not be in the code yet. Each page is updated as the feature ships. If a page and the code disagree, the code is the source of truth. Please open an issue.
+## What you can do
 
-## What you can do with PrismLab
+- **Extend with addons.** Drop a `.js` file into the `addons/` folder and it loads on start. No rebuild required.
+- **Configure with one file.** `prismlab.config.txt` uses plain `key = value` lines. Every setting has a sensible default.
+- **Control through an API.** A JSON API under `/api/v1` lets you proxy URLs, manage addons, and check server status from any HTTP client.
+- **Protect with limits.** Rate limits, connection caps, response size limits, timeouts, and a blocklist file are all built in.
+- **Deploy anywhere Node runs.** Railway, a VPS, or your own machine. These docs are hosted on GitHub Pages.
 
-- **Browse through the demo.** A browser window with tabs, back and forward, keyboard shortcuts, and a settings page.
-- **Extend it with addons.** Drop a `.js` file into `addons/` and it loads on start. No rebuild.
-- **Control it with one config file.** `prismlab.config.txt` uses plain `key = value` lines.
-- **Automate it through an API.** Open JSON API under `/api/v1` for proxying URLs, managing addons, and checking status.
-- **Protect it with limits.** Rate limits, connection limits, response size caps, timeouts, and a blocklist.
-- **Deploy it anywhere Node runs.** Railway, a VPS, or your own machine. These docs are hosted on GitHub Pages.
+## Pick your path
 
-## Where to start
-
-| If you want to... | Read |
+| I want to... | Go to |
 | --- | --- |
 | Install and run it for the first time | [Installation](getting-started.md) |
-| Change limits, ports, or logging | [Config file reference](config.md) |
-| Add a feature by writing a small file | [Writing an addon](addons/writing.md) |
+| Change ports, limits, or logging | [Config file reference](config.md) |
+| Add a feature without changing the server | [Writing an addon](addons/writing.md) |
 | Call PrismLab from another program | [API overview](api.md) |
 | Put it on the internet | [Railway](deploy/railway.md) or [VPS](deploy/vps.md) |
 | Understand how it works inside | [Architecture](guides/architecture.md) |
 | Fix something that broke | [Troubleshooting](guides/troubleshooting.md) |
+| Look up a config key fast | [Config quick reference](reference/config.md) |
+| Look up an API endpoint fast | [API quick reference](reference/api.md) |
 
 ## Project status
 
-PrismLab is in early development. The docs are kept in the same repository as the code, so changes to behavior and docs go in the same pull request.
+| Feature | Status |
+| --- | --- |
+| Config file parsing and validation | Working |
+| JSON API (`/api/v1`) | Working |
+| Addon loader | Working |
+| Blocklist | Working |
+| Rate limiting and connection limits | Working |
+| Railway and Docker deployment | Working |
+| Browser demo | In progress (being rewritten) |
+| JavaScript rewriter | In progress (being rewritten) |
+
+## Architecture overview
+
+PrismLab has three main parts:
+
+- **Server** (`server/`). A Node.js HTTP server that reads the config file, loads addons, runs the blocklist, enforces rate limits, and handles all requests including the `/api/v1` API.
+- **Addons** (`addons/`). Plain JavaScript files loaded at startup. Each addon receives a `prism` object with hooks for requests, responses, and addon-registered API routes.
+- **Client** (browser-side, `packages/`). Service worker and JavaScript rewriter that intercept and rewrite page content inside the browser. Currently being rewritten.
+
+The config file is read once at startup. Restart the server after changing it.
 
 ## Getting help
 

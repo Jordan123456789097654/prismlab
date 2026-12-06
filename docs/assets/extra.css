@@ -1,0 +1,55 @@
+/* PrismLab docs — extra styles */
+
+/* Readable content width */
+.md-content {
+  max-width: 860px;
+}
+
+/* Tidy tables */
+.md-typeset table:not([class]) {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.875rem;
+}
+
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  vertical-align: top;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--md-default-bg-color--light);
+  font-weight: 600;
+}
+
+/* Consistent admonition spacing */
+.md-typeset .admonition,
+.md-typeset details {
+  margin: 1.25rem 0;
+}
+
+/* Code block polish */
+.md-typeset pre > code {
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.md-typeset code {
+  font-size: 0.875em;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+
+/* Header logo sizing */
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  height: 1.75rem;
+  width: auto;
+}
+
+/* Navigation path breadcrumb spacing */
+.md-nav__title {
+  font-size: 0.75rem;
+}
