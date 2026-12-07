@@ -1,0 +1,53 @@
+{#- PrismLab site-style header for docs (overrides Material's default header) -#}
+{#- navigation.tabs.sticky keeps the tab bar in the header and always visible -#}
+<header class="md-header md-header--shadow md-header--lifted prism-docs-header" data-md-component="header">
+  <div class="md-header__inner md-grid prism-header-inner">
+
+    {# Drawer toggle — required for Material's sidebar on mobile #}
+    <label class="md-header__button md-icon prism-drawer-btn" for="__drawer" title="Open navigation">
+      {% set icon = config.theme.icon.menu or "material/menu" %}
+      {% include ".icons/" ~ icon ~ ".svg" %}
+    </label>
+
+    {# Site logo — links to main site root #}
+    <a class="nav-logo" href="/" aria-label="PrismLab home">
+      <span class="logo-prism">Prism</span><span class="logo-lab">Lab</span>
+    </a>
+
+    {# Main nav links (same as the main site) #}
+    <ul class="nav-links prism-nav-links" id="prism-nav-links" role="list">
+      <li><a href="/">Home</a></li>
+      <li><a href="/docs/">Docs</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+
+    {# Color scheme toggle (keep Material's palette toggle) #}
+    {% if config.theme.palette %}
+      {% if not config.theme.palette is mapping %}
+        {% include "partials/palette.html" %}
+      {% endif %}
+    {% endif %}
+    {% if not config.theme.palette is mapping %}
+      {% include "partials/javascripts/palette.html" %}
+    {% endif %}
+
+    {# Search toggle — keep Material search working #}
+    {% if "material/search" in config.plugins %}
+      {% set search = config.plugins["material/search"] | attr("config") %}
+      {% if search.enabled %}
+        <label class="md-header__button md-icon" for="__search" title="Search">
+          {% set icon = config.theme.icon.search or "material/magnify" %}
+          {% include ".icons/" ~ icon ~ ".svg" %}
+        </label>
+        {% include "partials/search.html" %}
+      {% endif %}
+    {% endif %}
+
+  </div>
+
+  {# Navigation tabs bar — always included with sticky so Material JS keeps it visible #}
+  {% if "navigation.tabs" in features %}
+    {% include "partials/tabs.html" %}
+  {% endif %}
+</header>

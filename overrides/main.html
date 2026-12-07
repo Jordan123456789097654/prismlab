@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <script>
+    // Force dark (slate) scheme before first paint — mirrors the main site's always-dark approach
+    (function () {
+      var key = '__md_color_scheme';
+      try { if (!localStorage.getItem(key)) { localStorage.setItem(key, 'slate'); } } catch (e) {}
+      var scheme = 'slate';
+      try { scheme = localStorage.getItem(key) || 'slate'; } catch (e) {}
+      document.documentElement.setAttribute('data-md-color-scheme', scheme);
+    })();
+  </script>
+{% endblock %}
