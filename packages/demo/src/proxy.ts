@@ -10,7 +10,7 @@ let controller: any = null;
 let starting: Promise<void> | null = null;
 
 // Every proxied request goes through this hosted Wisp server (Railway).
-const WISP_URL = "wss://prxy.onboardops.org/wisp/";
+const WISP_URL = "wss://prismlab.onboardops.org/wisp/";
 
 function wispUrl(): string {
 	return WISP_URL;
