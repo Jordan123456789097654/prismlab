@@ -6,7 +6,7 @@
 FROM node:22-bookworm-slim AS build
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        curl ca-certificates build-essential git \
+        curl ca-certificates build-essential git python3 python3-venv \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Rust. The stable toolchain is the default.
@@ -27,6 +27,11 @@ RUN cargo install wasm-bindgen-cli --version 0.2.105 \
  && cargo install wasm-opt --version 0.133.0 \
  && cargo install --git https://github.com/r58playz/wasm-snip
 
+# MkDocs for the /docs site. Only the requirements file is copied here, so this
+# layer stays cached until the docs dependencies change.
+COPY requirements-docs.txt /tmp/requirements-docs.txt
+RUN python3 -m venv /opt/docs && /opt/docs/bin/pip install -r /tmp/requirements-docs.txt
+
 WORKDIR /app
 
 # Copy the full repository (see .dockerignore for exclusions)
@@ -41,6 +46,9 @@ RUN CV_YES=1 ./cv build
 # Guarantee the runtime dirs exist even when the demo was not built
 # or there are no addons committed. The server handles both cases gracefully.
 RUN mkdir -p packages/demo/dist addons
+
+# Build the docs site to docs-site/ (served at /docs/). --strict fails the build on warnings.
+RUN /opt/docs/bin/mkdocs build --site-dir docs-site --strict
 
 
 # stage 2 – runtime
@@ -60,7 +68,11 @@ COPY --from=build /app/blocklist.txt    ./blocklist.txt
 # Addons directory (may be empty; the server logs "0 addons loaded" and continues)
 COPY --from=build /app/addons           ./addons
 
-# Demo frontend built by vite (served at /; a missing dist is handled by the server)
+# Main website (served at /) and the docs site (served at /docs/)
+COPY --from=build /app/site            ./site
+COPY --from=build /app/docs-site       ./docs-site
+
+# Browser demo built by vite (served at /browser)
 COPY --from=build /app/packages/demo/dist ./packages/demo/dist
 
 # Node modules needed at runtime; the only external import in server.js is
