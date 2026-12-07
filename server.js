@@ -169,7 +169,12 @@ const server = http.createServer(async (req, res) => {
 			res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
 			return res.end("Not found");
 		}
-		if (url.pathname === "/docs" || url.pathname.startsWith("/docs/")) {
+		if (url.pathname === "/docs") {
+			// The docs use relative asset links, so they only resolve under /docs/ (with the slash).
+			res.writeHead(301, { location: "/docs/" });
+			return res.end();
+		}
+		if (url.pathname.startsWith("/docs/")) {
 			if (serveDocs(req, res, url.pathname)) return;
 			res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
 			return res.end("Not found");
