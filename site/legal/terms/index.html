@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service — PrismLab</title>
+  <meta name="description" content="PrismLab Terms of Service: the agreement between the operator of a PrismLab instance and its visitors.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/assets/main.css">
+  <style>
+    .draft-banner {
+      background: rgb(217 119 6 / 0.12);
+      border: 1px solid rgb(217 119 6 / 0.4);
+      border-radius: 6px;
+      padding: 0.875rem 1.25rem;
+      margin-bottom: 2rem;
+      color: rgb(var(--ink));
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .draft-banner strong { color: rgb(217 119 6); }
+    @media (prefers-color-scheme: light) {
+      .draft-banner { background: rgb(254 243 199); border-color: rgb(252 211 77); }
+      .draft-banner strong { color: rgb(146 64 14); }
+    }
+    :root[data-theme="light"] .draft-banner { background: rgb(254 243 199); border-color: rgb(252 211 77); }
+    :root[data-theme="light"] .draft-banner strong { color: rgb(146 64 14); }
+    .legal-prose { max-width: 72ch; }
+    .legal-prose h2 {
+      font-size: clamp(1.1rem, 2.5vw, 1.375rem);
+      font-weight: 600;
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      color: rgb(var(--ink));
+      letter-spacing: -0.01em;
+    }
+    .legal-prose h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: rgb(var(--ink));
+    }
+    .legal-prose p {
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: rgb(var(--ink));
+      margin-bottom: 0.875rem;
+    }
+    .legal-prose ul, .legal-prose ol {
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      margin-bottom: 0.875rem;
+      padding-left: 1.5rem;
+      color: rgb(var(--ink));
+    }
+    .legal-prose li { margin-bottom: 0.375rem; }
+    .legal-prose .caps {
+      text-transform: uppercase;
+      font-size: 0.875rem;
+      letter-spacing: 0.01em;
+      line-height: 1.6;
+      color: rgb(var(--ink));
+      margin-bottom: 0.875rem;
+    }
+    .legal-divider { border: none; border-top: 1px solid rgb(var(--line)); margin: 2.5rem 0; }
+    .legal-meta { font-size: 0.875rem; color: rgb(var(--soft)); margin-bottom: 2rem; }
+    .counsel-box {
+      background: rgb(var(--muted));
+      border: 1px solid rgb(var(--line));
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin-top: 3rem;
+    }
+    .counsel-box h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: rgb(var(--soft));
+    }
+    .counsel-box ol, .counsel-box ul {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: rgb(var(--soft));
+      padding-left: 1.5rem;
+    }
+    .counsel-box li { margin-bottom: 0.5rem; }
+    .def-term { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav class="nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="/" aria-label="PrismLab home">
+        <span class="logo-prism">Prism</span><span class="logo-lab">Lab</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav(this)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="/">Home</a></li>
+        <li><a href="/docs">Docs</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div class="container">
+
+      <header class="page-header">
+        <h1>Terms of Service</h1>
+        <p class="lead">The agreement between the operator of this PrismLab instance and you, the visitor.</p>
+      </header>
+
+      <div class="legal-prose">
+
+        <div class="draft-banner" role="note">
+          <strong>DRAFT:</strong> for review by qualified legal counsel before publication. Not legal advice.
+        </div>
+
+        <p class="legal-meta">
+          Effective: [Effective date — to be set by operator]<br>
+          Last updated: [Last updated date — to be set by operator]<br>
+          Version: Draft 1
+        </p>
+
+        <!-- 1. PARTIES -->
+        <h2 id="parties">1. Who this agreement is between</h2>
+        <p>
+          These Terms of Service ("Terms") are a legal agreement between <span class="def-term">[Operator legal name]</span>,
+          the person or entity that operates this PrismLab instance ("we", "us", "Operator"), and you,
+          the individual accessing or using this service ("you", "User"). The PrismLab software is open
+          source and is available from the PrismLab repository at
+          <a href="https://github.com/Jordan123456789097654/prismlab">github.com/Jordan123456789097654/prismlab</a>.
+          The Operator runs a hosted instance of that software at this domain. The developers of the
+          PrismLab open source project are not a party to these Terms and are not responsible for the
+          Operator's deployment.
+        </p>
+        <p>
+          If you are using a self-hosted copy of PrismLab that you operate yourself, these Terms do not
+          apply to you as a visitor; they apply to whoever runs the instance you are accessing.
+        </p>
+        <p>
+          By accessing or using the Service you agree to these Terms. If you do not agree, do not use
+          the Service.
+        </p>
+
+        <!-- 2. DEFINITIONS -->
+        <h2 id="definitions">2. Definitions</h2>
+        <p>Defined terms are capitalised where they appear in these Terms.</p>
+        <ul>
+          <li><span class="def-term">"Service"</span> means the PrismLab web proxy operated by us at this domain, including the browser demo at <code>/browser</code>, the HTTP API at <code>/api/v1</code>, and the Wisp WebSocket endpoint at <code>/wisp/</code>.</li>
+          <li><span class="def-term">"Proxied Content"</span> means any web page, resource, or data that the Service fetches from a third-party website on your behalf.</li>
+          <li><span class="def-term">"Third-Party Site"</span> means any website or service whose content you access through the Service.</li>
+          <li><span class="def-term">"Server Logs"</span> means the records the Service generates automatically, including the URLs you request through the proxy and your IP address, as described in Section 7.</li>
+          <li><span class="def-term">"Blocklist"</span> means the list of domains the Service refuses to proxy, configured by the Operator.</li>
+          <li><span class="def-term">"Addon"</span> means software that extends or modifies the Service's behaviour, loaded by the Operator. The core Service does not include Addon functionality by default.</li>
+          <li><span class="def-term">"Demo"</span> means the browser interface available at the <code>/browser</code> path, if the Operator has enabled it.</li>
+        </ul>
+
+        <!-- 3. ELIGIBILITY -->
+        <h2 id="eligibility">3. Eligibility</h2>
+        <p>
+          You must be at least 13 years old to use the Service. If you are under 18, you must have permission
+          from a parent or guardian. By using the Service you represent that you meet these requirements.
+        </p>
+        <p>
+          If you are using the Service on behalf of a company or other legal entity, you represent that
+          you have the authority to bind that entity to these Terms.
+        </p>
+        <p>
+          You may not use the Service if you are located in a country or territory that is subject to
+          a comprehensive trade embargo or sanctions programme that prohibits your use of internet
+          services of this type. See Section 19 (Export and sanctions) for more detail.
+        </p>
+
+        <!-- 4. THE SERVICE -->
+        <h2 id="service">4. What the Service does</h2>
+        <p>
+          PrismLab is a self-hosted web proxy. When you enter a URL into the Service, your browser
+          establishes a Wisp WebSocket connection to our server. The server fetches the target page on
+          your behalf, rewrites it so that links and embedded resources continue to load through the
+          proxy, and returns the result to your browser. All requests to Third-Party Sites originate
+          from our server's IP address, not yours.
+        </p>
+        <p>
+          The Service does not cache Proxied Content on the server. Each request is forwarded in real
+          time. The Service does not store your browsing history. Server Logs are described in Section 7.
+        </p>
+        <p>
+          The Demo stores your chosen settings (such as theme and search engine) in your browser's local
+          storage. Those settings remain on your device and are not sent to or stored by the server.
+          Cookies set by Third-Party Sites during a Demo session are stored in your browser. See the
+          <a href="/legal/privacy">Privacy Policy</a> and <a href="/legal/cookies">Cookie Policy</a>
+          for details.
+        </p>
+        <h3>4.1 Beta features and changes</h3>
+        <p>
+          Specific features of the Service, including Addon functionality, may be in a beta or
+          experimental state. We label these features where we can. Beta features may be incomplete,
+          may change, or may be removed without notice. We do not make any promises about the
+          availability, accuracy, or suitability of beta features.
+        </p>
+        <h3>4.2 Changes to the Service</h3>
+        <p>
+          We may change, limit, or discontinue any part of the Service at any time, with or without
+          notice. We will try to give reasonable advance notice of significant changes by posting on
+          this site or on the GitHub repository.
+        </p>
+        <h3>4.3 Private network addresses</h3>
+        <p>
+          By default, the PrismLab software does not block requests to private network addresses
+          (such as <code>192.168.x.x</code>, <code>10.x.x.x</code>, or <code>localhost</code>).
+          The Operator is responsible for enabling the <code>block_private_addresses</code> setting
+          if this deployment requires it. If you are accessing a self-hosted instance, check the
+          operator's configuration.
+        </p>
+
+        <!-- 5. ACCEPTABLE USE -->
+        <h2 id="acceptable-use">5. Your responsibilities and acceptable use</h2>
+        <p>
+          You are responsible for how you use the Service. The
+          <a href="/legal/acceptable-use">Acceptable Use Policy</a> ("AUP") forms part of these Terms
+          and sets out what you must not do. By using the Service you agree to the AUP.
+        </p>
+        <p>In addition to the AUP, you must not:</p>
+        <ul>
+          <li>Use the Service to access, copy, or distribute content in a way that infringes the copyright, trademark, or other intellectual property rights of any person.</li>
+          <li>Use the Service to carry out activity that violates the terms of service of any Third-Party Site you access through it.</li>
+          <li>Use the Service to process or transmit personal data of others in a way that violates applicable data protection laws.</li>
+          <li>Use automated scripts, bots, or tools to make requests at a rate that exceeds the limits the Service applies or that disrupts the Service for other users.</li>
+          <li>Attempt to circumvent the Blocklist or any other access control the Operator has put in place.</li>
+          <li>Use the Service in any way that exposes the Operator to legal liability or that violates applicable law.</li>
+        </ul>
+        <p>
+          We may suspend or terminate your access if we believe you have violated these Terms or the AUP.
+          See Section 12 for details.
+        </p>
+
+        <!-- 6. BLOCKLIST AND RATE LIMITS -->
+        <h2 id="limits">6. Blocklist and rate limits</h2>
+        <p>
+          The Service maintains a Blocklist of domain names it will not proxy. Requests to blocked
+          domains receive an error response. The Operator may add or remove domains from the Blocklist
+          at any time. We do not guarantee that the Blocklist is comprehensive or that all harmful
+          content is blocked.
+        </p>
+        <p>
+          The Service enforces a per-IP rate limit. The default is 300 requests per minute. Rate limit
+          counters are kept in memory and reset when the server restarts. The Operator may adjust these
+          limits. If your request is refused because you have exceeded the rate limit, wait and try again.
+        </p>
+        <p>
+          Connection limits per IP address are also applied. These operate in the same way as rate limits.
+        </p>
+
+        <!-- 7. SERVER LOGS AND YOUR DATA -->
+        <h2 id="logs-data">7. Server logs and your data</h2>
+        <p>
+          When you use the Service, the server may record your IP address and the URLs you request
+          through the proxy, depending on the log level the Operator has chosen:
+        </p>
+        <ul>
+          <li><strong>full</strong> (default): every proxied URL and the requesting IP address are recorded.</li>
+          <li><strong>basic</strong>: only the IP address and request metadata are recorded; URLs are not logged.</li>
+          <li><strong>none</strong>: no request logging.</li>
+        </ul>
+        <p>
+          The Operator sets the log level and is responsible for how logs are stored, accessed, and
+          deleted. The <a href="/legal/privacy">Privacy Policy</a> describes the data we collect and
+          how we handle it.
+        </p>
+        <p>
+          Railway, the hosting provider for this instance, receives all network traffic and may retain
+          its own access logs. Railway's privacy policy applies to their data handling.
+        </p>
+        <p>
+          The PrismLab software periodically checks for updates by calling the GitHub releases API.
+          This call sends the current software version and no personal data.
+        </p>
+        <p>
+          Addons may collect additional data. If Addons are enabled on this instance, their data
+          practices will be described separately.
+        </p>
+
+        <!-- 8. INTELLECTUAL PROPERTY -->
+        <h2 id="ip">8. Intellectual property</h2>
+        <h3>8.1 The PrismLab software</h3>
+        <p>
+          The PrismLab software is published under the GNU Affero General Public License v3.0 only
+          (AGPL-3.0-only). The licence text is available at
+          <a href="https://github.com/Jordan123456789097654/prismlab/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">github.com/Jordan123456789097654/prismlab/blob/main/LICENSE</a>.
+          The AGPL-3.0 licence means that if you run a modified version of PrismLab that users reach
+          over a network, you must offer those users the source code of your modified version.
+        </p>
+        <h3>8.2 Proxied Content</h3>
+        <p>
+          The Service does not claim any rights over Proxied Content. All rights to Proxied Content
+          belong to the Third-Party Sites and their respective rights holders. We are not responsible
+          for the content of Third-Party Sites.
+        </p>
+        <h3>8.3 Your feedback</h3>
+        <p>
+          If you submit feedback, suggestions, or bug reports to us (for example through GitHub Issues
+          or Discussions), you grant us a perpetual, irrevocable, worldwide, royalty-free licence to
+          use, copy, modify, and incorporate that feedback into the Service or the open source
+          codebase, without any obligation to you.
+        </p>
+
+        <!-- 9. CONFIDENTIALITY -->
+        <h2 id="confidentiality">9. Confidentiality</h2>
+        <p>
+          We will treat any information you share with us in confidence, except where we are required
+          to disclose it by law, court order, or to protect the safety of any person. We will not
+          sell your information to third parties. See the <a href="/legal/privacy">Privacy Policy</a>
+          for details of how we handle personal data.
+        </p>
+        <p>
+          You acknowledge that traffic routed through the Service is visible to us at the server level,
+          subject to the log level settings described in Section 7. You should not use the Service to
+          transmit information that you require to remain completely confidential.
+        </p>
+
+        <!-- 10. THIRD-PARTY SERVICES -->
+        <h2 id="third-party">10. Third-party sites and services</h2>
+        <p>
+          The Service is a conduit for content from Third-Party Sites. We do not endorse, control,
+          or take responsibility for any Third-Party Site or its content, products, or services. When
+          you access a Third-Party Site through the Service, you are subject to that site's own terms
+          of service, privacy policy, and other rules.
+        </p>
+        <p>
+          Third-Party Sites may detect that you are accessing them through a proxy and may refuse to
+          serve you or take other action. We are not responsible for the response of Third-Party Sites
+          to your use of the proxy.
+        </p>
+        <p>
+          We use the following external services in operating the Service:
+        </p>
+        <ul>
+          <li><strong>Railway</strong>: hosting provider. Receives and processes all network traffic to this instance.</li>
+          <li><strong>GitHub</strong>: source code hosting and releases API. The update checker calls the GitHub API; it sends the PrismLab version number and no personal data.</li>
+        </ul>
+
+        <!-- 11. AVAILABILITY AND SUPPORT -->
+        <h2 id="availability">11. Availability and support</h2>
+        <p>
+          We provide the Service on an "as available" basis. We do not promise any specific level of
+          uptime, response time, or availability. We may take the Service offline for maintenance at
+          any time.
+        </p>
+        <p>
+          Support is provided on a best-efforts basis through GitHub Issues and Discussions. We do not
+          commit to any support response time.
+        </p>
+        <p>
+          We do not operate a formal status page. Check the GitHub repository for announcements about
+          planned maintenance or outages.
+        </p>
+
+        <!-- 12. SUSPENSION AND TERMINATION -->
+        <h2 id="termination">12. Suspension and termination</h2>
+        <h3>12.1 By us</h3>
+        <p>
+          We may suspend or terminate your access to the Service at any time and without notice if
+          we believe, in our sole discretion, that:
+        </p>
+        <ul>
+          <li>you have violated these Terms or the AUP;</li>
+          <li>your use of the Service poses a risk to the Service or to others;</li>
+          <li>we are required to do so by law or court order;</li>
+          <li>continued access would create legal liability for us; or</li>
+          <li>you have used the Service to access content on the Blocklist through circumvention.</li>
+        </ul>
+        <h3>12.2 By you</h3>
+        <p>
+          You may stop using the Service at any time. Because the Service does not require an account
+          and does not retain persistent data about you on the server (beyond Server Logs, subject to
+          the log level), there is no account to delete. See the
+          <a href="/legal/privacy">Privacy Policy</a> for information about log retention and
+          requesting deletion.
+        </p>
+        <h3>12.3 After termination</h3>
+        <p>
+          Sections 7 (Server logs and your data), 8 (Intellectual property), 9 (Confidentiality),
+          13 (Disclaimer of warranties), 14 (Limitation of liability), 15 (Indemnity), 16 (Governing
+          law), and 20 (General terms) survive termination of these Terms.
+        </p>
+
+        <!-- 13. DISCLAIMER -->
+        <h2 id="disclaimer">13. Disclaimer of warranties</h2>
+        <p class="caps">
+          THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND. TO THE
+          FULLEST EXTENT PERMITTED BY APPLICABLE LAW, WE DISCLAIM ALL WARRANTIES, EXPRESS, IMPLIED,
+          OR STATUTORY, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS
+          FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND ANY WARRANTIES ARISING OUT OF COURSE OF
+          DEALING OR USAGE OF TRADE.
+        </p>
+        <p class="caps">
+          WE DO NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED, ERROR-FREE, OR FREE OF VIRUSES
+          OR OTHER HARMFUL COMPONENTS. WE DO NOT WARRANT THE ACCURACY, COMPLETENESS, OR
+          APPROPRIATENESS OF ANY PROXIED CONTENT. USE OF THE SERVICE IS ENTIRELY AT YOUR OWN RISK.
+        </p>
+        <p class="caps">
+          WE DO NOT WARRANT THAT THE SERVICE WILL CIRCUMVENT OR BYPASS ANY NETWORK FILTER, FIREWALL,
+          OR ACCESS RESTRICTION. THE EFFECTIVENESS OF THE SERVICE AS A PROXY DEPENDS ON FACTORS OUTSIDE
+          OUR CONTROL, INCLUDING THE RESPONSES OF THIRD-PARTY SITES.
+        </p>
+
+        <!-- 14. LIMITATION OF LIABILITY -->
+        <h2 id="liability">14. Limitation of liability</h2>
+        <p class="caps">
+          TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT WILL WE, OUR AFFILIATES,
+          OFFICERS, EMPLOYEES, AGENTS, SUPPLIERS, OR LICENSORS BE LIABLE FOR ANY INDIRECT, INCIDENTAL,
+          SPECIAL, CONSEQUENTIAL, PUNITIVE, OR EXEMPLARY DAMAGES, INCLUDING BUT NOT LIMITED TO LOSS OF
+          PROFITS, LOSS OF DATA, LOSS OF GOODWILL, BUSINESS INTERRUPTION, OR COST OF PROCUREMENT OF
+          SUBSTITUTE SERVICES, EVEN IF WE HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+        </p>
+        <p class="caps">
+          OUR TOTAL AGGREGATE LIABILITY TO YOU FOR ALL CLAIMS ARISING UNDER OR RELATED TO THESE TERMS
+          OR THE SERVICE SHALL NOT EXCEED [LIABILITY CAP — COUNSEL DECISION: options include USD 100,
+          the amount you paid us in the prior 12 months, or zero given that the Service is free].
+        </p>
+        <p class="caps">
+          SOME JURISDICTIONS DO NOT ALLOW THE EXCLUSION OR LIMITATION OF INCIDENTAL OR CONSEQUENTIAL
+          DAMAGES, SO THE ABOVE LIMITATIONS MAY NOT APPLY TO YOU IN FULL.
+        </p>
+
+        <!-- 15. INDEMNITY -->
+        <h2 id="indemnity">15. Indemnity</h2>
+        <p>
+          [COUNSEL DECISION: Whether to include a user indemnity, and its scope, is a legal judgment.
+          The following is a placeholder option.]
+        </p>
+        <p>
+          You agree to defend, indemnify, and hold harmless the Operator and its affiliates, officers,
+          employees, and agents from and against any claims, liabilities, damages, judgments, awards,
+          losses, costs, expenses, or fees (including reasonable legal fees) arising out of or relating
+          to your violation of these Terms or your use of the Service, including any Proxied Content
+          you access, any breach of your representations and warranties, or any claim that content you
+          submitted through or in connection with the Service infringes the rights of a third party.
+        </p>
+
+        <!-- 16. GOVERNING LAW -->
+        <h2 id="governing-law">16. Governing law and disputes</h2>
+        <p>
+          [COUNSEL DECISION: Choose the governing law. Options include the jurisdiction where the
+          Operator is incorporated or resident, the jurisdiction where the servers are hosted, or
+          a neutral jurisdiction. Consider whether to include a mandatory arbitration clause, a
+          class-action waiver, or a mandatory jurisdiction for court proceedings.]
+        </p>
+        <p>
+          These Terms and any dispute arising out of or related to them or the Service are governed
+          by the laws of <strong>[Governing law — jurisdiction to be chosen by counsel]</strong>,
+          without regard to its conflict of laws rules.
+        </p>
+        <p>
+          If you have a dispute with us, you agree to contact us first and attempt to resolve it in
+          good faith. If we cannot resolve the dispute informally within 30 days, [COUNSEL DECISION:
+          binding arbitration / litigation in [jurisdiction] courts / small claims court].
+        </p>
+
+        <!-- 17. CHANGES -->
+        <h2 id="changes">17. Changes to these Terms</h2>
+        <p>
+          We may update these Terms from time to time. If we make material changes, we will post a
+          notice on this site or on the GitHub repository with the effective date of the new version.
+          Your continued use of the Service after the effective date constitutes your acceptance of the
+          updated Terms. If you do not agree to the updated Terms, stop using the Service before the
+          effective date.
+        </p>
+        <p>
+          For non-material changes (such as corrections of typographical errors, clarifications, or
+          administrative updates), we may update the Terms without specific notice, but we will update
+          the "last updated" date.
+        </p>
+
+        <!-- 18. ELECTRONIC NOTICES -->
+        <h2 id="notices">18. Electronic notices</h2>
+        <p>
+          You consent to receiving notices and communications from us electronically. We will post
+          notices on this site or in the GitHub repository. You agree that electronic notices satisfy
+          any legal requirement for written notice, to the extent permitted by applicable law.
+        </p>
+
+        <!-- 19. EXPORT -->
+        <h2 id="export">19. Export and sanctions</h2>
+        <p>
+          You represent that you are not located in a country or territory subject to a comprehensive
+          trade embargo imposed by [Governing country's export authority — placeholder; for US operators:
+          "the United States government"], and that you are not on any list of prohibited or restricted
+          parties. You agree to comply with all applicable export and sanctions laws in your use of
+          the Service.
+        </p>
+
+        <!-- 20. GENERAL TERMS -->
+        <h2 id="general">20. General terms</h2>
+        <p>
+          <strong>Entire agreement.</strong> These Terms, together with the
+          <a href="/legal/privacy">Privacy Policy</a>, the
+          <a href="/legal/acceptable-use">Acceptable Use Policy</a>, and the
+          <a href="/legal/cookies">Cookie Policy</a>, constitute the entire agreement between you and
+          the Operator regarding the Service and supersede any prior agreements.
+        </p>
+        <p>
+          <strong>Severability.</strong> If any provision of these Terms is found to be unenforceable,
+          the remaining provisions will continue in full force and effect, and the unenforceable
+          provision will be modified to the minimum extent necessary to make it enforceable.
+        </p>
+        <p>
+          <strong>No waiver.</strong> Our failure to enforce any provision of these Terms is not a
+          waiver of our right to enforce it later.
+        </p>
+        <p>
+          <strong>Assignment.</strong> You may not assign your rights or obligations under these Terms
+          to anyone else without our written consent. We may assign our rights and obligations under
+          these Terms to any person or entity without restriction.
+        </p>
+        <p>
+          <strong>Open source.</strong> The PrismLab software is licensed under the AGPL-3.0 licence.
+          Nothing in these Terms limits or restricts your rights under that licence with respect to
+          the open source software itself. These Terms govern your use of this hosted instance, not
+          your use of the software under its open source licence.
+        </p>
+
+        <!-- 21. CONTACT -->
+        <h2 id="contact">21. Contact</h2>
+        <p>
+          If you have questions about these Terms or need to serve us with a legal notice, contact us at:
+        </p>
+        <ul>
+          <li>Legal matters and notices: [Operator legal contact — email or postal address to be provided]</li>
+          <li>Bug reports and technical questions: <a href="https://github.com/Jordan123456789097654/prismlab/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a></li>
+          <li>General questions: <a href="https://github.com/Jordan123456789097654/prismlab/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a></li>
+        </ul>
+        <p>When contacting us about legal matters, include "Legal notice" in the subject line.</p>
+
+        <hr class="legal-divider">
+
+        <div class="counsel-box">
+          <h2>Notes for counsel</h2>
+          <ol>
+            <li><strong>[Operator legal name]</strong>: The legal name and address of the entity operating this instance must be confirmed and inserted throughout.</li>
+            <li><strong>Effective and last-updated dates</strong>: Set before publication.</li>
+            <li><strong>Age threshold</strong>: 13 is the COPPA minimum; consider 16 if the Service is accessible in EU/EEA jurisdictions (GDPR digital-services age-of-consent rules vary by country, from 13 to 16). Confirm with counsel.</li>
+            <li><strong>Liability cap (Section 14)</strong>: Three options are shown. For a free service, USD 0 or USD 100 is common; some operators use "fees paid in the prior 12 months" which equals zero for a free service. Counsel should confirm the appropriate cap and whether local consumer law restricts it.</li>
+            <li><strong>Indemnity clause (Section 15)</strong>: This clause is a standard option. It should be reviewed for enforceability in the operator's jurisdiction, particularly for consumer users.</li>
+            <li><strong>Governing law and dispute resolution (Section 16)</strong>: The jurisdiction must be chosen. If users are in the EU, consider whether mandatory jurisdiction clauses apply. Arbitration clauses are unenforceable in some consumer-facing contexts in the EU and some US states.</li>
+            <li><strong>Export controls (Section 19)</strong>: Confirm the relevant export authority for the operator's jurisdiction (e.g., US OFAC, EU dual-use regulations) and update the placeholder.</li>
+            <li><strong>Private network addresses</strong>: Section 4.3 flags that the software does not block private addresses by default. Counsel should advise whether this requires a specific disclosure or liability carve-out for SSRF-related misuse.</li>
+            <li><strong>Addons</strong>: Addons may change the data practices described in these Terms. If Addons are enabled, their data practices should be described in a separate addendum or the Privacy Policy should be updated.</li>
+            <li><strong>Railway's terms</strong>: The hosted instance is served via Railway. Confirm whether Railway's data processing terms impose any obligations on the Operator that need to be reflected here.</li>
+          </ol>
+
+          <h2 style="margin-top:1.25rem;">Open questions</h2>
+          <ol>
+            <li><strong>What is the operator's legal name and address?</strong> Required before publication.</li>
+            <li><strong>What governing law will apply?</strong> Recommended: the jurisdiction where the operator is registered or resident.</li>
+            <li><strong>What is the liability cap?</strong> Recommended for a free service: USD 100 or the amount paid in 12 months (zero).</li>
+            <li><strong>Are Addons that collect additional data currently enabled?</strong> If yes, their data practices need to be described. Recommended: list all enabled Addons and their data practices in the Privacy Policy.</li>
+            <li><strong>What is the log retention period?</strong> Required for the Privacy Policy. Recommended: define a maximum (e.g., 30 or 90 days) and configure the hosting environment accordingly.</li>
+            <li><strong>Should private network blocking be enabled?</strong> The default is off. Recommended: enable <code>block_private_addresses</code> unless there is an operational reason not to.</li>
+          </ol>
+        </div>
+
+      </div><!-- .legal-prose -->
+    </div><!-- .container -->
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="https://github.com/Jordan123456789097654/prismlab" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="https://github.com/Jordan123456789097654/prismlab/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/docs">Docs</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/legal/terms" aria-current="page">Terms</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/legal/privacy">Privacy</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/legal/acceptable-use">Acceptable use</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/legal/cookies">Cookies</a>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav(btn) {
+      var links = document.getElementById('nav-links');
+      var open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    }
+    document.addEventListener('click', function(e) {
+      var nav = document.getElementById('nav-links');
+      if (!nav) return;
+      if (!nav.contains(e.target) && !e.target.closest('.nav-toggle')) {
+        nav.classList.remove('open');
+        var btn = document.querySelector('.nav-toggle');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+</body>
+</html>

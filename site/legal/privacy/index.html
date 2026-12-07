@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — PrismLab</title>
+  <meta name="description" content="PrismLab Privacy Policy: what data this instance collects, how it is used, and your rights.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/assets/main.css">
+  <style>
+    .draft-banner{background:rgb(217 119 6/.12);border:1px solid rgb(217 119 6/.4);border-radius:6px;padding:.875rem 1.25rem;margin-bottom:2rem;color:rgb(var(--ink));font-size:.9375rem;line-height:1.5}
+    .draft-banner strong{color:rgb(217 119 6)}
+    @media(prefers-color-scheme:light){.draft-banner{background:rgb(254 243 199);border-color:rgb(252 211 77)}.draft-banner strong{color:rgb(146 64 14)}}
+    :root[data-theme="light"] .draft-banner{background:rgb(254 243 199);border-color:rgb(252 211 77)}
+    :root[data-theme="light"] .draft-banner strong{color:rgb(146 64 14)}
+    .legal-prose{max-width:72ch}
+    .legal-prose h2{font-size:clamp(1.1rem,2.5vw,1.375rem);font-weight:600;margin-top:2.5rem;margin-bottom:.75rem;color:rgb(var(--ink));letter-spacing:-.01em}
+    .legal-prose h3{font-size:1rem;font-weight:600;margin-top:1.5rem;margin-bottom:.5rem;color:rgb(var(--ink))}
+    .legal-prose p{font-size:.9375rem;line-height:1.7;color:rgb(var(--ink));margin-bottom:.875rem}
+    .legal-prose ul,.legal-prose ol{font-size:.9375rem;line-height:1.7;margin-bottom:.875rem;padding-left:1.5rem;color:rgb(var(--ink))}
+    .legal-prose li{margin-bottom:.375rem}
+    .legal-divider{border:none;border-top:1px solid rgb(var(--line));margin:2.5rem 0}
+    .legal-meta{font-size:.875rem;color:rgb(var(--soft));margin-bottom:2rem}
+    .counsel-box{background:rgb(var(--muted));border:1px solid rgb(var(--line));border-radius:8px;padding:1.25rem 1.5rem;margin-top:3rem}
+    .counsel-box h2{font-size:1rem;font-weight:600;margin-bottom:.75rem;color:rgb(var(--soft))}
+    .counsel-box ol,.counsel-box ul{font-size:.875rem;line-height:1.6;color:rgb(var(--soft));padding-left:1.5rem}
+    .counsel-box li{margin-bottom:.5rem}
+    .table-wrap{overflow-x:auto;margin-bottom:1rem}
+    table.retention-table{width:100%;border-collapse:collapse;font-size:.875rem}
+    table.retention-table th{text-align:left;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgb(var(--soft));border-bottom:1px solid rgb(var(--line));padding:.5rem .75rem}
+    table.retention-table td{border-bottom:1px solid rgb(var(--line));padding:.625rem .75rem;color:rgb(var(--ink));vertical-align:top}
+    table.retention-table tr:last-child td{border-bottom:none}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="/" aria-label="PrismLab home"><span class="logo-prism">Prism</span><span class="logo-lab">Lab</span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav(this)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="/">Home</a></li>
+        <li><a href="/docs">Docs</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div class="container">
+      <header class="page-header">
+        <h1>Privacy Policy</h1>
+        <p class="lead">What data this PrismLab instance collects, how it is used, and your rights over it.</p>
+      </header>
+
+      <div class="legal-prose">
+        <div class="draft-banner" role="note">
+          <strong>DRAFT:</strong> for review by qualified legal counsel before publication. Not legal advice.
+        </div>
+
+        <p class="legal-meta">
+          Effective: [Effective date — to be set by operator]<br>
+          Last updated: [Last updated date — to be set by operator]<br>
+          Version: Draft 1
+        </p>
+
+        <h2 id="who-we-are">1. Who we are and how to contact us</h2>
+        <p>
+          This Privacy Policy describes how <strong>[Operator legal name]</strong> ("we", "us", "Operator"),
+          the person or entity operating this instance of PrismLab at this domain, collects, uses, and
+          handles information about you when you use the Service. PrismLab is open source software;
+          the developers of the PrismLab project are not responsible for the data practices of any
+          particular deployment.
+        </p>
+        <p>
+          <strong>Data controller:</strong> [Operator legal name], [Operator address — placeholder].<br>
+          <strong>Contact for privacy matters:</strong> [Privacy contact email — placeholder]. Subject line: "Privacy enquiry".<br>
+          <strong>[COUNSEL DECISION: If GDPR or UK GDPR applies, confirm whether a Data Protection Officer
+          is required and add their contact details.]</strong>
+        </p>
+        <p>
+          This policy covers the hosted instance at this domain. If you run your own self-hosted
+          PrismLab instance, you are the data controller for that instance and this policy does not
+          apply to you.
+        </p>
+
+        <h2 id="what-we-collect">2. Information we collect</h2>
+        <p>We collect only the information described below. We do not collect information beyond this list.</p>
+
+        <h3>2.1 Information collected automatically when you use the Service</h3>
+        <ul>
+          <li>
+            <strong>IP address.</strong> Your IP address is received by our server on every request.
+            Whether and how long it is logged depends on the log level setting (see Section 3).
+          </li>
+          <li>
+            <strong>Proxied URLs.</strong> When the log level is set to "full" (the default), every URL
+            you request through the proxy is recorded in the server log along with your IP address
+            and a timestamp. When the log level is "basic", the URL is not recorded. When the log level
+            is "none", no log entry is made.
+          </li>
+          <li>
+            <strong>Request metadata.</strong> At log levels "full" and "basic", standard HTTP metadata
+            is recorded (HTTP method, response status code, response size, and timestamp). Your
+            browser's User-Agent string may appear in log entries if the server receives it.
+          </li>
+          <li>
+            <strong>WebSocket connection data.</strong> Your Wisp WebSocket connection to <code>/wisp/</code>
+            is recorded in the same way as HTTP requests, depending on the log level.
+          </li>
+          <li>
+            <strong>Rate limit counters.</strong> A per-IP counter of requests within the current minute
+            is kept in server memory. It is not written to disk, is not associated with your identity
+            beyond your IP address, and resets when the server restarts.
+          </li>
+        </ul>
+
+        <h3>2.2 Information you provide voluntarily</h3>
+        <ul>
+          <li>
+            <strong>Feedback and bug reports.</strong> If you contact us or file an issue on GitHub,
+            you may share your name, email address, or other information you choose to include.
+          </li>
+        </ul>
+
+        <h3>2.3 Information stored in your browser (not on our server)</h3>
+        <ul>
+          <li>
+            <strong>Demo settings.</strong> If you use the browser Demo at <code>/browser</code>, your
+            chosen settings (theme, search engine, and similar preferences) are stored in your browser's
+            local storage. This data remains on your device and is not transmitted to our server.
+          </li>
+          <li>
+            <strong>Cookies from proxied sites.</strong> Third-party websites you visit through the Demo
+            may set cookies in your browser. These cookies are stored on your device, not by us. See
+            the <a href="/legal/cookies">Cookie Policy</a> for details.
+          </li>
+        </ul>
+
+        <h3>2.4 Information we do not collect</h3>
+        <ul>
+          <li>We do not create or require user accounts.</li>
+          <li>We do not collect your name, email address, or other identifying information unless you volunteer it in a support request or GitHub issue.</li>
+          <li>We do not track your activity across sessions or across websites beyond what is in the server log.</li>
+          <li>We do not use advertising networks, analytics platforms, or tracking pixels on this site. No third-party analytics or marketing scripts are loaded by the PrismLab site pages.</li>
+          <li>We do not read or store the content of the web pages you access through the proxy beyond what passes through the server in real time.</li>
+        </ul>
+
+        <h2 id="how-collected">3. How we collect information</h2>
+        <p>
+          Information in Section 2.1 is collected automatically by the PrismLab server software when
+          you use the Service. The amount of information recorded depends on the log level configured
+          by the Operator:
+        </p>
+        <ul>
+          <li><strong>full (default):</strong> IP address, proxied URL, timestamp, HTTP method, status code, response size, and User-Agent are recorded for each request.</li>
+          <li><strong>basic:</strong> IP address, timestamp, HTTP method, status code, and response size are recorded. URLs are not logged.</li>
+          <li><strong>none:</strong> No request logging. IP addresses are still visible to the server for rate-limiting purposes but are not persisted.</li>
+        </ul>
+        <p>
+          Railway, the hosting provider, also processes all network traffic. Railway may retain server
+          access logs independently of the PrismLab log level setting. Railway's privacy policy governs
+          their data handling.
+        </p>
+        <p>
+          The PrismLab software periodically calls the GitHub releases API to check for software updates.
+          This call includes the current PrismLab version number and no personal data.
+        </p>
+
+        <h2 id="why-we-use">4. Why we use the information</h2>
+        <p>We use the information we collect for the following purposes:</p>
+        <ul>
+          <li><strong>Operating the Service:</strong> your IP address and request data are used to route proxy requests, enforce rate limits, and block listed domains.</li>
+          <li><strong>Debugging and security:</strong> server logs allow us to identify errors, investigate misuse, and respond to security incidents.</li>
+          <li><strong>Legal compliance:</strong> we may retain logs to comply with legal obligations or to respond to lawful requests from authorities.</li>
+          <li><strong>Improving the software:</strong> aggregated, non-identifying patterns in server logs may inform decisions about the Service's configuration or the open source software. We do not use personally identifying data for this purpose.</li>
+        </ul>
+        <p>
+          [COUNSEL DECISION: If the GDPR or similar law applies, a lawful basis must be identified for
+          each purpose. Likely bases: legitimate interests (operating and securing the Service),
+          legal obligation (compliance), and consent (if Addons require it). A lawful-basis table
+          should be inserted here before publication.]
+        </p>
+
+        <h2 id="sharing">5. Who we share information with</h2>
+        <p>We share your information only as described below. We do not sell your data.</p>
+        <ul>
+          <li>
+            <strong>Railway (hosting provider):</strong> all network traffic is processed by Railway's
+            infrastructure. Railway receives IP addresses and request data as part of normal server
+            operation. Railway's privacy policy applies to their processing.
+          </li>
+          <li>
+            <strong>GitHub (source code and releases):</strong> the update-check call sends the
+            PrismLab version number to the GitHub API. GitHub's privacy policy applies.
+          </li>
+          <li>
+            <strong>Law enforcement and legal proceedings:</strong> we may disclose information if
+            required to do so by law, court order, or other legal process, or if we believe disclosure
+            is necessary to protect the rights, property, or safety of ourselves or others.
+          </li>
+          <li>
+            <strong>Addons:</strong> if Addons are enabled on this instance, they may share data with
+            additional third parties. [Placeholder: list enabled Addons and their data-sharing practices
+            here if applicable.]
+          </li>
+        </ul>
+        <p>
+          We do not share server log data with third parties for advertising, analytics, or any purpose
+          other than those listed above.
+        </p>
+
+        <h2 id="international">6. International transfers</h2>
+        <p>
+          [COUNSEL DECISION: This section applies if the Service is accessible in jurisdictions that
+          restrict cross-border data transfers, such as the EEA, UK, or Brazil. Confirm the countries
+          where the data processor (Railway) stores and processes data, and whether an appropriate
+          transfer mechanism (Standard Contractual Clauses, adequacy decision, or similar) is in place.]
+        </p>
+        <p>
+          Your data may be processed in countries other than the one in which you reside. Railway's
+          infrastructure may be located in [Railway data centre locations — placeholder]. [Mechanism for
+          international transfer — placeholder, e.g., Standard Contractual Clauses.]
+        </p>
+
+        <h2 id="retention">7. How long we keep your data</h2>
+        <div class="table-wrap">
+          <table class="retention-table" aria-label="Data retention periods">
+            <thead>
+              <tr>
+                <th>Data type</th>
+                <th>Retention period</th>
+                <th>Deletion method</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Server logs (IP address, URL, metadata) at log level "full"</td>
+                <td>[Log retention period — placeholder, e.g., 30 days or 90 days. Set by operator.]</td>
+                <td>Automated deletion or log rotation configured by the Operator in the hosting environment.</td>
+              </tr>
+              <tr>
+                <td>Server logs at log level "basic" (no URLs)</td>
+                <td>[Log retention period — same as above.]</td>
+                <td>Automated deletion or log rotation.</td>
+              </tr>
+              <tr>
+                <td>Rate-limit counters (IP address in memory)</td>
+                <td>Until the minute window expires or the server restarts; not persisted to disk.</td>
+                <td>In-memory expiry or server restart.</td>
+              </tr>
+              <tr>
+                <td>Feedback or support messages</td>
+                <td>[Retention period — placeholder. Recommended: delete within 2 years of resolution.]</td>
+                <td>Manual deletion by the Operator.</td>
+              </tr>
+              <tr>
+                <td>Demo settings stored in your browser (local storage)</td>
+                <td>Until you clear them or use the Demo's clear-data control. These are on your device, not our server.</td>
+                <td>Browser clear-storage action or the Demo settings panel.</td>
+              </tr>
+              <tr>
+                <td>Cookies from proxied sites (stored in your browser)</td>
+                <td>Set by each third-party site; duration varies. See the <a href="/legal/cookies">Cookie Policy</a>.</td>
+                <td>Browser cookie management or the Demo's clear-data control.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          We may retain data for longer if required by law or to defend against a legal claim.
+        </p>
+
+        <h2 id="security">8. Security</h2>
+        <p>
+          Requests from your browser to our server are made over HTTPS or a Wisp WebSocket connection.
+          The server fetches target websites over HTTPS where the target supports it. We rely on
+          Railway's infrastructure security for server and network-level controls. We have not
+          obtained any third-party security certification for this deployment.
+        </p>
+        <p>
+          No internet transmission is completely secure. We cannot guarantee that server logs or other
+          data will not be accessed by unauthorised parties. If you become aware of a security issue,
+          please report it via
+          <a href="https://github.com/Jordan123456789097654/prismlab/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+          or contact us at [Security contact — placeholder].
+        </p>
+
+        <h2 id="your-rights">9. Your rights</h2>
+        <p>
+          Depending on your jurisdiction, you may have rights regarding your personal data. The
+          rights described below are based on common data protection laws; not all rights apply in
+          all jurisdictions. Contact us at [Privacy contact — placeholder] to exercise any of these
+          rights, with the subject line "Privacy request — [right you are exercising]".
+        </p>
+        <ul>
+          <li><strong>Access:</strong> you may ask us to confirm whether we hold personal data about you and request a copy. Because we do not require accounts, we can only link data to you by IP address; if you do not share your IP address with us, we may be unable to identify your data.</li>
+          <li><strong>Correction:</strong> you may ask us to correct inaccurate personal data we hold about you.</li>
+          <li><strong>Deletion:</strong> you may ask us to delete personal data we hold about you. We will delete or anonymise log entries linked to your IP address within [deletion response time — placeholder, e.g., 30 days] of a verified request, except where retention is required by law or to defend a legal claim.</li>
+          <li><strong>Restriction:</strong> in some jurisdictions, you may ask us to restrict our processing of your data while a dispute is resolved.</li>
+          <li><strong>Objection:</strong> in some jurisdictions, you may object to processing based on legitimate interests. We will consider your objection and respond within [response time — placeholder, e.g., 30 days].</li>
+          <li><strong>Portability:</strong> in some jurisdictions, you may ask us to provide your data in a machine-readable format. Given the limited data we hold (log entries by IP address), portability in practice means a copy of log entries linked to your IP.</li>
+          <li><strong>Withdraw consent:</strong> where processing is based on your consent, you may withdraw it at any time. Withdrawal does not affect the lawfulness of processing before withdrawal.</li>
+          <li><strong>Complaint:</strong> you have the right to lodge a complaint with the data protection authority in your jurisdiction. [COUNSEL DECISION: Identify the relevant authority for the operator's jurisdiction, e.g., the ICO in the UK, a DPA in the EU member state, or the FTC in the US.]</li>
+        </ul>
+        <p>
+          We will verify your identity before responding to data rights requests. Because the Service
+          does not require accounts, identity verification may be limited to confirming your IP address
+          from a specified time window.
+        </p>
+
+        <h2 id="children">10. Children</h2>
+        <p>
+          The Service is not directed at children under 13. We do not knowingly collect personal data
+          from children under 13. If you are a parent or guardian and believe that a child under 13
+          has used the Service and their data has been collected, contact us at
+          [Privacy contact — placeholder] and we will delete the data as promptly as practicable.
+        </p>
+        <p>
+          [COUNSEL DECISION: If the Service is accessible in EU/EEA jurisdictions, the age threshold
+          for consent may need to be raised to match local rules (13 to 16 depending on member state).]
+        </p>
+
+        <h2 id="cookies">11. Cookies and browser storage</h2>
+        <p>
+          PrismLab's own site pages do not set cookies. The Demo stores settings in your browser's
+          local storage. Third-party sites you visit through the Demo may set cookies in your browser.
+          See the <a href="/legal/cookies">Cookie Policy</a> for a full description.
+        </p>
+
+        <h2 id="analytics">12. Analytics and tracking</h2>
+        <p>
+          We do not use third-party analytics services, advertising networks, tracking pixels, or
+          fingerprinting on the PrismLab site pages. No analytics or tracking scripts were present
+          in the site's source code at the time this policy was written. If that changes, this policy
+          will be updated.
+        </p>
+
+        <h2 id="changes">13. Changes to this policy</h2>
+        <p>
+          We may update this Privacy Policy from time to time. If we make material changes, we will
+          post a notice on this site or on the GitHub repository with the effective date of the new
+          version. For non-material changes, we will update the "last updated" date without specific
+          notice. Your continued use of the Service after the effective date of a material change
+          constitutes your acceptance of the updated policy.
+        </p>
+
+        <h2 id="contact">14. Contact</h2>
+        <p>
+          For privacy-related enquiries, rights requests, or concerns about this policy:
+        </p>
+        <ul>
+          <li><strong>Privacy contact:</strong> [Operator privacy contact email — placeholder]. Subject line: "Privacy enquiry" or "Privacy request — [right]".</li>
+          <li><strong>Postal address:</strong> [Operator address — placeholder].</li>
+          <li><strong>Bug reports:</strong> <a href="https://github.com/Jordan123456789097654/prismlab/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.</li>
+        </ul>
+        <p>We aim to respond to privacy requests within [response time — placeholder, e.g., 30 days].</p>
+
+        <hr class="legal-divider">
+
+        <div class="counsel-box">
+          <h2>Notes for counsel</h2>
+          <ol>
+            <li><strong>Operator identity</strong>: Legal name, address, and privacy contact email must be provided before publication.</li>
+            <li><strong>Log retention period</strong>: No code-enforced retention period exists. The Operator must decide and configure a retention period (recommended: 30 or 90 days) and update the retention table.</li>
+            <li><strong>Lawful basis (GDPR/UK GDPR)</strong>: If the Service processes data of EEA or UK residents, a lawful basis must be documented for each processing purpose. Likely: legitimate interests for security and operation. Consider whether a Legitimate Interests Assessment is needed.</li>
+            <li><strong>Data Protection Officer</strong>: Confirm whether a DPO is required based on the nature of the processing and the operator's jurisdiction.</li>
+            <li><strong>International transfers</strong>: Confirm Railway's data centre locations and whether a transfer mechanism (SCCs, adequacy decision) is required.</li>
+            <li><strong>Children's age threshold</strong>: 13 is the COPPA minimum; EU member states use 13–16. Confirm the applicable threshold for the deployment's target audience.</li>
+            <li><strong>Rights response times</strong>: Under GDPR, the standard is one month (extendable to three). Insert actual response-time commitments.</li>
+            <li><strong>Railway's DPA</strong>: Confirm whether the Operator has a Data Processing Agreement with Railway and whether it covers the data described here.</li>
+            <li><strong>Addons</strong>: If any Addons are enabled, their data practices must be described. This policy currently contains only a placeholder.</li>
+            <li><strong>Security statement</strong>: The policy describes HTTPS transport but does not claim encryption at rest or specific access controls. Do not add such claims without verification.</li>
+          </ol>
+          <h2 style="margin-top:1.25rem;">Open questions</h2>
+          <ol>
+            <li><strong>What is the log retention period?</strong> Recommended: 30 days maximum, configured as log rotation in the hosting environment.</li>
+            <li><strong>Is GDPR applicable?</strong> If the Service is accessible in the EEA, yes. Recommended: treat it as applicable and add lawful bases.</li>
+            <li><strong>Are any Addons enabled that collect data beyond this list?</strong> Recommended: audit all enabled Addons and list their data practices here.</li>
+            <li><strong>What is the privacy contact email?</strong> Required before publication.</li>
+          </ol>
+        </div>
+
+      </div><!-- .legal-prose -->
+    </div><!-- .container -->
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="https://github.com/Jordan123456789097654/prismlab" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="https://github.com/Jordan123456789097654/prismlab/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/docs">Docs</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/legal/terms">Terms</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/legal/privacy" aria-current="page">Privacy</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/legal/acceptable-use">Acceptable use</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/legal/cookies">Cookies</a>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav(btn){var links=document.getElementById('nav-links');var open=links.classList.toggle('open');btn.setAttribute('aria-expanded',String(open))}
+    document.addEventListener('click',function(e){var nav=document.getElementById('nav-links');if(!nav)return;if(!nav.contains(e.target)&&!e.target.closest('.nav-toggle')){nav.classList.remove('open');var btn=document.querySelector('.nav-toggle');if(btn)btn.setAttribute('aria-expanded','false')}});
+  </script>
+</body>
+</html>

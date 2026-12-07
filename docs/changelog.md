@@ -17,7 +17,7 @@ This page lists the changes in each release. The newest release is at the top.
 
 ### Scramjet-derived components
 
-PrismLab was inspired by Scramjet and some components are adapted from it. Those components are being rewritten; rewrites will be listed here as they land. See [Credits](credits.md) for details.
+PrismLab includes code adapted from Scramjet (AGPL-3.0), by Mercury Workshop. The adapted components are listed in [Credits](credits.md). Rewrites will be noted here as they land.
 
 ## Versioning
 

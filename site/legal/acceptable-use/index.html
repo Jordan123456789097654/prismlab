@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceptable Use Policy — PrismLab</title>
+  <meta name="description" content="PrismLab Acceptable Use Policy: what you may and may not do with this Service.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/assets/main.css">
+  <style>
+    .draft-banner{background:rgb(217 119 6/.12);border:1px solid rgb(217 119 6/.4);border-radius:6px;padding:.875rem 1.25rem;margin-bottom:2rem;color:rgb(var(--ink));font-size:.9375rem;line-height:1.5}
+    .draft-banner strong{color:rgb(217 119 6)}
+    @media(prefers-color-scheme:light){.draft-banner{background:rgb(254 243 199);border-color:rgb(252 211 77)}.draft-banner strong{color:rgb(146 64 14)}}
+    :root[data-theme="light"] .draft-banner{background:rgb(254 243 199);border-color:rgb(252 211 77)}
+    :root[data-theme="light"] .draft-banner strong{color:rgb(146 64 14)}
+    .legal-prose{max-width:72ch}
+    .legal-prose h2{font-size:clamp(1.1rem,2.5vw,1.375rem);font-weight:600;margin-top:2.5rem;margin-bottom:.75rem;color:rgb(var(--ink));letter-spacing:-.01em}
+    .legal-prose h3{font-size:1rem;font-weight:600;margin-top:1.5rem;margin-bottom:.5rem;color:rgb(var(--ink))}
+    .legal-prose p{font-size:.9375rem;line-height:1.7;color:rgb(var(--ink));margin-bottom:.875rem}
+    .legal-prose ul,.legal-prose ol{font-size:.9375rem;line-height:1.7;margin-bottom:.875rem;padding-left:1.5rem;color:rgb(var(--ink))}
+    .legal-prose li{margin-bottom:.375rem}
+    .legal-divider{border:none;border-top:1px solid rgb(var(--line));margin:2.5rem 0}
+    .legal-meta{font-size:.875rem;color:rgb(var(--soft));margin-bottom:2rem}
+    .counsel-box{background:rgb(var(--muted));border:1px solid rgb(var(--line));border-radius:8px;padding:1.25rem 1.5rem;margin-top:3rem}
+    .counsel-box h2{font-size:1rem;font-weight:600;margin-bottom:.75rem;color:rgb(var(--soft))}
+    .counsel-box ol,.counsel-box ul{font-size:.875rem;line-height:1.6;color:rgb(var(--soft));padding-left:1.5rem}
+    .counsel-box li{margin-bottom:.5rem}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="/" aria-label="PrismLab home"><span class="logo-prism">Prism</span><span class="logo-lab">Lab</span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav(this)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="/">Home</a></li>
+        <li><a href="/docs">Docs</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div class="container">
+      <header class="page-header">
+        <h1>Acceptable Use Policy</h1>
+        <p class="lead">What you may and may not do with this PrismLab instance.</p>
+      </header>
+
+      <div class="legal-prose">
+        <div class="draft-banner" role="note">
+          <strong>DRAFT:</strong> for review by qualified legal counsel before publication. Not legal advice.
+        </div>
+
+        <p class="legal-meta">
+          Effective: [Effective date — to be set by operator]<br>
+          Last updated: [Last updated date — to be set by operator]<br>
+          Version: Draft 1
+        </p>
+
+        <h2 id="purpose">1. Purpose</h2>
+        <p>
+          This Acceptable Use Policy ("AUP") describes what you may and may not do when using this
+          PrismLab instance (the "Service"). It forms part of the
+          <a href="/legal/terms">Terms of Service</a>. If you violate this AUP, we may suspend or
+          terminate your access without notice.
+        </p>
+        <p>
+          PrismLab is a web proxy. It fetches web pages from third-party sites on your behalf. The
+          fact that the Service can technically route a request does not mean the request is permitted
+          under this AUP or under law.
+        </p>
+
+        <h2 id="who-applies">2. Who this policy applies to</h2>
+        <p>
+          This AUP applies to any person who accesses or uses the Service, including users of the
+          browser Demo at <code>/browser</code>, users of the HTTP API at <code>/api/v1</code>, and
+          anyone who makes requests through the Wisp WebSocket endpoint at <code>/wisp/</code>. By
+          using the Service you agree to this AUP.
+        </p>
+        <p>
+          If you operate your own self-hosted PrismLab instance, you are responsible for creating and
+          enforcing an acceptable use policy for your users. This AUP covers only this hosted instance.
+        </p>
+
+        <h2 id="prohibited">3. Prohibited conduct</h2>
+        <p>You must not use the Service to:</p>
+        <h3>3.1 Illegal activity</h3>
+        <ul>
+          <li>Access, download, or distribute content that is illegal in your jurisdiction or in the jurisdiction where this Service is operated, including child sexual abuse material (CSAM), material that facilitates real-world violence, or content that violates applicable criminal laws.</li>
+          <li>Carry out or facilitate fraud, identity theft, phishing, or other forms of deception.</li>
+          <li>Access systems or data without authorisation, including using the Service as a stepping stone for attacks on other servers (such as server-side request forgery attacks against internal network addresses).</li>
+          <li>Violate export control laws or access content that is restricted by applicable sanctions programmes.</li>
+          <li>Circumvent digital rights management (DRM) systems in a way that violates the rights of copyright holders or applicable law.</li>
+        </ul>
+        <h3>3.2 Harm to others</h3>
+        <ul>
+          <li>Harass, threaten, stalk, or intimidate any person.</li>
+          <li>Impersonate any person or entity, or misrepresent your identity or affiliation.</li>
+          <li>Distribute malware, spyware, ransomware, or other malicious code.</li>
+          <li>Conduct denial-of-service (DoS) or distributed denial-of-service (DDoS) attacks against any target.</li>
+          <li>Collect or harvest personal data of third parties without their knowledge or consent.</li>
+          <li>Send unsolicited bulk messages (spam) or use the Service to facilitate spam campaigns.</li>
+        </ul>
+        <h3>3.3 Misuse of the Service itself</h3>
+        <ul>
+          <li>Attempt to circumvent, disable, or interfere with the Blocklist, rate limits, or any other access control the Operator has put in place.</li>
+          <li>Use automated bots, scrapers, or scripts to make requests at a rate that exceeds the Service's rate limits or that degrades the experience for other users.</li>
+          <li>Probe, scan, or test the vulnerability of this Service or its underlying infrastructure without the Operator's written permission.</li>
+          <li>Reverse-engineer, decompile, or disassemble any part of the Service other than as expressly permitted by the AGPL-3.0 licence that covers the PrismLab open source software.</li>
+          <li>Use the Service in a way that creates disproportionate load on the server or the Operator's hosting account.</li>
+          <li>Attempt to access the Service's private network addresses (such as <code>localhost</code>, <code>192.168.x.x</code>, or <code>10.x.x.x</code>) to reach internal infrastructure.</li>
+        </ul>
+        <h3>3.4 Intellectual property violations</h3>
+        <ul>
+          <li>Use the Service to access, copy, or redistribute copyrighted material without authorisation in a way that infringes the rights of the copyright holder.</li>
+          <li>Use the Service in a way that violates the terms of service of any third-party site you access through it, where that violation could expose us to legal liability.</li>
+        </ul>
+
+        <h2 id="content-standards">4. Content standards</h2>
+        <p>
+          The Service does not host user-generated content in the traditional sense: it proxies content
+          from third-party sites. We do not review or moderate Proxied Content in real time. However,
+          we maintain a Blocklist of domains whose content is prohibited under this AUP. Operators may
+          add domains to the Blocklist at their discretion.
+        </p>
+        <p>
+          If you encounter content accessed through the Service that you believe violates this AUP or
+          applicable law, see Section 8 (Reporting abuse).
+        </p>
+
+        <h2 id="security-research">5. Security research</h2>
+        <p>
+          Legitimate security research on the PrismLab open source software is welcome. If you
+          discover a security vulnerability in the PrismLab software, please report it responsibly
+          via <a href="https://github.com/Jordan123456789097654/prismlab/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+          (for public, non-sensitive findings) or at [Security contact — placeholder] for
+          sensitive disclosures.
+        </p>
+        <p>
+          Security research that involves testing against this hosted instance without our prior
+          written permission is not permitted, even if the intent is to find and report vulnerabilities.
+          Please test against your own self-hosted instance.
+        </p>
+
+        <h2 id="monitoring">6. Monitoring and enforcement</h2>
+        <p>
+          We do not monitor the content of Proxied traffic in real time. However, we review server
+          logs (subject to the configured log level) for signs of misuse such as unusually high request
+          volumes, patterns consistent with automated abuse, or requests to domains known to serve
+          harmful content.
+        </p>
+        <p>
+          If we determine, in our sole discretion, that your use of the Service violates this AUP or
+          the Terms of Service, we may:
+        </p>
+        <ul>
+          <li>block your IP address temporarily or permanently;</li>
+          <li>add targeted domains to the Blocklist;</li>
+          <li>report illegal activity to relevant law enforcement authorities; and</li>
+          <li>take any other action we consider appropriate.</li>
+        </ul>
+        <p>
+          Enforcement actions may be taken without prior notice when we believe that speed is
+          necessary to prevent harm or legal liability.
+        </p>
+
+        <h2 id="appeals">7. Appeals</h2>
+        <p>
+          If you believe your access was restricted or your IP was blocked incorrectly, contact us at
+          [AUP appeals contact — placeholder] with the subject line "AUP appeal". Describe what
+          you were doing when access was restricted and why you believe the restriction was in error.
+          We will review your appeal and respond within [response time — placeholder, e.g., 10 business
+          days]. Our decision is final.
+        </p>
+
+        <h2 id="reporting">8. Reporting abuse</h2>
+        <p>
+          If you believe someone is using the Service in a way that violates this AUP, or if you
+          encounter content that you believe is illegal, contact us at:
+        </p>
+        <ul>
+          <li><strong>Abuse reports:</strong> [Abuse contact email — placeholder]. Subject line: "Abuse report". Include the date and time, the nature of the content or behaviour, and any other relevant information.</li>
+          <li><strong>Urgent safety matters</strong> (e.g., content depicting child abuse or imminent threats of violence): contact local law enforcement first, then notify us.</li>
+        </ul>
+        <p>
+          We will review abuse reports and take appropriate action. We may not be able to respond
+          individually to all reports, but we will investigate all credible reports.
+        </p>
+
+        <h2 id="changes">9. Changes and contact</h2>
+        <p>
+          We may update this AUP from time to time. Material changes will be announced on this site
+          or on the GitHub repository with an effective date. Your continued use of the Service after
+          the effective date constitutes your acceptance of the updated AUP.
+        </p>
+        <p>
+          For questions about this AUP: [AUP contact — placeholder]. For the full terms that govern
+          your use of the Service, see the <a href="/legal/terms">Terms of Service</a>.
+        </p>
+
+        <hr class="legal-divider">
+
+        <div class="counsel-box">
+          <h2>Notes for counsel</h2>
+          <ol>
+            <li><strong>Operator identity and contact</strong>: appeals, abuse, and security contact emails must be provided before publication.</li>
+            <li><strong>CSAM notice-and-takedown obligations</strong>: in some jurisdictions, operators of proxies or platforms that could transmit CSAM have mandatory reporting obligations (e.g., NCMEC CyberTipline in the US). Confirm whether these apply and add a reporting statement.</li>
+            <li><strong>Copyright and DMCA</strong>: if the Service is operated in the US or for US users, consider whether a DMCA agent registration and notice-and-takedown process is needed. Add a DMCA agent contact if so.</li>
+            <li><strong>Private network blocking</strong>: Section 3.3 prohibits users from accessing private network addresses. Counsel should advise whether this prohibition is sufficient or whether the software setting <code>block_private_addresses</code> should be enabled at the operator level.</li>
+            <li><strong>Rate limits and enforcement</strong>: the AUP refers to the Service's rate limits but does not specify the values. If the operator wants to publish specific limits, add them here. Currently 300 requests/minute per IP by default.</li>
+          </ol>
+          <h2 style="margin-top:1.25rem;">Open questions</h2>
+          <ol>
+            <li><strong>What are the abuse and appeals contact emails?</strong> Required before publication.</li>
+            <li><strong>Are DMCA takedown obligations applicable?</strong> Recommended: seek counsel's advice on jurisdiction-specific obligations.</li>
+            <li><strong>Should the operator enable <code>block_private_addresses</code>?</strong> Recommended: yes, unless there is an operational reason not to.</li>
+          </ol>
+        </div>
+
+      </div><!-- .legal-prose -->
+    </div><!-- .container -->
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="https://github.com/Jordan123456789097654/prismlab" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="https://github.com/Jordan123456789097654/prismlab/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/docs">Docs</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/legal/terms">Terms</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/legal/privacy">Privacy</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/legal/acceptable-use" aria-current="page">Acceptable use</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/legal/cookies">Cookies</a>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav(btn){var links=document.getElementById('nav-links');var open=links.classList.toggle('open');btn.setAttribute('aria-expanded',String(open))}
+    document.addEventListener('click',function(e){var nav=document.getElementById('nav-links');if(!nav)return;if(!nav.contains(e.target)&&!e.target.closest('.nav-toggle')){nav.classList.remove('open');var btn=document.querySelector('.nav-toggle');if(btn)btn.setAttribute('aria-expanded','false')}});
+  </script>
+</body>
+</html>
