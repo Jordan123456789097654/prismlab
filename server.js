@@ -12,6 +12,7 @@ import { loadBlocklist } from "./server/proxy.js";
 import { createLimiter } from "./server/limits.js";
 import { createApi } from "./server/api.js";
 import { createLogger } from "./server/log.js";
+import { createUpdateChecker } from "./server/update.js";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 process.chdir(ROOT);
@@ -39,9 +40,12 @@ const addons = new AddonHost({ dir: path.resolve(settings.addons_dir), order: ad
 await addons.loadAll();
 
 const startedAt = Date.now();
-const api = createApi({ settings, addons, blocklist, log, limiter, startedAt, version: VERSION, port: settings.port });
+const updateChecker = createUpdateChecker({ currentVersion: VERSION, settings, log });
+const api = createApi({ settings, addons, blocklist, log, limiter, startedAt, version: VERSION, port: settings.port, updateChecker });
 
+const SITE_DIR = path.join(ROOT, "site");
 const DEMO_DIR = path.join(ROOT, "packages", "demo", "dist");
+const DOCS_DIR = path.join(ROOT, "docs-site");
 const MIME = {
 	".html": "text/html; charset=utf-8",
 	".js": "text/javascript; charset=utf-8",
@@ -56,24 +60,53 @@ const MIME = {
 	".txt": "text/plain; charset=utf-8",
 };
 
-function serveDemo(req, res, pathname) {
+function serveStatic(dir, pathname, res) {
+	// Resolve a decoded sub-path inside dir and stream the file.
+	// Returns true if handled (even on 400/503), false if not found.
+	const sub = decodeURIComponent(pathname) || "index.html";
+	const file = path.normalize(path.join(dir, sub));
+	if (!file.startsWith(dir)) { res.writeHead(400); res.end("bad path"); return true; }
+	if (fs.existsSync(file) && !fs.statSync(file).isDirectory()) {
+		res.writeHead(200, { "content-type": MIME[path.extname(file)] || "application/octet-stream", "cache-control": "no-cache" });
+		fs.createReadStream(file).pipe(res);
+		return true;
+	}
+	// Try as a directory index.
+	const index = path.join(file, "index.html");
+	if (fs.existsSync(index)) {
+		res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" });
+		fs.createReadStream(index).pipe(res);
+		return true;
+	}
+	return false;
+}
+
+function serveBrowser(req, res, pathname) {
 	if (!settings.demo_enabled) return false;
 	if (!fs.existsSync(DEMO_DIR)) {
 		res.writeHead(503, { "content-type": "text/html; charset=utf-8" });
-		res.end("<h1>PrismLab demo not built</h1><p>Run <code>./cv build</code> first. The API still works under <code>/api/v1</code>.</p>");
+		res.end("<h1>PrismLab browser not built</h1><p>Run <code>pnpm run build</code> inside <code>packages/demo</code> first.</p>");
 		return true;
 	}
-	const rel = pathname === "/" ? "index.html" : decodeURIComponent(pathname.slice(1));
-	const file = path.normalize(path.join(DEMO_DIR, rel));
-	if (!file.startsWith(DEMO_DIR)) {
-		res.writeHead(400);
-		res.end("bad path");
+	// /browser → /browser/ → index.html; /browser/xxx → dist/xxx
+	const sub = (pathname === "/browser" || pathname === "/browser/") ? "/index.html" : pathname.slice("/browser".length);
+	return serveStatic(DEMO_DIR, sub, res);
+}
+
+function serveDocs(req, res, pathname) {
+	if (!fs.existsSync(DOCS_DIR)) {
+		res.writeHead(503, { "content-type": "text/html; charset=utf-8" });
+		res.end("<h1>Docs not built</h1><p>Run <code>python -m mkdocs build --site-dir docs-site --strict</code> first.</p>");
 		return true;
 	}
-	if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) return false;
-	res.writeHead(200, { "content-type": MIME[path.extname(file)] || "application/octet-stream", "cache-control": "no-cache" });
-	fs.createReadStream(file).pipe(res);
-	return true;
+	const sub = (pathname === "/docs" || pathname === "/docs/") ? "/index.html" : pathname.slice("/docs".length);
+	return serveStatic(DOCS_DIR, sub, res);
+}
+
+function serveSite(req, res, pathname) {
+	if (!fs.existsSync(SITE_DIR)) return false;
+	const sub = pathname === "/" ? "/index.html" : pathname;
+	return serveStatic(SITE_DIR, sub, res);
 }
 
 const server = http.createServer(async (req, res) => {
@@ -131,7 +164,17 @@ const server = http.createServer(async (req, res) => {
 			res.writeHead(404, { "content-type": "application/json" });
 			return res.end(JSON.stringify({ error: { code: "not_found", message: "No addon route at this path." } }));
 		}
-		if (serveDemo(req, res, url.pathname)) return;
+		if (url.pathname === "/browser" || url.pathname.startsWith("/browser/")) {
+			if (serveBrowser(req, res, url.pathname)) return;
+			res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
+			return res.end("Not found");
+		}
+		if (url.pathname === "/docs" || url.pathname.startsWith("/docs/")) {
+			if (serveDocs(req, res, url.pathname)) return;
+			res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
+			return res.end("Not found");
+		}
+		if (serveSite(req, res, url.pathname)) return;
 		res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
 		res.end("Not found");
 	} catch (err) {
@@ -161,10 +204,12 @@ server.listen(settings.port, settings.host, async () => {
 	log.info(`Limits: ${settings.rate_limit_per_minute} requests/min per IP, ${settings.max_response_mb} MB response cap, ${settings.timeout_seconds} s timeout`);
 	log.info(`Blocklist: ${blocklist.size} domain(s). Wisp: ${wispAttached ? "on" : "off"}. Private addresses blocked: ${settings.block_private_addresses ? "yes" : "no"}`);
 	await addons.runStart({ port: settings.port, version: VERSION });
+	updateChecker.start();
 });
 
 async function shutdown() {
 	log.info("Shutting down");
+	updateChecker.stop();
 	await addons.runStop();
 	server.close(() => process.exit(0));
 	setTimeout(() => process.exit(0), 5000).unref();

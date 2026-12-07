@@ -9,8 +9,8 @@ const hasController = existsSync(join(controllerPath, "controller-external.mjs")
 const hasUtils = existsSync(join(dirname(controllerPath), "..", "utils", "dist", "scramjet-utils.mjs"));
 
 const targets = [
-	...(existsSync(scramjetPath) ? [{ src: scramjetPath + "/*", dest: "scramjet" }] : []),
-	...(existsSync(controllerPath) ? [{ src: controllerPath + "/*", dest: "controller" }] : []),
+	...(hasCore ? [{ src: scramjetPath + "/*", dest: "scramjet" }] : []),
+	...(hasController ? [{ src: controllerPath + "/*", dest: "controller" }] : []),
 ];
 
 const missingRuntimePlugin = () => {
@@ -50,6 +50,7 @@ const missingRuntimePlugin = () => {
 };
 
 export default {
+	base: "/browser/",
 	plugins: [
 		missingRuntimePlugin(),
 		...(targets.length

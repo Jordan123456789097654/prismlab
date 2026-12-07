@@ -19,6 +19,7 @@ const SCHEMA = {
 	api_enabled: { type: "yesno", default: true },
 	addons_dir: { type: "text", default: "addons" },
 	addon_order: { type: "text", default: "" },
+	auto_update: { type: "yesno", default: true },
 };
 
 const YES = new Set(["yes", "true", "on"]);

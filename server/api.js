@@ -5,7 +5,7 @@ import { fetchThroughProxy, ProxyError } from "./proxy.js";
 export const API_VERSION = "1.0.0";
 const API = "/api/v1";
 
-export function createApi({ settings, addons, blocklist, log, limiter, startedAt, version, port }) {
+export function createApi({ settings, addons, blocklist, log, limiter, startedAt, version, port, updateChecker }) {
 	const apiLog = log.child("api");
 
 	function send(res, status, body, extraHeaders = {}) {
@@ -69,6 +69,7 @@ export function createApi({ settings, addons, blocklist, log, limiter, startedAt
 				},
 				log_level: settings.log_level,
 				port,
+				update: updateChecker ? updateChecker.getStatus() : undefined,
 			}, res.extraHeaders);
 		}
 

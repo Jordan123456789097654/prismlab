@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrismLab — open source web proxy</title>
+  <meta name="description" content="PrismLab is an open source web proxy you can self-host. Extend it with addons, control it with one config file, and deploy to Railway or any VPS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/assets/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav class="nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="/" aria-label="PrismLab home">
+        <span class="logo-prism">Prism</span><span class="logo-lab">Lab</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav(this)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="/" aria-current="page">Home</a></li>
+        <li><a href="/docs">Docs</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Introduction">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-text">
+            <div class="hero-eyebrow">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><circle cx="6" cy="6" r="6"/></svg>
+              Open source · AGPL-3.0
+            </div>
+            <h1>
+              <span class="gradient-word">PrismLab</span><br>
+              open source<br>web proxy
+            </h1>
+            <p class="hero-sub">
+              Fetch any page through your server. Control every detail from one config file.
+              Extend with addons. Deploy to Railway in minutes or run it anywhere Node.js runs.
+            </p>
+            <div class="hero-actions">
+              <a href="#get-started" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                Get started
+              </a>
+              <a href="/docs" class="btn btn-secondary">Read the docs</a>
+              <a href="https://github.com/Jordan123456789097654/prismlab" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="browser-mockup">
+              <svg viewBox="0 0 500 340" xmlns="http://www.w3.org/2000/svg">
+                <rect width="500" height="340" fill="#0e0e1a"/>
+                <rect width="500" height="46" fill="#141428"/>
+                <circle cx="20" cy="23" r="6" fill="#ff5f57"/>
+                <circle cx="40" cy="23" r="6" fill="#ffbd2e"/>
+                <circle cx="60" cy="23" r="6" fill="#28c840"/>
+                <rect x="80" y="10" width="160" height="26" rx="6" fill="#1e1e38"/>
+                <text x="92" y="27" font-size="11" fill="#8188cc" font-family="Inter,sans-serif">PrismLab</text>
+                <circle cx="226" cy="23" r="6" fill="#2a2a44"/>
+                <text x="223" y="27" font-size="9" fill="#6066a0" font-family="sans-serif">×</text>
+                <circle cx="254" cy="23" r="8" fill="none" stroke="#2a2a44" stroke-width="1.5"/>
+                <text x="250" y="27" font-size="11" fill="#6066a0" font-family="sans-serif">+</text>
+                <rect x="80" y="52" width="420" height="32" rx="8" fill="#1e1e38"/>
+                <text x="98" y="72" font-size="11" fill="#6066a0" font-family="Inter,sans-serif">🔒</text>
+                <text x="118" y="72" font-size="11" fill="#8891c8" font-family="Inter,sans-serif">https://en.wikipedia.org/wiki/Web_proxy</text>
+                <circle cx="20" cy="68" r="12" fill="#1e1e38"/>
+                <text x="14" y="73" font-size="14" fill="#6066a0" font-family="sans-serif">‹</text>
+                <circle cx="50" cy="68" r="12" fill="#1e1e38"/>
+                <text x="44" y="73" font-size="14" fill="#3a3a60" font-family="sans-serif">›</text>
+                <rect x="400" y="57" width="92" height="22" rx="11" fill="#1a2a1a"/>
+                <circle cx="412" cy="68" r="4" fill="#22c55e"/>
+                <text x="420" y="73" font-size="10" fill="#86efac" font-family="Inter,sans-serif">Ready · v1.0.0</text>
+                <rect x="0" y="96" width="500" height="244" fill="#0a0a14"/>
+                <rect x="20" y="114" width="260" height="16" rx="4" fill="#1e1e38"/>
+                <rect x="20" y="138" width="200" height="10" rx="3" fill="#141428"/>
+                <rect x="20" y="156" width="440" height="6" rx="2" fill="#141428"/>
+                <rect x="20" y="170" width="420" height="6" rx="2" fill="#141428"/>
+                <rect x="20" y="184" width="380" height="6" rx="2" fill="#141428"/>
+                <rect x="20" y="208" width="140" height="80" rx="8" fill="#141428"/>
+                <rect x="30" y="218" width="80" height="8" rx="2" fill="#1e1e38"/>
+                <rect x="30" y="234" width="110" height="5" rx="2" fill="#1a1a2e"/>
+                <rect x="30" y="247" width="100" height="5" rx="2" fill="#1a1a2e"/>
+                <rect x="172" y="208" width="140" height="80" rx="8" fill="#141428"/>
+                <rect x="182" y="218" width="80" height="8" rx="2" fill="#1e1e38"/>
+                <rect x="182" y="234" width="110" height="5" rx="2" fill="#1a1a2e"/>
+                <rect x="182" y="247" width="100" height="5" rx="2" fill="#1a1a2e"/>
+                <rect x="324" y="208" width="140" height="80" rx="8" fill="#141428"/>
+                <rect x="334" y="218" width="80" height="8" rx="2" fill="#1e1e38"/>
+                <rect x="334" y="234" width="110" height="5" rx="2" fill="#1a1a2e"/>
+                <rect x="334" y="247" width="100" height="5" rx="2" fill="#1a1a2e"/>
+                <defs>
+                  <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0a0a14" stop-opacity="0"/>
+                    <stop offset="100%" stop-color="#0a0a14" stop-opacity="1"/>
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="260" width="500" height="80" fill="url(#fade)"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="container reveal">
+      <div class="stats-strip" role="list">
+        <div class="stat-cell" role="listitem">
+          <div class="stat-num">1</div>
+          <div class="stat-label">config file<br>controls everything</div>
+        </div>
+        <div class="stat-cell" role="listitem">
+          <div class="stat-num">/api/v1</div>
+          <div class="stat-label">open JSON API<br>no key required</div>
+        </div>
+        <div class="stat-cell" role="listitem">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">addons<br>drop in and go</div>
+        </div>
+        <div class="stat-cell" role="listitem">
+          <div class="stat-num">AGPL</div>
+          <div class="stat-label">fully open source<br>self-host anywhere</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">Architecture</div>
+          <h2 class="section-title" id="how-heading">How it works</h2>
+          <p class="section-desc">
+            PrismLab sits between your browser and the web. It rewrites every URL and resource reference so the
+            proxied page loads through your server. The connection back to PrismLab uses a Wisp WebSocket tunnel,
+            which lets TCP streams travel over a single persistent WebSocket without any browser extension.
+          </p>
+        </div>
+
+        <div class="diagram-wrap reveal">
+          <div class="diagram-bg">
+            <svg viewBox="0 0 760 160" xmlns="http://www.w3.org/2000/svg" aria-label="Data flow: Browser → Wisp WebSocket → PrismLab → HTTPS fetch → Website">
+              <rect x="10" y="40" width="160" height="80" rx="12" fill="#141428" stroke="#2a2a50" stroke-width="1.5"/>
+              <text x="90" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#f0f2ff" font-family="Inter,sans-serif">Browser</text>
+              <text x="90" y="92" text-anchor="middle" font-size="11" fill="#8891c8" font-family="Inter,sans-serif">Your tab</text>
+              <text x="90" y="108" text-anchor="middle" font-size="10" fill="#6066a0" font-family="Inter,sans-serif">/browser demo</text>
+              <line x1="175" y1="80" x2="265" y2="80" stroke="#8181f8" stroke-width="2" stroke-dasharray="6 3"/>
+              <polygon points="265,74 280,80 265,86" fill="#8181f8"/>
+              <text x="230" y="68" text-anchor="middle" font-size="10" fill="#8891c8" font-family="Inter,sans-serif">Wisp</text>
+              <text x="230" y="100" text-anchor="middle" font-size="10" fill="#6066a0" font-family="Inter,sans-serif">WebSocket</text>
+              <rect x="285" y="20" width="190" height="120" rx="12" fill="#1e1e38" stroke="#5151c8" stroke-width="2"/>
+              <text x="380" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="#f0f2ff" font-family="Inter,sans-serif">PrismLab</text>
+              <text x="380" y="76" text-anchor="middle" font-size="10" fill="#8891c8" font-family="Inter,sans-serif">server.js · Node.js</text>
+              <text x="380" y="96" text-anchor="middle" font-size="10" fill="#6066a0" font-family="Inter,sans-serif">rewrite · rate-limit · block</text>
+              <text x="380" y="114" text-anchor="middle" font-size="10" fill="#6066a0" font-family="Inter,sans-serif">addons · /api/v1</text>
+              <text x="380" y="130" text-anchor="middle" font-size="10" fill="#6066a0" font-family="Inter,sans-serif">prismlab.config.txt</text>
+              <line x1="480" y1="80" x2="560" y2="80" stroke="#8181f8" stroke-width="2" stroke-dasharray="6 3"/>
+              <polygon points="560,74 575,80 560,86" fill="#8181f8"/>
+              <text x="520" y="68" text-anchor="middle" font-size="10" fill="#8891c8" font-family="Inter,sans-serif">HTTPS</text>
+              <text x="520" y="100" text-anchor="middle" font-size="10" fill="#6066a0" font-family="Inter,sans-serif">fetch</text>
+              <rect x="580" y="40" width="160" height="80" rx="12" fill="#141428" stroke="#2a2a50" stroke-width="1.5"/>
+              <text x="660" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#f0f2ff" font-family="Inter,sans-serif">Website</text>
+              <text x="660" y="92" text-anchor="middle" font-size="11" fill="#8891c8" font-family="Inter,sans-serif">any origin</text>
+              <text x="660" y="108" text-anchor="middle" font-size="10" fill="#6066a0" font-family="Inter,sans-serif">wikipedia.org …</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="features-grid reveal" style="margin-top:2rem;">
+          <div class="card">
+            <div class="card-title">Wisp transport</div>
+            <div class="card-desc">The browser demo talks to PrismLab using the Wisp protocol over a single WebSocket. Wisp multiplexes TCP and UDP streams, so the demo can reach any TCP-reachable site without a browser extension.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">URL rewriting</div>
+            <div class="card-desc">PrismLab rewrites every URL in the proxied page — HTML, CSS, JavaScript, and fetch calls — so all resources load through your server. The rewriter uses a Rust WebAssembly module for speed.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Open API</div>
+            <div class="card-desc">Every operation available in the demo is also exposed as a JSON endpoint under <code>/api/v1</code>. No key required. Rate limits and the config file are your tools for control.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- FEATURES -->
+    <section class="section" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">Features</div>
+          <h2 class="section-title" id="features-heading">Everything you need, nothing you don't</h2>
+          <p class="section-desc">
+            PrismLab ships with the essentials built in. Everything else is an addon.
+            The design is intentionally simple: one config file, one addons folder, one command to start.
+          </p>
+        </div>
+        <div class="features-grid" style="margin-top:2.5rem;">
+          <div class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div class="feature-name">One config file</div>
+            <div class="feature-desc">All settings live in <code>prismlab.config.txt</code> — a plain <code>key = value</code> file. Set the port, rate limits, blocklist path, log level, and addon order without touching code.</div>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div class="feature-name">Addon system</div>
+            <div class="feature-desc">Drop a <code>.js</code> file into <code>addons/</code>. PrismLab loads it on start. Addons intercept requests, add response headers, inject HTML, register new API routes, and add UI to the demo.</div>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div class="feature-name">Browser demo</div>
+            <div class="feature-desc">A full browser demo ships at <code>/browser</code>. It has tabs, back/forward navigation, keyboard shortcuts, and a settings panel. Built with Vite; extendable via addons.</div>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+            </div>
+            <div class="feature-name">Rate limits &amp; caps</div>
+            <div class="feature-desc">Per-IP rate limits, max response size in MB, max concurrent connections, and request timeouts from the config. A text blocklist lets you deny specific domains by exact match.</div>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+            </div>
+            <div class="feature-name">JSON API</div>
+            <div class="feature-desc"><code>/api/v1</code> exposes status, config, addon management, and proxy. No API key. Same rate-limit pool as the proxy. Perfect for scripting, monitoring, or building your own UI.</div>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+            </div>
+            <div class="feature-name">Railway &amp; Docker</div>
+            <div class="feature-desc">Deploy to Railway with the included <code>railway.json</code>. A <code>Dockerfile</code> is included for Docker and VPS deployments. The docs cover both paths step by step.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- EXPLORE -->
+    <section class="section" aria-labelledby="explore-heading">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">Explore</div>
+          <h2 class="section-title" id="explore-heading">Go deeper</h2>
+          <p class="section-desc">Start with the API reference to call the proxy from scripts, or read the addons guide to extend the behaviour.</p>
+        </div>
+        <div class="explore-grid">
+          <a href="/api" class="explore-card reveal">
+            <div class="explore-card-text">
+              <strong>API reference</strong>
+              <span>All <code>/api/v1</code> endpoints with parameters, response shapes, and error codes. Includes a live try-it panel.</span>
+            </div>
+            <span class="explore-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a>
+          <a href="/addons" class="explore-card reveal">
+            <div class="explore-card-text">
+              <strong>Addons</strong>
+              <span>How to write an addon, all hooks explained, and eight ready-to-copy examples.</span>
+            </div>
+            <span class="explore-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a>
+          <a href="/changelog" class="explore-card reveal">
+            <div class="explore-card-text">
+              <strong>Changelog</strong>
+              <span>What is in v1.0.0 and what is planned for future releases.</span>
+            </div>
+            <span class="explore-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a>
+          <a href="/docs" class="explore-card reveal">
+            <div class="explore-card-text">
+              <strong>Full documentation</strong>
+              <span>Architecture guide, config reference, deploy guides for Railway, Docker, and VPS, and the FAQ.</span>
+            </div>
+            <span class="explore-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a>
+          <a href="/about" class="explore-card reveal">
+            <div class="explore-card-text">
+              <strong>About &amp; FAQ</strong>
+              <span>Design philosophy, the AGPL-3.0 license, and frequently asked questions.</span>
+            </div>
+            <span class="explore-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a>
+          <a href="https://github.com/Jordan123456789097654/prismlab/issues" target="_blank" rel="noopener noreferrer" class="explore-card reveal">
+            <div class="explore-card-text">
+              <strong>Report a bug</strong>
+              <span>Open an issue on GitHub. See the troubleshooting guide in the docs before filing.</span>
+            </div>
+            <span class="explore-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- GET STARTED -->
+    <section class="section" id="get-started" aria-labelledby="start-heading">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">Quick start</div>
+          <h2 class="section-title" id="start-heading">Up and running in four commands</h2>
+          <p class="section-desc">PrismLab requires Node.js 18 or later and pnpm. Clone, install, build, and start. The server reads <code>prismlab.config.txt</code> from the same directory.</p>
+        </div>
+        <div class="cmd-block reveal">
+          <div class="cmd-line"><span class="cmd-prompt">$</span><span class="cmd-text">git clone https://github.com/Jordan123456789097654/prismlab.git</span></div>
+          <div class="cmd-line"><span class="cmd-prompt">$</span><span class="cmd-text">cd prismlab</span></div>
+          <div class="cmd-line"><span class="cmd-prompt">$</span><span class="cmd-text">pnpm install</span></div>
+          <div class="cmd-line"><span class="cmd-prompt">$</span><span class="cmd-text">pnpm run build</span></div>
+          <div class="cmd-line"><span class="cmd-prompt">$</span><span class="cmd-text">node server.js</span></div>
+        </div>
+
+        <div style="margin-top:1.75rem;" class="reveal">
+          <div class="card" style="max-width:640px;">
+            <div class="card-title">Minimal config to get started</div>
+            <div class="card-desc" style="margin-bottom:1rem;">Copy <code>prismlab.config.txt.example</code> to <code>prismlab.config.txt</code> and edit these keys first.</div>
+            <pre><code>port = 8080
+host = 0.0.0.0
+rate_limit_per_minute = 100
+max_response_mb = 10
+timeout_seconds = 15
+log_level = basic</code></pre>
+          </div>
+        </div>
+
+        <div class="cta-band reveal">
+          <h2>Read the full getting-started guide</h2>
+          <p>The docs walk through project layout, the first proxy request, writing your first addon, and deploying to Railway.</p>
+          <div style="display:flex; gap:0.875rem; justify-content:center; flex-wrap:wrap;">
+            <a href="/docs" class="btn btn-primary">Open the docs</a>
+            <a href="/browser" class="btn btn-secondary">Try the demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="https://github.com/Jordan123456789097654/prismlab" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="https://github.com/Jordan123456789097654/prismlab/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/docs">Docs</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/api">API</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/addons">Addons</a>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav(btn) {
+      var links = document.getElementById('nav-links');
+      var open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    }
+    document.addEventListener('click', function(e) {
+      var nav = document.getElementById('nav-links');
+      if (!nav) return;
+      if (!nav.contains(e.target) && !e.target.closest('.nav-toggle')) {
+        nav.classList.remove('open');
+        var btn = document.querySelector('.nav-toggle');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    if (window.IntersectionObserver) {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(function(el, i) {
+        el.style.transitionDelay = (i * 0.04) + 's';
+        observer.observe(el);
+      });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); });
+    }
+  </script>
+</body>
+</html>

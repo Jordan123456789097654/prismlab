@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Addons — PrismLab</title>
+  <meta name="description" content="How to write and install PrismLab addons. Examples, hook reference, and install steps.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/assets/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav class="nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="/" aria-label="PrismLab home">
+        <span class="logo-prism">Prism</span><span class="logo-lab">Lab</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav(this)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="/">Home</a></li>
+        <li><a href="/docs">Docs</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div class="container">
+      <header class="page-header">
+        <h1>Addons</h1>
+        <p class="lead">
+          PrismLab addons are plain JavaScript files in the <code>addons/</code> folder. They receive a
+          <code>prism</code> object with hooks for requests, responses, URL rewriting, the demo UI, and more.
+          No build step required — drop the file in and restart.
+        </p>
+      </header>
+
+      <!-- HOW ADDONS WORK -->
+      <section aria-labelledby="how-heading" class="section" style="padding-top:0;">
+        <h2 class="section-title" id="how-heading" style="margin-bottom:1.5rem;">How addons work</h2>
+        <div class="features-grid reveal" style="margin-bottom:2.5rem;">
+          <div class="card">
+            <div class="card-title">Drop in and go</div>
+            <div class="card-desc">Put a <code>.js</code> file in the <code>addons/</code> directory (set by <code>addons_dir</code> in the config). PrismLab loads every file in that directory on start, in alphabetical order.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Load order</div>
+            <div class="card-desc">Default order is alphabetical by filename. Use the <code>addon_order</code> config key (comma-separated ids, no <code>.js</code>) to override the order when you need a specific sequence.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Settings in config</div>
+            <div class="card-desc">An addon can read per-addon settings from a <code>[addon.&lt;id&gt;]</code> section in <code>prismlab.config.txt</code> using <code>prism.settings.get()</code>, <code>getBoolean()</code>, or <code>getNumber()</code>.</div>
+          </div>
+        </div>
+
+        <h3 style="font-size:1rem; font-weight:600; margin-bottom:0.75rem;">File header</h3>
+        <p style="color:rgb(var(--soft)); font-size:0.9375rem; margin-bottom:1rem; line-height:1.65; max-width:60ch;">
+          Every addon file should start with a comment block that provides metadata. The fields are
+          <code>name</code>, <code>description</code>, and <code>version</code>. All are optional but recommended.
+        </p>
+        <div class="reveal">
+          <pre><code>/*
+ * name: My Addon
+ * description: Does something useful.
+ * version: 1.0.0
+ */
+export default function (prism) {
+  // Your code here
+}</code></pre>
+        </div>
+
+        <h3 style="font-size:1rem; font-weight:600; margin-top:2rem; margin-bottom:0.75rem;">Install steps</h3>
+        <ol style="color:rgb(var(--soft)); font-size:0.9375rem; line-height:1.75; padding-left:1.5rem;">
+          <li>Create the file, e.g. <code>addons/my-addon.js</code></li>
+          <li>Add the header comment with <code>name</code>, <code>description</code>, and <code>version</code></li>
+          <li>Export a default function that receives <code>prism</code></li>
+          <li>Use <code>prism.*</code> hooks in the function body</li>
+          <li>Restart the server: <code>node server.js</code></li>
+          <li>Check the log — PrismLab lists loaded addons on startup</li>
+        </ol>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- HOOK REFERENCE -->
+      <section aria-labelledby="hooks-heading" class="section">
+        <h2 class="section-title" id="hooks-heading" style="margin-bottom:1.5rem;">Hook reference</h2>
+
+        <h3 style="font-size:1rem; font-weight:600; margin-bottom:0.75rem;" id="prism-addon">prism.addon</h3>
+        <p style="color:rgb(var(--soft)); font-size:0.9375rem; margin-bottom:1rem; line-height:1.65;">Read-only information about the addon itself.</p>
+        <div class="table-wrap reveal">
+          <table class="hook-table">
+            <thead><tr><th>Property</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>id</code></td><td>string</td><td>The filename without <code>.js</code>.</td></tr>
+              <tr><td><code>name</code></td><td>string</td><td>From the header comment.</td></tr>
+              <tr><td><code>version</code></td><td>string</td><td>From the header comment.</td></tr>
+              <tr><td><code>path</code></td><td>string</td><td>Full absolute path to the file.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:1rem; font-weight:600; margin-top:2rem; margin-bottom:0.75rem;" id="prism-settings">prism.settings</h3>
+        <p style="color:rgb(var(--soft)); font-size:0.9375rem; margin-bottom:1rem; line-height:1.65;">Values from the addon's config section. Add a <code>[addon.&lt;id&gt;]</code> section in <code>prismlab.config.txt</code>.</p>
+        <div class="table-wrap reveal">
+          <table class="hook-table">
+            <thead><tr><th>Method</th><th>Returns</th></tr></thead>
+            <tbody>
+              <tr><td><code>get(key, fallback)</code></td><td>Text value, or <code>fallback</code> when missing.</td></tr>
+              <tr><td><code>getBoolean(key, fallback)</code></td><td><code>true</code> or <code>false</code>.</td></tr>
+              <tr><td><code>getNumber(key, fallback)</code></td><td>Number.</td></tr>
+              <tr><td><code>has(key)</code></td><td><code>true</code> if the key is set.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:1rem; font-weight:600; margin-top:2rem; margin-bottom:0.75rem;" id="prism-log">prism.log</h3>
+        <p style="color:rgb(var(--soft)); font-size:0.9375rem; margin-bottom:1rem; line-height:1.65;">Every line is prefixed with the addon id, e.g. <code>[hello]</code>. Debug messages only appear when <code>log_level = full</code>.</p>
+        <div class="table-wrap reveal">
+          <table class="hook-table">
+            <thead><tr><th>Method</th><th>When to use</th></tr></thead>
+            <tbody>
+              <tr><td><code>info(...args)</code></td><td>Normal operational messages.</td></tr>
+              <tr><td><code>warn(...args)</code></td><td>Something unexpected, but the addon keeps working.</td></tr>
+              <tr><td><code>error(...args)</code></td><td>Something failed.</td></tr>
+              <tr><td><code>debug(...args)</code></td><td>Shown only when <code>log_level = full</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:1rem; font-weight:600; margin-top:2rem; margin-bottom:0.75rem;" id="prism-server">prism.server</h3>
+        <div class="table-wrap reveal">
+          <table class="hook-table">
+            <thead><tr><th>Method</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>onStart(callback)</code></td><td>Runs once after the server starts listening. Callback receives <code>{port, version}</code>.</td></tr>
+              <tr><td><code>onStop(callback)</code></td><td>Runs when the server shuts down. Use it to close files or timers.</td></tr>
+              <tr><td><code>onRequest(callback)</code></td><td>Runs before each proxied request is sent. Return <code>{block: true, status, message}</code> to refuse.</td></tr>
+              <tr><td><code>route(method, path, handler)</code></td><td>Adds an endpoint under <code>/addons/&lt;addon-id&gt;/</code>. Handler receives <code>(req, res)</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:1rem; font-weight:600; margin-top:2rem; margin-bottom:0.75rem;" id="prism-request">prism.request</h3>
+        <div class="table-wrap reveal">
+          <table class="hook-table">
+            <thead><tr><th>Method</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>onRequest(callback)</code></td><td>Runs before a proxied request is sent. Mutate <code>req.headers</code> or return <code>{block: true}</code>.</td></tr>
+              <tr><td><code>onResponse(callback)</code></td><td>Runs after the response arrives. Mutate <code>res.headers</code> or <code>res.body</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:1rem; font-weight:600; margin-top:2rem; margin-bottom:0.75rem;" id="prism-rewrite">prism.rewrite</h3>
+        <div class="table-wrap reveal">
+          <table class="hook-table">
+            <thead><tr><th>Method</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>onUrl(callback)</code></td><td>Runs before each URL is rewritten. Return a new URL string to change it, or undefined to leave it.</td></tr>
+              <tr><td><code>onHtml(callback)</code></td><td>Runs on each HTML document after rewriting. Receives and returns the HTML string.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:1rem; font-weight:600; margin-top:2rem; margin-bottom:0.75rem;" id="prism-demo">prism.demo</h3>
+        <div class="table-wrap reveal">
+          <table class="hook-table">
+            <thead><tr><th>Method</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>addButton(options)</code></td><td>Adds a button to the demo toolbar. Options: <code>id</code>, <code>label</code>, <code>icon</code>, <code>title</code>, <code>onClick</code>.</td></tr>
+              <tr><td><code>addPanel(options)</code></td><td>Adds a side panel to the demo.</td></tr>
+              <tr><td><code>addShortcut(keys, handler)</code></td><td>Registers a keyboard shortcut in the demo, e.g. <code>"Ctrl+Shift+R"</code>.</td></tr>
+              <tr><td><code>addSettingsSection(options)</code></td><td>Adds a section to the demo settings panel.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- EXAMPLES -->
+      <section aria-labelledby="examples-heading" class="section">
+        <h2 class="section-title" id="examples-heading" style="margin-bottom:0.5rem;">Examples</h2>
+        <p style="color:rgb(var(--soft)); font-size:0.9375rem; margin-bottom:2rem; line-height:1.65; max-width:62ch;">
+          These are complete, working addons. Copy any of them into <code>addons/</code> and restart the server.
+        </p>
+
+        <div class="example-block reveal">
+          <div class="example-block-head">
+            <span class="example-num">1</span>Hello — log a message at startup
+          </div>
+          <pre><code>/*
+ * name: Hello
+ * description: Logs a message when the server starts.
+ * version: 1.0.0
+ */
+export default function (prism) {
+  prism.server.onStart(({ port }) => {
+    prism.log.info(`PrismLab is on port ${port}. Hello!`);
+  });
+}</code></pre>
+        </div>
+
+        <div class="example-block reveal">
+          <div class="example-block-head">
+            <span class="example-num">2</span>Security headers — add headers to every response
+          </div>
+          <pre><code>/*
+ * name: Security headers
+ * description: Adds X-Content-Type-Options and Referrer-Policy to responses.
+ * version: 1.0.0
+ */
+export default function (prism) {
+  prism.request.onResponse((res) => {
+    res.headers["x-content-type-options"] = "nosniff";
+    res.headers["referrer-policy"] = "no-referrer";
+  });
+}</code></pre>
+        </div>
+
+        <div class="example-block reveal">
+          <div class="example-block-head">
+            <span class="example-num">3</span>Dark demo — add a dark-mode toggle button
+          </div>
+          <pre><code>/*
+ * name: Dark demo
+ * description: Adds a dark-mode toggle button to the demo.
+ * version: 1.0.0
+ */
+export default function (prism) {
+  prism.demo.addButton({
+    id: "dark",
+    label: "Dark",
+    icon: "moon",
+    title: "Toggle dark mode",
+    onClick: ({ page }) => page.document?.body?.classList.toggle("prism-dark"),
+  });
+}</code></pre>
+        </div>
+
+        <div class="example-block reveal">
+          <div class="example-block-head">
+            <span class="example-num">4</span>Request logger — log every request at debug level
+          </div>
+          <pre><code>/*
+ * name: Request logger
+ * description: Logs each proxied request at debug level.
+ * version: 1.0.0
+ */
+export default function (prism) {
+  prism.request.onRequest((req) => {
+    prism.log.debug(`${req.method} ${req.url}`);
+  });
+}</code></pre>
+        </div>
+
+        <div class="example-block reveal">
+          <div class="example-block-head">
+            <span class="example-num">5</span>Blocked words — refuse requests matching a word list
+          </div>
+          <pre><code>/*
+ * name: Blocked words
+ * description: Refuses requests whose URL contains a word from the list.
+ * version: 1.0.0
+ */
+const WORDS = ["example-banned"];
+
+export default function (prism) {
+  prism.request.onRequest((req) => {
+    if (WORDS.some((w) => req.url.includes(w))) {
+      return { block: true, status: 403, message: "This address is blocked." };
+    }
+  });
+}</code></pre>
+        </div>
+
+        <div class="example-block reveal">
+          <div class="example-block-head">
+            <span class="example-num">6</span>Keyboard shortcut — add Ctrl+Shift+R to reload
+          </div>
+          <pre><code>/*
+ * name: Reload shortcut
+ * description: Adds Ctrl+Shift+R to reload the current page.
+ * version: 1.0.0
+ */
+export default function (prism) {
+  prism.demo.addShortcut("Ctrl+Shift+R", ({ page }) => page.reload());
+}</code></pre>
+        </div>
+
+        <div class="example-block reveal">
+          <div class="example-block-head">
+            <span class="example-num">7</span>Visit counter — count history visits and log hourly
+          </div>
+          <pre><code>/*
+ * name: Visit counter
+ * description: Counts history visits and logs the total each hour.
+ * version: 1.0.0
+ */
+export default function (prism) {
+  let visits = 0;
+  prism.history.onVisit(() => { visits += 1; });
+  setInterval(() => prism.log.info(`Visits this run: ${visits}`), 3_600_000);
+}</code></pre>
+        </div>
+
+        <div class="example-block reveal">
+          <div class="example-block-head">
+            <span class="example-num">8</span>Version route — add a custom API endpoint
+          </div>
+          <pre><code>/*
+ * name: Version route
+ * description: Adds /addons/version-route/info with the addon version.
+ * version: 1.0.0
+ */
+export default function (prism) {
+  prism.server.route("GET", "/info", (req, res) => {
+    res.json({ addon: prism.addon.name, version: prism.addon.version });
+  });
+}
+// Served at /addons/version-route/info</code></pre>
+        </div>
+
+        <div style="margin-top:1.75rem;" class="reveal">
+          <a href="/docs" class="btn btn-secondary">Full addon documentation in the docs</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="https://github.com/Jordan123456789097654/prismlab" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="https://github.com/Jordan123456789097654/prismlab/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/docs">Docs</a>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav(btn) {
+      var links = document.getElementById('nav-links');
+      var open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    }
+    document.addEventListener('click', function(e) {
+      var nav = document.getElementById('nav-links');
+      if (!nav) return;
+      if (!nav.contains(e.target) && !e.target.closest('.nav-toggle')) {
+        nav.classList.remove('open');
+        var btn = document.querySelector('.nav-toggle');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    if (window.IntersectionObserver) {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(function(el, i) {
+        el.style.transitionDelay = (i * 0.04) + 's';
+        observer.observe(el);
+      });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); });
+    }
+  </script>
+</body>
+</html>

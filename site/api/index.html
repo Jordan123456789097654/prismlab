@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Reference — PrismLab</title>
+  <meta name="description" content="PrismLab /api/v1 JSON API reference with live try-it panel.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/assets/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav class="nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="/" aria-label="PrismLab home">
+        <span class="logo-prism">Prism</span><span class="logo-lab">Lab</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav(this)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="/">Home</a></li>
+        <li><a href="/docs">Docs</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div class="container">
+      <header class="page-header">
+        <h1>API Reference</h1>
+        <p class="lead">
+          PrismLab exposes a JSON API under <code>/api/v1</code>. No API key is required.
+          Rate limits on the same pool as the proxy are the access control.
+          All responses have <code>Content-Type: application/json</code>.
+        </p>
+      </header>
+
+      <!-- OVERVIEW CARDS -->
+      <div class="features-grid reveal" style="margin-bottom:3rem;">
+        <div class="card">
+          <div class="card-title">No authentication</div>
+          <div class="card-desc">The API is open. Rate limits (<code>rate_limit_per_minute</code> in the config) are the protection. Enable or disable the whole API with <code>api_enabled = false</code> in the config.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">JSON everywhere</div>
+          <div class="card-desc">Every response is JSON. Errors follow the shape <code>{"error": {"code": "...", "message": "..."}}</code>. Successful responses include the requested data at the top level.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Rate limit headers</div>
+          <div class="card-desc">When rate limited you receive HTTP 429 with a <code>Retry-After</code> header in seconds. The <code>too_many_connections</code> error code means you have too many open connections from one IP.</div>
+        </div>
+      </div>
+
+      <!-- GET /status -->
+      <section aria-labelledby="status-heading" class="endpoint-block reveal">
+        <div class="endpoint-header">
+          <span class="method-badge">GET</span>
+          <span class="endpoint-path">/api/v1/status</span>
+        </div>
+        <p style="color:rgb(var(--soft)); margin-bottom:1rem; font-size:0.9375rem; line-height:1.65;">
+          Returns basic server health information: uptime, PrismLab version, the number of loaded addons,
+          and the port the server is listening on. Useful for monitoring and health checks.
+        </p>
+        <h3 style="font-size:0.9375rem; margin-bottom:0.75rem;">Response</h3>
+        <pre><code>{
+  "status": "ok",
+  "version": "1.0.0",
+  "uptime_seconds": 123,
+  "port": 8080,
+  "addons": 2
+}</code></pre>
+      </section>
+
+      <!-- GET /config -->
+      <section aria-labelledby="config-heading" class="endpoint-block reveal">
+        <div class="endpoint-header">
+          <span class="method-badge">GET</span>
+          <span class="endpoint-path">/api/v1/config</span>
+        </div>
+        <p style="color:rgb(var(--soft)); margin-bottom:1rem; font-size:0.9375rem; line-height:1.65;">
+          Returns the active server configuration. Only safe settings are included —
+          values that could be sensitive (such as file paths) are omitted.
+        </p>
+        <h3 style="font-size:0.9375rem; margin-bottom:0.75rem;">Response</h3>
+        <pre><code>{
+  "port": 8080,
+  "rate_limit_per_minute": 100,
+  "max_response_mb": 10,
+  "timeout_seconds": 15,
+  "log_level": "basic",
+  "api_enabled": true,
+  "demo_enabled": true,
+  "block_private_addresses": true
+}</code></pre>
+      </section>
+
+      <!-- GET /addons -->
+      <section aria-labelledby="addons-heading" class="endpoint-block reveal">
+        <div class="endpoint-header">
+          <span class="method-badge">GET</span>
+          <span class="endpoint-path">/api/v1/addons</span>
+        </div>
+        <p style="color:rgb(var(--soft)); margin-bottom:1rem; font-size:0.9375rem; line-height:1.65;">
+          Lists all loaded addons with their id, name, version, and enabled status.
+        </p>
+        <h3 style="font-size:0.9375rem; margin-bottom:0.75rem;">Response</h3>
+        <pre><code>{
+  "addons": [
+    {
+      "id": "hello",
+      "name": "Hello",
+      "version": "1.0.0",
+      "enabled": true
+    }
+  ]
+}</code></pre>
+      </section>
+
+      <!-- POST /addons/:id/enable -->
+      <section aria-labelledby="addon-enable-heading" class="endpoint-block reveal">
+        <div class="endpoint-header">
+          <span class="method-badge">POST</span>
+          <span class="endpoint-path">/api/v1/addons/:id/enable</span>
+        </div>
+        <p style="color:rgb(var(--soft)); margin-bottom:1rem; font-size:0.9375rem; line-height:1.65;">
+          Enables an addon by id. The addon must be loaded (present in the addons directory).
+          Returns the addon's updated state.
+        </p>
+        <h3 style="font-size:0.9375rem; margin-bottom:0.75rem;">Response</h3>
+        <pre><code>{ "id": "hello", "enabled": true }</code></pre>
+      </section>
+
+      <!-- POST /addons/:id/disable -->
+      <section aria-labelledby="addon-disable-heading" class="endpoint-block reveal">
+        <div class="endpoint-header">
+          <span class="method-badge">POST</span>
+          <span class="endpoint-path">/api/v1/addons/:id/disable</span>
+        </div>
+        <p style="color:rgb(var(--soft)); margin-bottom:1rem; font-size:0.9375rem; line-height:1.65;">
+          Disables an addon by id. Disabled addons have their hooks and routes removed until re-enabled.
+          The addon stays loaded in memory and can be re-enabled without a restart.
+        </p>
+        <h3 style="font-size:0.9375rem; margin-bottom:0.75rem;">Response</h3>
+        <pre><code>{ "id": "hello", "enabled": false }</code></pre>
+      </section>
+
+      <!-- GET /proxy -->
+      <section aria-labelledby="proxy-heading" class="endpoint-block reveal">
+        <div class="endpoint-header">
+          <span class="method-badge">GET</span>
+          <span class="endpoint-path">/api/v1/proxy?url=&lt;encoded-url&gt;</span>
+        </div>
+        <p style="color:rgb(var(--soft)); margin-bottom:1rem; font-size:0.9375rem; line-height:1.65;">
+          Fetches the given URL through PrismLab and streams back the rewritten response.
+          The URL must be fully encoded. Rate limits, blocklist, timeout, and response-size cap all apply.
+          Addon <code>onRequest</code> hooks run on this request.
+        </p>
+        <h3 style="font-size:0.9375rem; margin-bottom:0.75rem;">Query parameters</h3>
+        <div class="table-wrap" style="margin-bottom:1.25rem;">
+          <table class="param-table">
+            <thead><tr><th>Parameter</th><th>Required</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>url</code></td><td>Yes</td><td>The URL to fetch, URL-encoded. Must use <code>https://</code> or <code>http://</code>. Private addresses are blocked by default.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 style="font-size:0.9375rem; margin-bottom:0.75rem;">Example request</h3>
+        <pre><code>GET /api/v1/proxy?url=https%3A%2F%2Fexample.com</code></pre>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- ERROR CODES -->
+      <section aria-labelledby="errors-heading" class="section" style="padding-top:2.5rem;">
+        <div class="reveal">
+          <h2 class="section-title" id="errors-heading" style="margin-bottom:1rem;">Error codes</h2>
+          <p style="color:rgb(var(--soft)); font-size:0.9375rem; margin-bottom:1.5rem; max-width:62ch; line-height:1.65;">
+            All errors use the shape <code>{"error": {"code": "...", "message": "..."}}</code>.
+            The <code>code</code> field is a stable string identifier. The <code>message</code> is human-readable and may change.
+          </p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="param-table">
+            <thead><tr><th>Code</th><th>HTTP</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>not_found</code></td><td>404</td><td>The endpoint or resource does not exist.</td></tr>
+              <tr><td><code>method_not_allowed</code></td><td>405</td><td>Wrong HTTP method for this endpoint.</td></tr>
+              <tr><td><code>too_many_connections</code></td><td>429</td><td>Too many open connections from this IP address. Wait and retry.</td></tr>
+              <tr><td><code>blocked</code></td><td>403</td><td>The requested URL is in the blocklist.</td></tr>
+              <tr><td><code>private_address</code></td><td>403</td><td>The URL resolves to a private or loopback address. Blocked when <code>block_private_addresses = true</code>.</td></tr>
+              <tr><td><code>response_too_large</code></td><td>502</td><td>The upstream response exceeded <code>max_response_mb</code>.</td></tr>
+              <tr><td><code>timeout</code></td><td>504</td><td>The upstream request took longer than <code>timeout_seconds</code>.</td></tr>
+              <tr><td><code>upstream_error</code></td><td>502</td><td>The upstream server returned an error or could not be reached.</td></tr>
+              <tr><td><code>addon_failed</code></td><td>500</td><td>An addon hook threw an error on this request.</td></tr>
+              <tr><td><code>addon_disabled</code></td><td>404</td><td>A request was made to an addon route, but the addon is disabled.</td></tr>
+              <tr><td><code>api_disabled</code></td><td>404</td><td>The API is disabled via <code>api_enabled = false</code> in the config.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- TRY IT -->
+      <section aria-labelledby="tryit-heading" class="section" style="padding-top:2.5rem;">
+        <div class="reveal">
+          <h2 class="section-title" id="tryit-heading">Try it</h2>
+          <p style="color:rgb(var(--soft)); font-size:0.9375rem; margin-bottom:0; max-width:52ch; line-height:1.65;">
+            Send a live request to the running server. Calls go to the same origin as this page.
+          </p>
+        </div>
+        <div class="tryit reveal">
+          <div class="tryit-head">Live request panel</div>
+          <div class="tryit-body">
+            <div class="tryit-row">
+              <label for="tryit-endpoint" class="sr-only">Endpoint</label>
+              <select id="tryit-endpoint" class="tryit-select" onchange="tryitEndpointChange()">
+                <option value="/api/v1/status">GET /api/v1/status</option>
+                <option value="/api/v1/config">GET /api/v1/config</option>
+                <option value="/api/v1/addons">GET /api/v1/addons</option>
+                <option value="/api/v1/proxy">GET /api/v1/proxy?url=…</option>
+              </select>
+              <button class="btn btn-primary btn-sm" onclick="sendRequest()">Send</button>
+            </div>
+            <div id="tryit-url-row" class="tryit-url-row" style="display:none;">
+              <label for="tryit-url" class="sr-only">URL to proxy</label>
+              <input id="tryit-url" type="url" class="tryit-url-input" placeholder="https://example.com" value="https://example.com">
+            </div>
+            <pre id="tryit-output" class="tryit-output" aria-live="polite" aria-label="Response output">Response will appear here…</pre>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="https://github.com/Jordan123456789097654/prismlab" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="https://github.com/Jordan123456789097654/prismlab/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/docs">Docs</a>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav(btn) {
+      var links = document.getElementById('nav-links');
+      var open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    }
+    document.addEventListener('click', function(e) {
+      var nav = document.getElementById('nav-links');
+      if (!nav) return;
+      if (!nav.contains(e.target) && !e.target.closest('.nav-toggle')) {
+        nav.classList.remove('open');
+        var btn = document.querySelector('.nav-toggle');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    function tryitEndpointChange() {
+      var ep = document.getElementById('tryit-endpoint').value;
+      document.getElementById('tryit-url-row').style.display = ep === '/api/v1/proxy' ? 'flex' : 'none';
+    }
+
+    async function sendRequest() {
+      var ep = document.getElementById('tryit-endpoint').value;
+      var out = document.getElementById('tryit-output');
+      out.textContent = 'Sending…';
+      var url = ep;
+      if (ep === '/api/v1/proxy') {
+        var target = document.getElementById('tryit-url').value.trim();
+        if (!target) { out.textContent = 'Enter a URL to proxy.'; return; }
+        url = '/api/v1/proxy?url=' + encodeURIComponent(target);
+      }
+      try {
+        var r = await fetch(url);
+        var ct = r.headers.get('content-type') || '';
+        var body;
+        if (ct.includes('json')) {
+          body = JSON.stringify(await r.json(), null, 2);
+        } else {
+          body = await r.text();
+          if (body.length > 2000) body = body.slice(0, 2000) + '\n… (truncated)';
+        }
+        out.textContent = 'HTTP ' + r.status + ' ' + r.statusText + '\n\n' + body;
+      } catch (e) {
+        out.textContent = 'Error: ' + (e.message || String(e));
+      }
+    }
+
+    if (window.IntersectionObserver) {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(function(el, i) {
+        el.style.transitionDelay = (i * 0.04) + 's';
+        observer.observe(el);
+      });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); });
+    }
+  </script>
+</body>
+</html>

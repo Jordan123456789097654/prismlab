@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — PrismLab</title>
+  <meta name="description" content="About PrismLab: design philosophy, the AGPL-3.0 license, and frequently asked questions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/assets/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav class="nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="/" aria-label="PrismLab home">
+        <span class="logo-prism">Prism</span><span class="logo-lab">Lab</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav(this)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="/">Home</a></li>
+        <li><a href="/docs">Docs</a></li>
+        <li><a href="/about" aria-current="page">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div class="container">
+
+      <div class="about-hero">
+        <div class="section-label">About</div>
+        <h1 style="font-size:clamp(2rem, 5vw, 3rem); letter-spacing:-0.04em; margin-bottom:1rem;">
+          An open source web proxy<br>built for people who want control
+        </h1>
+        <p class="lead" style="max-width:60ch; color:rgb(var(--soft)); font-size:1.0625rem; line-height:1.7;">
+          PrismLab is an experiment in building a maintainable, extensible web proxy. The design philosophy
+          is simple: sensible defaults, everything in one config file, and a clean hook system for adding
+          behaviour without forking the core.
+        </p>
+      </div>
+
+      <!-- DESIGN PRINCIPLES -->
+      <section aria-labelledby="principles-heading" class="section" style="padding-top:0;">
+        <h2 class="section-title" id="principles-heading" style="margin-bottom:1.75rem;">Design principles</h2>
+        <div class="features-grid">
+          <div class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="feature-name">One config file</div>
+            <div class="feature-desc">All settings live in <code>prismlab.config.txt</code>. Plain <code>key = value</code> syntax — no JSON, no YAML, no environment-variable maze. The file is easy to review and to track in git.</div>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div class="feature-name">Extend without forking</div>
+            <div class="feature-desc">Addons give you request hooks, response hooks, HTML injection, new API routes, and UI controls — without touching the core. New features belong in an addon first.</div>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div class="feature-name">Honest defaults</div>
+            <div class="feature-desc">Rate limits, response caps, and timeouts are on by default. Private addresses are blocked by default. Security-relevant options are explicit in the config, not hidden.</div>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+            </div>
+            <div class="feature-name">Readable code</div>
+            <div class="feature-desc">The server is a single <code>server.js</code> file. The modules in <code>server/</code> each do one job. The goal is a codebase a new contributor can read and understand in an afternoon.</div>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="feature-name">No accounts in core</div>
+            <div class="feature-desc">The first release has no user accounts. If you want them, write an addon. Keeping the core small means fewer things to audit and fewer things to break.</div>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="feature-name">Fully open source</div>
+            <div class="feature-desc">AGPL-3.0. If you run a modified version and let people use it over a network, you must offer them the source of that version. See the license section below.</div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- LICENSE -->
+      <section aria-labelledby="license-heading" class="section">
+        <div class="section-label">License</div>
+        <h2 class="section-title" id="license-heading">GNU Affero General Public License v3.0</h2>
+        <div class="about-lead-card reveal" style="max-width:720px;">
+          <p style="font-size:1rem; line-height:1.75; margin-bottom:1.25rem;">
+            PrismLab is licensed under the
+            <strong>GNU Affero General Public License v3.0 only (AGPL-3.0-only)</strong>.
+          </p>
+          <p style="font-size:0.9375rem; color:rgb(var(--soft)); line-height:1.75; margin-bottom:1.25rem;">
+            The key condition: if you run a <em>modified</em> version of PrismLab and let people use it over a
+            network, you must make the modified source available to those people. Running the unmodified source
+            for yourself or on a private network has no such requirement.
+          </p>
+          <p style="font-size:0.9375rem; color:rgb(var(--soft)); line-height:1.75; margin-bottom:0;">
+            Commercial hosting is allowed, with the same network-distribution condition applied.
+            For the precise terms, read the full license file.
+          </p>
+        </div>
+        <div style="margin-top:1.5rem;" class="reveal">
+          <a href="https://github.com/Jordan123456789097654/prismlab/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            View LICENSE file on GitHub
+          </a>
+        </div>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- CONTRIBUTING -->
+      <section aria-labelledby="contributing-heading" class="section">
+        <div class="section-label">Contributing</div>
+        <h2 class="section-title" id="contributing-heading">Get involved</h2>
+        <div class="about-links-grid" style="max-width:720px;">
+          <a href="https://github.com/Jordan123456789097654/prismlab" target="_blank" rel="noopener noreferrer" class="about-link-card reveal">
+            <div class="about-link-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            </div>
+            <div>
+              <div class="about-link-title">Source code</div>
+              <div class="about-link-sub">github.com/Jordan123456789097654/prismlab</div>
+            </div>
+          </a>
+          <a href="https://github.com/Jordan123456789097654/prismlab/issues" target="_blank" rel="noopener noreferrer" class="about-link-card reveal">
+            <div class="about-link-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <div>
+              <div class="about-link-title">Issues</div>
+              <div class="about-link-sub">Bug reports and feature requests</div>
+            </div>
+          </a>
+          <a href="/docs" class="about-link-card reveal">
+            <div class="about-link-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <div>
+              <div class="about-link-title">Documentation</div>
+              <div class="about-link-sub">Architecture, config, addons, deploy guides</div>
+            </div>
+          </a>
+          <a href="https://github.com/Jordan123456789097654/prismlab/blob/main/docs/contributing.md" target="_blank" rel="noopener noreferrer" class="about-link-card reveal">
+            <div class="about-link-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <div class="about-link-title">Contributing guide</div>
+              <div class="about-link-sub">How to open pull requests</div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- FAQ -->
+      <section aria-labelledby="faq-heading" class="section">
+        <div class="section-label">FAQ</div>
+        <h2 class="section-title" id="faq-heading">Frequently asked questions</h2>
+        <div style="display:flex; flex-direction:column; gap:1.25rem; margin-top:1.75rem; max-width:720px;">
+
+          <div class="card reveal">
+            <div class="card-title">What is PrismLab?</div>
+            <div class="card-desc">An open source web proxy. It fetches web pages through your server so the page runs in the browser through PrismLab. You can extend it with addons and control it with one config file.</div>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-title">Does PrismLab work with every website?</div>
+            <div class="card-desc">No. Many sites work. Some sites detect proxies, use unusual code, or block embedding. Expect partial support, especially for sites with heavy scripts, service workers, or strict security policies.</div>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-title">Do I need an account or API key?</div>
+            <div class="card-desc">No. The first release has no accounts in the core. The JSON API is open — rate limits are the protection. Addons can add accounts if you want them.</div>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-title">Is my browsing data stored on the server?</div>
+            <div class="card-desc">By default, no. History and settings stay in your browser. Server logs can record URLs only if <code>log_level = full</code>. The <code>basic</code> and <code>none</code> log levels record no URLs.</div>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-title">Can I use PrismLab on my phone?</div>
+            <div class="card-desc">Yes. The browser demo has a mobile layout. Some features, such as keyboard shortcuts, require a physical keyboard.</div>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-title">Why does the config use <code>.txt</code> instead of JSON?</div>
+            <div class="card-desc">Plain <code>key = value</code> lines are easy for site owners to read and edit without knowing JSON. The format is intentionally simple and readable without tooling.</div>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-title">Why is the blocklist a text file?</div>
+            <div class="card-desc">So it can be read, reviewed, and tracked in git. Each domain is on its own line. No special format to learn, no tooling needed to edit it.</div>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-title">Can I sell or host PrismLab commercially?</div>
+            <div class="card-desc">Yes, with one condition. If you run a modified version and let people use it over a network, you must make your modified source available to them. The unmodified version has no special restrictions beyond the AGPL-3.0 terms.</div>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-title">How do I add a feature?</div>
+            <div class="card-desc">Write an addon first. Many features can be done that way without changing the core. See the addons guide. If you need a core change, open an issue on GitHub first to discuss the approach.</div>
+          </div>
+
+        </div>
+
+        <div style="margin-top:1.75rem;" class="reveal">
+          <a href="/docs" class="btn btn-secondary">Full FAQ in the docs</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="https://github.com/Jordan123456789097654/prismlab" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="https://github.com/Jordan123456789097654/prismlab/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a href="/docs">Docs</a>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav(btn) {
+      var links = document.getElementById('nav-links');
+      var open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    }
+    document.addEventListener('click', function(e) {
+      var nav = document.getElementById('nav-links');
+      if (!nav) return;
+      if (!nav.contains(e.target) && !e.target.closest('.nav-toggle')) {
+        nav.classList.remove('open');
+        var btn = document.querySelector('.nav-toggle');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    if (window.IntersectionObserver) {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(function(el, i) {
+        el.style.transitionDelay = (i * 0.04) + 's';
+        observer.observe(el);
+      });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); });
+    }
+  </script>
+</body>
+</html>
