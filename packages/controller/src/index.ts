@@ -717,7 +717,7 @@ function yieldGetInjectScripts(
 				"data:text/javascript;charset=utf-8;base64," +
 					base64Encode(`
 					document.querySelectorAll("script[scramjet-injected]").forEach(script => script.remove());
-					globalThis.__CONTROLLER_GLOBAL__.load({
+					globalThis.${CONTROLLER_GLOBAL}.load({
 						config: ${JSON.stringify(config)},
 						sjconfig: ${JSON.stringify(sjconfig)},
 						prefix: new URL("${prefix.href}"),

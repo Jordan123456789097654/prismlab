@@ -92,7 +92,7 @@ export default function (client: ScramjetClient, self: Self) {
 				// `destination` is deliberately left to the browser, which
 				// reports `audioworklet` / `paintworklet`. Naming `script` here
 				// would route the body through the module rewriter, and the
-				// result references the `$scramjet$*` helpers - which a
+				// result references the `$prismlab$*` helpers - which a
 				// `WorkletGlobalScope` does not have and cannot be given, so it
 				// would turn a worklet that merely leaks URLs into one that
 				// throws on load.

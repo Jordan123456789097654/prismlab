@@ -182,7 +182,7 @@ export default function (client: ScramjetClient, self: GlobalThis) {
 	);
 
 	// location = "..." can't be rewritten as wrapfn(location) = ..., so instead it will actually be rewritten as
-	// ((t)=>$scramjet$tryset(location,"+=",t)||location+=t)(...);
+	// ((t)=>$prismlab$tryset(location,"+=",t)||location+=t)(...);
 	// it has to be a discrete function because there's always the possibility that "location" is a local variable
 	// we have to use an IIFE to avoid duplicating side-effects in the getter
 	Object_defineProperty(self, client.config.globals.trysetfn, {
@@ -205,7 +205,7 @@ export default function (client: ScramjetClient, self: GlobalThis) {
 	// non-enumerable properties too, and walking the global is the first thing
 	// a fingerprinter does. A page reading
 	// `Object.getOwnPropertyNames(window)` got `$scramjet`,
-	// `$prismlabController`, `$scramjet$rewrite` and the rest back by name,
+	// `$prismlabController`, `$prismlab$rewrite` and the rest back by name,
 	// and `Object.prototype` handed over `$scramjet__location` and its
 	// siblings -- none of which exist on any browser.
 	//

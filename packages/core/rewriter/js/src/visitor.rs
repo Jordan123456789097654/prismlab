@@ -495,7 +495,7 @@ where
 		if let ForStatementLeft::VariableDeclaration(v) = &left {
 			self.handle_var_declarator(&v, &mut restids, &mut location_assigned);
 			// var { location } = ... is special because it will rewrite both the member access to $sj_location
-			// and the actual name of the variable to $scramjet$temploc so we can set it back later
+			// and the actual name of the variable to $prismlab$temploc so we can set it back later
 			// but this means that the variable location never actually gets assigned
 			// so if it was actually meant to be a local, it won't exist in scope
 			// we flag this here so it will be appended tos the variable declarations in cleanup

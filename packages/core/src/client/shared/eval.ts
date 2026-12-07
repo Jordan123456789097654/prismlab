@@ -6,7 +6,7 @@ import { assertEvalAllowed } from "@client/csp";
 
 export default function (client: ScramjetClient, self: Self) {
 	// used for proxying *direct eval*
-	// eval("...") -> eval($scramjet$rewrite("..."))
+	// eval("...") -> eval($prismlab$rewrite("..."))
 	Object_defineProperty(self, client.config.globals.rewritefn, {
 		value: function (js: any) {
 			// if eval is called on anything other than a string, we should just return it unchanged

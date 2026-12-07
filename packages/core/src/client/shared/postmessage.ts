@@ -77,16 +77,16 @@ function resolveWindowPostMessage(args: any[]): {
  * data.
  */
 export type WindowMessageEnvelope = {
-	$scramjet$messagetype: "window";
+	$prismlab$messagetype: "window";
 	/** the sender's origin, serialized - what `MessageEvent.origin` says */
-	$scramjet$origin: string;
-	$scramjet$data: any;
-	$scramjet$clientid: string;
+	$prismlab$origin: string;
+	$prismlab$data: any;
+	$prismlab$clientid: string;
 	/**
 	 * The {@link ScramjetClient.originKey} the recipient's document has to have
 	 * for the message to be delivered, or null for `"*"`.
 	 */
-	$scramjet$target: string | null;
+	$prismlab$target: string | null;
 };
 
 /** whether `data` is an envelope {@link WindowMessageEnvelope} describes */
@@ -94,9 +94,9 @@ export function isWindowEnvelope(data: unknown): data is WindowMessageEnvelope {
 	return (
 		typeof data === "object" &&
 		data !== null &&
-		Object_hasOwn(data, "$scramjet$messagetype") &&
-		(data as WindowMessageEnvelope).$scramjet$messagetype === "window" &&
-		Object_hasOwn(data, "$scramjet$target")
+		Object_hasOwn(data, "$prismlab$messagetype") &&
+		(data as WindowMessageEnvelope).$prismlab$messagetype === "window" &&
+		Object_hasOwn(data, "$prismlab$target")
 	);
 }
 
@@ -180,11 +180,11 @@ export default function (client: ScramjetClient, self: Self) {
 				}
 
 				const envelope: WindowMessageEnvelope = {
-					$scramjet$messagetype: "window",
-					$scramjet$origin: serializeOriginKey(sender.originKey),
-					$scramjet$data: message,
-					$scramjet$clientid: sender.id,
-					$scramjet$target: target,
+					$prismlab$messagetype: "window",
+					$prismlab$origin: serializeOriginKey(sender.originKey),
+					$prismlab$data: message,
+					$prismlab$clientid: sender.id,
+					$prismlab$target: target,
 				};
 
 				// serialization, transfer and its errors, and the queued task
@@ -219,7 +219,7 @@ export default function (client: ScramjetClient, self: Self) {
 			const data = new client.native.MessageEvent(event).data;
 			if (!isWindowEnvelope(data)) return;
 
-			const target = data.$scramjet$target;
+			const target = data.$prismlab$target;
 			if (target === null || target === client.originKey) return;
 
 			new client.native.Event(event).stopImmediatePropagation();
@@ -230,18 +230,18 @@ export default function (client: ScramjetClient, self: Self) {
 	client.Proxy("BroadcastChannel.prototype.postMessage", {
 		apply(ctx) {
 			ctx.args[0] = {
-				$scramjet$messagetype: "window",
+				$prismlab$messagetype: "window",
 				// TODO: need to actually look up the broadcastchannel itself in box i think
-				$scramjet$origin: client.url.origin,
-				$scramjet$data: ctx.args[0],
+				$prismlab$origin: client.url.origin,
+				$prismlab$data: ctx.args[0],
 			};
 		},
 	});
 
 	const makeWorkerPostMessageBody = (message: any) => {
 		return {
-			$scramjet$messagetype: "worker",
-			$scramjet$data: message,
+			$prismlab$messagetype: "worker",
+			$prismlab$data: message,
 		};
 	};
 
